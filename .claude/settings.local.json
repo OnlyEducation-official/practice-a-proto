@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "PowerShell(Get-NetTCPConnection *)"
+      "PowerShell(Get-NetTCPConnection *)",
+      "Bash(timeout 12 sh -c 'until grep -q \"Ready\" \"C:/Users/alion/AppData/Local/Temp/claude/C--Users-alion-OneDrive-Desktop-naveed-practice-a-proto/29a232ed-b9c6-498b-b537-cc6546203e7a/tasks/bw4zc6ihi.output\" 2>/dev/null; do sleep 1; done')",
+      "Bash(curl -s -o /dev/null -w \"GET /projects/hafnarhus-pavilion → %{http_code}\\\\n\" http://localhost:3210/projects/hafnarhus-pavilion)",
+      "Bash(curl *)"
     ]
   }
 }

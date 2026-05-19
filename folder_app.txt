@@ -1,0 +1,589 @@
+
+====================================================================================================
+FOLDER: .
+====================================================================================================
+
+####################################################################################################
+FILE NAME   : globals.css
+FILE PATH   : globals.css
+####################################################################################################
+FILE CONTENT START
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #111111;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --muted: #f5f5f5;
+  --muted-foreground: #666666;
+  --border: #e5e5e5;
+  --accent: #000000;
+  --accent-foreground: #ffffff;
+  --radius: 0rem;
+  --tracking-normal: -0.02em;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #111111;
+  --muted: #111111;
+  --muted-foreground: #a3a3a3;
+  --border: #262626;
+  --accent: #ffffff;
+  --accent-foreground: #000000;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: var(--font-inter), "Inter", "Manrope", sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", "Playfair Display", serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --radius: 0rem;
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  font-family: var(--font-inter), "Inter", "Manrope", sans-serif;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Hatched placeholder treatment used on image slots ── */
+.ph {
+  position: relative;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 12px),
+    #0a0a0a;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: var(--font-jetbrains), "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.ph::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.ph-x {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 0.5px),
+      rgba(255, 255, 255, 0.08) calc(50% - 0.5px) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to top left,
+      transparent calc(50% - 0.5px),
+      rgba(255, 255, 255, 0.08) calc(50% - 0.5px) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    );
+  pointer-events: none;
+}
+.ph-corner {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--font-jetbrains), "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.4);
+}
+.ph-corner.br {
+  top: auto;
+  left: auto;
+  bottom: 10px;
+  right: 12px;
+}
+
+/* Hatched brandlogo frame — darker base than .ph */
+.brand-hatch {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 12px),
+    #050505;
+}
+
+/* ── Marquee for achievements row ── */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+@keyframes marquee-march {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee-march 36s linear infinite;
+}
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ── Drafting grid background for competitions ── */
+.drafting-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 96px 96px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at center, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse 80% 60% at center, #000 30%, transparent 85%);
+}
+
+/* ── Outlined-stroke watermark text ── */
+.watermark-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  color: transparent;
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.float-y {
+  animation: float-y 9s ease-in-out infinite;
+}
+
+/* ── Hero scroll cue slide ── */
+@keyframes scroll-slide {
+  0% {
+    left: -30%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+.scroll-cue-line {
+  position: relative;
+  overflow: hidden;
+}
+.scroll-cue-line::after {
+  content: "";
+  position: absolute;
+  left: -30%;
+  top: 0;
+  width: 30%;
+  height: 1px;
+  background: #fff;
+  animation: scroll-slide 2.4s ease-in-out infinite;
+}
+
+/* ── Footer map pin ping ── */
+@keyframes map-ping {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+  }
+  80%,
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+}
+.map-pin {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.15), 0 0 0 14px rgba(255, 255, 255, 0.06);
+  transform: translate(-50%, -50%);
+}
+.map-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%);
+  animation: map-ping 2.6s ease-out infinite;
+}
+
+/* ── Primary nav underline ── */
+.nav-link {
+  position: relative;
+  padding: 6px 0;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+.nav-link.active::after {
+  opacity: 0.5;
+}
+
+/* ── Header transition ── */
+.site-header {
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease,
+    padding 0.3s ease;
+}
+
+/* ── Competition row hover slide ── */
+.comp-row {
+  transition: padding-left 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.comp-row:hover {
+  padding-left: 18px;
+}
+.comp-row .comp-title {
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.comp-row:hover .comp-title {
+  transform: translateX(14px);
+}
+
+/* ── Footer nav item slide ── */
+.foot-nav-link {
+  transition: padding-left 0.3s ease, color 0.3s ease;
+}
+.foot-nav-link:hover {
+  padding-left: 8px;
+}
+
+/* ── Achievement card hover lift ── */
+.ach-card {
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+.ach-card:hover {
+  transform: translateY(-4px);
+  border-color: #fff;
+}
+
+/* ── Project category card border hover ── */
+.cat-card {
+  transition: border-color 0.3s ease;
+}
+.cat-card:hover {
+  border-color: #fff;
+}
+
+/* ── Competition foot link arrow slide ── */
+.archive-link {
+  transition: gap 0.3s ease;
+}
+.archive-link:hover {
+  gap: 22px;
+}
+
+/* ── Project listing — catalog card hover ── */
+.project-card {
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.project-card:hover {
+  transform: translateY(-4px);
+}
+.project-card:hover .ph {
+  border-color: #fff;
+}
+.project-card-arr {
+  display: inline-block;
+}
+.project-card:hover .project-card-arr {
+  transform: translateX(6px);
+  opacity: 1;
+}
+
+/* ── Project listing — list row hover ── */
+.list-row {
+  transition: padding-left 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.45s;
+}
+.list-row:hover {
+  padding-left: 14px;
+}
+
+/* ── Project listing — in-progress row hover ── */
+.progress-row {
+  transition: padding-left 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.progress-row:hover {
+  padding-left: 14px;
+}
+.progress-title {
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.progress-row:hover .progress-title {
+  transform: translateX(12px);
+}
+
+/* ── Featured project CTA — gap expands on hover ── */
+.featured-cta {
+  transition: gap 0.35s ease;
+}
+.featured-cta:hover {
+  gap: 22px;
+}
+
+/* ── Project detail — material row hover slide ── */
+.mat-row {
+  transition: padding-left 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.mat-row:hover {
+  padding-left: 14px;
+}
+
+/* ── Project detail — next project CTA invert ── */
+.next-cta {
+  transition: background 0.35s, color 0.35s;
+}
+.next-cta:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : layout.tsx
+FILE PATH   : layout.tsx
+####################################################################################################
+FILE CONTENT START
+import type { Metadata } from "next";
+import { Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+});
+
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+});
+
+export const metadata: Metadata = {
+  title: "Practice Architecture — Studio",
+  description:
+    "An independent studio for architecture, interior and landscape. We work patiently to make places that feel inevitable.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`dark ${inter.variable} ${cormorant.variable} ${jetbrains.variable}`}
+    >
+      <body className="min-h-screen bg-background text-foreground antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : page.tsx
+FILE PATH   : page.tsx
+####################################################################################################
+FILE CONTENT START
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
+import { HeroSection } from "@/components/sections/hero";
+import { ProjectsSection } from "@/components/sections/projects";
+import { AchievementsSection } from "@/components/sections/achievements";
+import { CompetitionsSection } from "@/components/sections/competitions";
+
+export default function Home() {
+  return (
+    <>
+      <Header />
+      <main>
+        <HeroSection />
+        <ProjectsSection />
+        <AchievementsSection />
+        <CompetitionsSection />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+--------------------------------------------------------------------------------
+SUBFOLDER: projects
+--------------------------------------------------------------------------------
+
+====================================================================================================
+FOLDER: projects
+====================================================================================================
+
+####################################################################################################
+FILE NAME   : page.tsx
+FILE PATH   : projects\page.tsx
+####################################################################################################
+FILE CONTENT START
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
+import { ProjectListingShell } from "@/components/sections/listing/listing";
+import { InProgressStrip } from "@/components/sections/listing/in-progress";
+import { CtaInvite } from "@/components/sections/listing/cta-invite";
+
+export const metadata = {
+  title: "Projects — Practice Architecture",
+  description:
+    "A working catalogue of completed and ongoing work — residential, civic, interior and landscape. Indexed by year, geography and discipline.",
+};
+
+export default function ProjectsPage() {
+  return (
+    <>
+      <Header />
+      <main>
+        <ProjectListingShell />
+        <InProgressStrip />
+        {/* <CtaInvite /> */}
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+--------------------------------------------------------------------------------
+SUBFOLDER: projects\[slug]
+--------------------------------------------------------------------------------
+
+====================================================================================================
+FOLDER: projects\[slug]
+====================================================================================================
+
+####################################################################################################
+FILE NAME   : page.tsx
+FILE PATH   : projects\[slug]\page.tsx
+####################################################################################################
+FILE CONTENT START
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
+import { DetailMasthead } from "@/components/sections/detail/masthead";
+import { DetailDatasheet } from "@/components/sections/detail/datasheet";
+import { DetailNarrative } from "@/components/sections/detail/narrative";
+import {
+  DetailGallery,
+  DetailPullQuote,
+} from "@/components/sections/detail/gallery";
+import { DetailDrawings } from "@/components/sections/detail/drawings";
+import { DetailMaterials } from "@/components/sections/detail/materials";
+import { DetailTimeline } from "@/components/sections/detail/timeline";
+import { DetailCredits } from "@/components/sections/detail/credits";
+import { DetailNextProject } from "@/components/sections/detail/next-project";
+import { ReadingProgress } from "@/components/sections/detail/reading-progress";
+
+export const metadata = {
+  title: "Hafnarhús Pavilion — Practice Architecture",
+  description:
+    "A timber lantern at the harbour's edge — a single room held by twelve oak posts, the pavilion is a winter reading room for the city library of Reykjavík.",
+};
+
+export default async function ProjectDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  await params;
+
+  return (
+    <>
+      <ReadingProgress />
+      <Header />
+      <main>
+        <DetailMasthead />
+        <DetailDatasheet />
+        <DetailNarrative />
+        <DetailGallery />
+        <DetailPullQuote />
+        <DetailDrawings />
+        <DetailMaterials />
+        <DetailTimeline />
+        <DetailCredits />
+        <DetailNextProject />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################

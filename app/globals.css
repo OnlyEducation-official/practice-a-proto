@@ -317,3 +317,68 @@ a {
 .archive-link:hover {
   gap: 22px;
 }
+
+/* ── Project listing — catalog card hover ── */
+.project-card {
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.project-card:hover {
+  transform: translateY(-4px);
+}
+.project-card:hover .ph {
+  border-color: #fff;
+}
+.project-card-arr {
+  display: inline-block;
+}
+.project-card:hover .project-card-arr {
+  transform: translateX(6px);
+  opacity: 1;
+}
+
+/* ── Project listing — list row hover ── */
+.list-row {
+  transition: padding-left 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.45s;
+}
+.list-row:hover {
+  padding-left: 14px;
+}
+
+/* ── Project listing — in-progress row hover ── */
+.progress-row {
+  transition: padding-left 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.progress-row:hover {
+  padding-left: 14px;
+}
+.progress-title {
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.progress-row:hover .progress-title {
+  transform: translateX(12px);
+}
+
+/* ── Featured project CTA — gap expands on hover ── */
+.featured-cta {
+  transition: gap 0.35s ease;
+}
+.featured-cta:hover {
+  gap: 22px;
+}
+
+/* ── Project detail — material row hover slide ── */
+.mat-row {
+  transition: padding-left 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.mat-row:hover {
+  padding-left: 14px;
+}
+
+/* ── Project detail — next project CTA invert ── */
+.next-cta {
+  transition: background 0.35s, color 0.35s;
+}
+.next-cta:hover {
+  background: var(--foreground);
+  color: var(--background);
+}

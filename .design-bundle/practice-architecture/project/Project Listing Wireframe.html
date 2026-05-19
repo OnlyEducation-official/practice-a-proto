@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Listing — Practice Architecture</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ────────────────────────────────────────────────
+     PRACTICE ARCHITECTURE — PROJECT LISTING
+     Monochrome editorial · museum-catalog rhythm
+     ──────────────────────────────────────────────── */
+  :root{
+    --bg:#000;
+    --fg:#fff;
+    --muted:#a3a3a3;
+    --muted-2:#737373;
+    --line:#262626;
+    --line-2:#404040;
+    --note:#ffb347;
+    --serif:'Cormorant Garamond','Playfair Display',serif;
+    --sans:'Inter','Manrope',sans-serif;
+    --mono:'JetBrains Mono', monospace;
+    --tracking:-0.02em;
+  }
+  *{box-sizing:border-box}
+  html,body{
+    margin:0;padding:0;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);letter-spacing:var(--tracking);
+    -webkit-font-smoothing:antialiased;
+  }
+  body{overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  /* ─── Image placeholder (consistent with home) ─── */
+  .ph{
+    position:relative;
+    background:
+      repeating-linear-gradient(135deg,
+        rgba(255,255,255,.04) 0 1px,
+        transparent 1px 12px),
+      #0a0a0a;
+    border:1px solid var(--line);
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,.35);
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;
+  }
+  .ph::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.06)}
+  .ph .corner{
+    position:absolute;top:10px;left:12px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    color:rgba(255,255,255,.4);
+  }
+  .ph .corner.br{top:auto;left:auto;bottom:10px;right:12px}
+  .ph .x{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(to top right, transparent calc(50% - .5px), rgba(255,255,255,.08) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+      linear-gradient(to top left,  transparent calc(50% - .5px), rgba(255,255,255,.08) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+  }
+
+  /* ─── Wireframe annotation labels ─── */
+  body[data-notes="off"] .note{display:none !important}
+  .note{
+    position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--note);line-height:1.3;
+    pointer-events:none;z-index:50;
+  }
+  .note::before{
+    content:"";display:inline-block;width:8px;height:8px;border:1px solid var(--note);
+    border-radius:50%;margin-right:6px;vertical-align:middle;
+  }
+  .note.tr{text-align:right}
+  .note.tr::before{margin-right:0;margin-left:6px}
+  .note .dash{display:inline-block;width:18px;height:1px;background:var(--note);margin:0 6px;vertical-align:middle}
+
+  .toggle-notes{
+    position:fixed;top:18px;right:18px;z-index:100;
+    appearance:none;border:1px solid var(--note);background:transparent;
+    color:var(--note);font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    padding:8px 12px;text-transform:uppercase;cursor:default;
+  }
+  .toggle-notes:hover{background:rgba(255,179,71,.08)}
+  body[data-notes="off"] .toggle-notes{color:#666;border-color:#444}
+
+  /* ─── HEADER ─── */
+  header.site{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 40px;
+    transition:background .3s ease, backdrop-filter .3s ease, border-color .3s ease, padding .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.site.scrolled{
+    background:rgba(0,0,0,.55);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--line);
+    padding:16px 40px;
+  }
+  .logo{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+  .logo .mk{width:30px;height:18px;border:1px solid #fff;display:flex;align-items:center;justify-content:center;position:relative}
+  .logo .mk::before{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.5)}
+  .logo .mk::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.4);transform:translateX(-.5px)}
+  .logo .word{display:flex;flex-direction:column;line-height:1.1}
+  .logo .word b{font-weight:500;letter-spacing:.32em}
+  .logo .word small{font-size:8.5px;letter-spacing:.32em;color:var(--muted);font-weight:300}
+  nav.primary{display:flex;align-items:center;gap:36px}
+  nav.primary a{
+    font-family:var(--sans);font-size:11px;font-weight:400;
+    letter-spacing:.24em;text-transform:uppercase;color:#fff;position:relative;padding:6px 0;
+  }
+  nav.primary a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+  nav.primary a:hover::after{transform:scaleX(1)}
+  nav.primary a.active::after{transform:scaleX(1);opacity:.5}
+  nav.primary .cta{margin-left:8px;border:1px solid #fff;padding:10px 14px;font-size:10px;letter-spacing:.24em}
+
+  /* ─── Page container ─── */
+  section.block{position:relative;padding:0 40px}
+  .container{max-width:1440px;margin:0 auto;position:relative}
+
+  /* ────────────────────────────────────────────
+     01 — PAGE MASTHEAD
+     ──────────────────────────────────────────── */
+  .masthead{
+    padding:160px 0 80px;
+    position:relative;
+  }
+  .masthead .crumbs{
+    display:flex;align-items:center;gap:14px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);
+    margin-bottom:48px;
+  }
+  .masthead .crumbs a{color:var(--muted);position:relative}
+  .masthead .crumbs a:hover{color:#fff}
+  .masthead .crumbs .sep{opacity:.5}
+  .masthead .crumbs .here{color:#fff}
+
+  .masthead .title-row{
+    display:grid;grid-template-columns:1.4fr 1fr;
+    gap:80px;align-items:flex-end;
+    padding-bottom:48px;border-bottom:1px solid var(--line);
+  }
+  .masthead h1{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(76px,11vw,176px);
+    line-height:.9;letter-spacing:-.04em;margin:0;
+  }
+  .masthead h1 em{font-style:italic;color:var(--muted);font-weight:300}
+  .masthead h1 .lead{
+    display:block;
+    font-family:var(--mono);font-size:11px;letter-spacing:.32em;
+    color:var(--muted);text-transform:uppercase;font-style:normal;
+    margin-bottom:36px;font-weight:400;
+  }
+  .masthead .intro{
+    display:flex;flex-direction:column;gap:18px;
+    max-width:380px;padding-bottom:14px;justify-self:end;
+  }
+  .masthead .intro .vline{width:48px;height:1px;background:#fff;opacity:.6}
+  .masthead .intro p{
+    font-family:var(--sans);font-weight:300;
+    font-size:14px;line-height:1.75;color:#bdbdbd;margin:0;letter-spacing:.005em;
+  }
+  .masthead .intro .stats{
+    display:flex;gap:32px;margin-top:8px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .masthead .intro .stats b{
+    display:block;color:#fff;font-family:var(--serif);font-style:italic;
+    font-weight:300;font-size:36px;letter-spacing:-.02em;margin-bottom:2px;
+  }
+
+  /* ─── Filter bar ─── */
+  .filterbar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:32px;padding:22px 0;
+    border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+    margin-bottom:64px;flex-wrap:wrap;
+  }
+  .filterbar .tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .filterbar .tags .lbl{margin-right:12px;color:var(--muted-2)}
+  .filterbar .tags button{
+    appearance:none;background:transparent;color:var(--muted);
+    border:1px solid var(--line);padding:8px 14px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+    cursor:default;transition:color .25s, border-color .25s, background .25s;
+  }
+  .filterbar .tags button:hover{color:#fff;border-color:var(--muted)}
+  .filterbar .tags button.on{background:#fff;color:#000;border-color:#fff}
+  .filterbar .tags button .ct{
+    margin-left:8px;font-size:9px;opacity:.7;
+  }
+  .filterbar .tags button.on .ct{opacity:.6}
+  .filterbar .right{display:flex;align-items:center;gap:24px}
+  .filterbar .toggle{
+    display:flex;border:1px solid var(--line);
+  }
+  .filterbar .toggle button{
+    appearance:none;background:transparent;color:var(--muted);
+    border:none;padding:8px 14px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+    cursor:default;
+  }
+  .filterbar .toggle button + button{border-left:1px solid var(--line)}
+  .filterbar .toggle button.on{background:#fff;color:#000}
+  .filterbar .sort{display:flex;align-items:center;gap:10px}
+  .filterbar .sort .arr{display:inline-flex;flex-direction:column;line-height:.5;font-size:8px;color:var(--muted)}
+
+  /* ────────────────────────────────────────────
+     02 — FEATURED (single hero project)
+     ──────────────────────────────────────────── */
+  .featured{padding:0 0 120px}
+  .featured .badge{
+    display:flex;align-items:center;gap:14px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);
+    margin-bottom:28px;
+  }
+  .featured .badge::before{content:"";width:24px;height:1px;background:var(--muted)}
+  .featured .badge b{color:#fff;font-weight:500}
+  .featured .frame{
+    display:grid;grid-template-columns:1.6fr 1fr;
+    gap:40px;align-items:stretch;
+  }
+  .featured .image .ph{aspect-ratio:5/4;height:100%;min-height:520px}
+  .featured .body{
+    display:flex;flex-direction:column;gap:24px;
+    padding:24px 0 24px 0;justify-content:space-between;
+  }
+  .featured .body h2{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(48px,5.5vw,84px);
+    line-height:.95;letter-spacing:-.03em;margin:0;
+  }
+  .featured .body h2 em{font-style:italic;color:#fff;font-weight:300}
+  .featured .body h2 small{
+    display:block;
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;
+    color:var(--muted);text-transform:uppercase;font-weight:400;font-style:normal;
+    margin-top:24px;
+  }
+  .featured .body p{
+    font-family:var(--sans);font-weight:300;
+    font-size:15px;line-height:1.75;color:#bdbdbd;margin:0;
+    max-width:420px;
+  }
+  .featured .body .meta{
+    display:grid;grid-template-columns:1fr 1fr;
+    border-top:1px solid var(--line);padding-top:24px;gap:18px 28px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .featured .body .meta b{display:block;color:#fff;font-weight:500;margin-bottom:4px;font-size:11px;letter-spacing:.22em}
+  .featured .body .cta{
+    display:inline-flex;align-items:center;gap:14px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;color:#fff;border-bottom:1px solid #fff;
+    padding-bottom:8px;align-self:flex-start;
+    transition:gap .35s ease;
+  }
+  .featured .body .cta:hover{gap:22px}
+
+  /* ────────────────────────────────────────────
+     03 — INDEX (the listing itself)
+     ──────────────────────────────────────────── */
+  .index{padding:24px 0 80px;border-top:1px solid var(--line);position:relative}
+  .index .head{
+    display:grid;grid-template-columns:auto 1fr auto;
+    gap:32px;align-items:flex-end;
+    margin-bottom:64px;
+  }
+  .index .head h3{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.03em;
+    margin:0;
+  }
+  .index .head .ribbon{
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:14px;
+    padding-bottom:22px;
+  }
+  .index .head .ribbon::before{content:"";width:32px;height:1px;background:var(--muted)}
+  .index .head .ribbon b{color:#fff}
+  .index .head .results{
+    text-align:right;font-family:var(--mono);font-size:10px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+    padding-bottom:18px;line-height:1.6;
+  }
+  .index .head .results b{
+    display:block;color:#fff;font-family:var(--serif);font-style:italic;
+    font-weight:300;font-size:42px;line-height:1;letter-spacing:-.02em;
+  }
+
+  /* ─ GRID VIEW ─ */
+  .projects-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:48px 32px;
+  }
+  .project{
+    display:flex;flex-direction:column;gap:0;
+    position:relative;
+    transition:transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .project:hover{transform:translateY(-4px)}
+  .project .img{
+    aspect-ratio:4/5;position:relative;
+    border:1px solid var(--line);
+    transition:border-color .35s ease;
+  }
+  .project:hover .img{border-color:#fff}
+  /* Featured-tall variant */
+  .project.tall .img{aspect-ratio:3/5}
+  .project.wide{grid-column:span 2}
+  .project.wide .img{aspect-ratio:16/9}
+  .project .num{
+    position:absolute;top:14px;left:14px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    color:rgba(255,255,255,.55);z-index:2;text-transform:uppercase;
+  }
+  .project .yr{
+    position:absolute;top:14px;right:14px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    color:rgba(255,255,255,.55);z-index:2;
+  }
+  .project .status{
+    position:absolute;bottom:14px;left:14px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    color:rgba(255,255,255,.6);text-transform:uppercase;
+    border:1px solid rgba(255,255,255,.35);padding:4px 8px;
+    background:rgba(0,0,0,.35);z-index:2;
+  }
+  .project .status.active{color:#fff;border-color:#fff}
+  .project .meta{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:22px 0 6px;gap:16px;
+  }
+  .project .meta .ttl{
+    font-family:var(--serif);font-weight:300;font-size:32px;
+    line-height:1.05;letter-spacing:-.02em;
+  }
+  .project .meta .ttl em{font-style:italic;color:#fff;font-weight:300}
+  .project .meta .cat{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    color:var(--muted);text-transform:uppercase;white-space:nowrap;
+  }
+  .project .sub{
+    display:flex;justify-content:space-between;gap:16px;
+    padding-top:8px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .project .sub .arr{color:#fff;opacity:.6;transition:transform .35s ease}
+  .project:hover .sub .arr{transform:translateX(6px);opacity:1}
+
+  /* ─ LIST VIEW (toggleable) ─ */
+  .projects-list{display:none;flex-direction:column;border-top:1px solid var(--line)}
+  body[data-view="list"] .projects-grid{display:none}
+  body[data-view="list"] .projects-list{display:flex}
+  .list-row{
+    display:grid;
+    grid-template-columns:80px 1.4fr 1fr 1fr 140px 40px;
+    gap:24px;align-items:center;
+    padding:28px 0;border-bottom:1px solid var(--line);
+    transition:padding-left .45s cubic-bezier(.2,.7,.2,1), background .45s;
+  }
+  .list-row:hover{padding-left:14px}
+  .list-row .num{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--muted)}
+  .list-row .ttl{
+    font-family:var(--serif);font-weight:300;font-size:32px;line-height:1;letter-spacing:-.02em;
+  }
+  .list-row .ttl em{font-style:italic}
+  .list-row .ttl small{
+    display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    color:var(--muted);text-transform:uppercase;margin-top:8px;font-weight:400;
+  }
+  .list-row .col{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+    color:var(--muted);text-transform:uppercase;
+  }
+  .list-row .col b{display:block;color:#fff;font-weight:500;margin-bottom:4px}
+  .list-row .status{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    color:var(--muted-2);text-transform:uppercase;
+    border:1px solid var(--line);padding:6px 10px;justify-self:start;
+  }
+  .list-row .status.active{color:#fff;border-color:#fff}
+  .list-row .arr{font-family:var(--mono);font-size:14px;color:#fff;opacity:.6;text-align:right;transition:transform .35s, opacity .35s}
+  .list-row:hover .arr{transform:translateX(6px);opacity:1}
+
+  /* Pagination */
+  .pagination{
+    display:grid;grid-template-columns:1fr auto 1fr;
+    gap:32px;align-items:center;margin-top:80px;
+    padding-top:32px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .pagination .prev{justify-self:start}
+  .pagination .next{justify-self:end;display:inline-flex;align-items:center;gap:14px;color:#fff;border-bottom:1px solid #fff;padding-bottom:6px}
+  .pagination .pages{display:flex;align-items:center;gap:14px}
+  .pagination .pages a{
+    width:28px;height:28px;border:1px solid var(--line);
+    display:inline-flex;align-items:center;justify-content:center;color:var(--muted);
+    font-size:10px;
+  }
+  .pagination .pages a.on{background:#fff;color:#000;border-color:#fff}
+  .pagination .pages .of{color:var(--muted-2);font-size:10px}
+
+  /* ────────────────────────────────────────────
+     04 — IN PROGRESS strip (typographic)
+     ──────────────────────────────────────────── */
+  .progress{
+    padding:120px 0 100px;border-top:1px solid var(--line);
+    position:relative;overflow:hidden;
+  }
+  .progress::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+    background-size:96px 96px;
+    mask-image:radial-gradient(ellipse 80% 60% at center, #000 30%, transparent 85%);
+  }
+  .progress .head{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:80px;align-items:flex-end;
+    margin-bottom:64px;
+  }
+  .progress h2{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:clamp(56px,9vw,140px);line-height:.9;letter-spacing:-.04em;
+    margin:0;
+  }
+  .progress h2 .lead{
+    display:block;font-family:var(--mono);font-size:11px;letter-spacing:.32em;
+    color:var(--muted);text-transform:uppercase;font-style:normal;
+    margin-bottom:28px;font-weight:400;
+  }
+  .progress .desc{
+    display:flex;flex-direction:column;gap:14px;max-width:380px;
+    padding-bottom:14px;justify-self:end;
+  }
+  .progress .desc .vline{width:48px;height:1px;background:#fff;opacity:.6}
+  .progress .desc p{
+    font-family:var(--sans);font-weight:300;font-size:14px;line-height:1.75;
+    color:#bdbdbd;margin:0;
+  }
+  .progress .rows{position:relative}
+  .progress .row{
+    display:grid;
+    grid-template-columns:120px 1fr 1.2fr 160px 60px;
+    gap:36px;align-items:flex-start;padding:32px 0;
+    border-top:1px solid var(--line);
+    transition:padding-left .55s cubic-bezier(.2,.7,.2,1);
+    position:relative;
+  }
+  .progress .row:last-child{border-bottom:1px solid var(--line)}
+  .progress .row:hover{padding-left:14px}
+  .progress .row .yr{
+    font-family:var(--mono);font-size:10px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted);padding-top:18px;
+  }
+  .progress .row .yr b{display:block;color:#fff;font-weight:500;font-size:13px;margin-bottom:6px}
+  .progress .row .ttl{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(32px,3.8vw,56px);line-height:1;letter-spacing:-.025em;
+    color:#fff;margin:0;transition:transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .progress .row:hover .ttl{transform:translateX(12px)}
+  .progress .row .ttl em{font-style:italic}
+  .progress .row .ttl small{
+    display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted);margin-top:14px;font-weight:400;
+  }
+  .progress .row .meta{
+    font-family:var(--sans);font-size:13px;line-height:1.7;color:#bdbdbd;
+    padding-top:18px;font-weight:300;
+  }
+  .progress .row .pct{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);padding-top:18px;
+  }
+  .progress .row .pct .bar{
+    margin-top:10px;height:1px;background:var(--line);position:relative;overflow:hidden;
+  }
+  .progress .row .pct .bar i{
+    position:absolute;left:0;top:0;height:100%;background:#fff;display:block;
+  }
+  .progress .row .pct b{color:#fff;font-weight:500;font-size:13px;display:block;margin-bottom:4px}
+  .progress .row .arr{
+    font-family:var(--mono);font-size:13px;color:#fff;opacity:.6;
+    padding-top:18px;text-align:right;transition:transform .35s, opacity .35s;
+  }
+  .progress .row:hover .arr{transform:translateX(6px);opacity:1}
+
+  /* ────────────────────────────────────────────
+     05 — CTA (geography + invitation)
+     ──────────────────────────────────────────── */
+  .cta-block{padding:140px 0 120px;border-top:1px solid var(--line)}
+  .cta-block .frame{
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+  }
+  .cta-block .left{display:flex;flex-direction:column;gap:24px}
+  .cta-block .left .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;
+  }
+  .cta-block .left .eyebrow::before{content:"";width:32px;height:1px;background:var(--muted)}
+  .cta-block .left h2{
+    font-family:var(--serif);font-weight:300;font-size:clamp(48px,6vw,88px);
+    line-height:.95;letter-spacing:-.03em;margin:0;
+  }
+  .cta-block .left h2 em{font-style:italic;color:var(--muted)}
+  .cta-block .left p{
+    font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.75;
+    color:#bdbdbd;margin:0;max-width:440px;
+  }
+  .cta-block .left .actions{display:flex;gap:20px;margin-top:8px;flex-wrap:wrap}
+  .cta-block .left .actions a{
+    display:inline-flex;align-items:center;gap:14px;
+    border:1px solid #fff;padding:18px 26px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.24em;
+    text-transform:uppercase;color:#fff;
+    transition:background .35s, color .35s;
+  }
+  .cta-block .left .actions a:hover{background:#fff;color:#000}
+  .cta-block .left .actions a.ghost{border-color:var(--line-2);color:var(--muted)}
+  .cta-block .left .actions a.ghost:hover{border-color:#fff;color:#fff;background:transparent}
+  .cta-block .right .ph{aspect-ratio:1/1;height:auto}
+
+  /* ────────────────────────────────────────────
+     06 — FOOTER (Map-forward, identical to home)
+     ──────────────────────────────────────────── */
+  .footer-wrap{padding:60px 40px 40px}
+  .footer{
+    background:#000;border:1px solid #fff;border-radius:32px;
+    padding:48px;position:relative;overflow:hidden;
+  }
+  .footer::before{content:"";position:absolute;inset:14px;border:1px dashed rgba(255,255,255,.15);border-radius:22px;pointer-events:none}
+  .footer .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:stretch;position:relative}
+  .map{
+    position:relative;border:1px solid rgba(255,255,255,.5);
+    border-radius:18px;
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+    overflow:hidden;min-height:360px;
+  }
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .map .pin{
+    position:absolute;left:48%;top:42%;width:14px;height:14px;border-radius:50%;background:#fff;
+    box-shadow:0 0 0 6px rgba(255,255,255,.15),0 0 0 14px rgba(255,255,255,.06);
+    transform:translate(-50%,-50%);
+  }
+  .map .pin::after{
+    content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;
+    border-radius:50%;border:1px solid rgba(255,255,255,.4);
+    transform:translate(-50%,-50%);animation:ping 2.6s ease-out infinite;
+  }
+  @keyframes ping{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}80%,100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+  .map .coord{
+    position:absolute;left:14px;bottom:14px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,.6);
+    border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.35);
+  }
+  .map .corner{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:rgba(255,255,255,.55);text-transform:uppercase}
+  .map .corner.tr{left:auto;right:14px;text-align:right}
+
+  .foot-right{display:flex;flex-direction:column;gap:32px;padding-left:8px;justify-content:space-between}
+  .foot-right .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+  .foot-right .top .logo .mk{width:34px;height:20px}
+  .foot-right .contact{display:flex;flex-direction:column;gap:6px;text-align:right;font-family:var(--sans);font-size:13px;color:#bdbdbd;font-weight:300;line-height:1.5}
+  .foot-right .contact b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;font-weight:400;margin-bottom:6px}
+  .foot-right .contact .ph-num{font-family:var(--serif);color:#fff;font-size:22px;font-weight:300;letter-spacing:-.01em;margin-top:4px}
+  .foot-nav{display:flex;flex-direction:column}
+  .foot-nav .col-tag{
+    font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:14px;
+  }
+  .foot-nav .col-tag::before{content:"";width:18px;height:1px;background:var(--muted)}
+  .foot-nav a{
+    font-family:var(--serif);font-weight:300;font-size:34px;line-height:1;letter-spacing:-.02em;
+    color:#fff;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);
+    display:flex;align-items:baseline;justify-content:space-between;transition:padding .3s ease;
+  }
+  .foot-nav a:last-child{border-bottom:none}
+  .foot-nav a .arr{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted)}
+  .foot-nav a:hover{padding-left:8px}
+  .foot-nav a em{font-style:italic;color:var(--muted)}
+  .copy{
+    margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.24em;
+    text-transform:uppercase;position:relative;
+  }
+  .copy .center{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+
+  /* ─── Responsive ─── */
+  @media (max-width:1100px){
+    .masthead{padding-top:140px}
+    .masthead .title-row{grid-template-columns:1fr;gap:36px}
+    .masthead .intro{justify-self:start;max-width:none}
+    .featured .frame{grid-template-columns:1fr;gap:24px}
+    .featured .image .ph{min-height:420px}
+    .projects-grid{grid-template-columns:repeat(2,1fr);gap:36px 24px}
+    .project.wide{grid-column:span 2}
+    .index .head{grid-template-columns:1fr;gap:18px}
+    .progress .head{grid-template-columns:1fr;gap:24px}
+    .progress .row{grid-template-columns:80px 1fr 1fr;gap:24px}
+    .progress .row .pct, .progress .row .arr{grid-column:1 / -1;text-align:left;padding-top:6px}
+    .list-row{grid-template-columns:50px 1.4fr 1fr 1fr;gap:18px}
+    .list-row .status, .list-row .arr{grid-column:1 / -1;justify-self:start}
+    .cta-block .frame{grid-template-columns:1fr;gap:36px}
+    .footer .grid{grid-template-columns:1fr}
+    section.block{padding:0 24px}
+    header.site{padding:18px 24px}
+    nav.primary{display:none}
+  }
+  @media (max-width:680px){
+    .projects-grid{grid-template-columns:1fr}
+    .project.wide{grid-column:span 1}
+    .footer{padding:28px;border-radius:22px}
+    .filterbar{flex-direction:column;align-items:flex-start;gap:18px}
+  }
+</style>
+</head>
+<body data-notes="on" data-view="grid">
+
+<button class="toggle-notes" id="notesToggle" type="button">◐ Wireframe notes · ON</button>
+
+<!-- ══════════════════════════ HEADER ══════════════════════════ -->
+<header class="site" id="siteHeader">
+  <a href="Home Page Wireframe.html" class="logo" aria-label="Practice Architecture">
+    <span class="mk" aria-hidden="true"></span>
+    <span class="word"><b>PRACTICE</b><small>ARCHITECTURE / STUDIO</small></span>
+  </a>
+  <nav class="primary" aria-label="Primary">
+    <a href="Home Page Wireframe.html">Home</a>
+    <a href="#" class="active">Projects</a>
+    <a href="#">Studio</a>
+    <a href="#">Journal</a>
+    <a href="#">Contact</a>
+    <a href="#" class="cta">Enquire ↗</a>
+  </nav>
+</header>
+
+<!-- ══════════════════════════ 01 MASTHEAD ══════════════════════════ -->
+<section class="block masthead">
+  <div class="container">
+    <div class="crumbs">
+      <a href="Home Page Wireframe.html">Practice</a>
+      <span class="sep">/</span>
+      <span class="here">Projects</span>
+      <span class="sep">/</span>
+      <span style="color:var(--muted-2)">Index · 2014—2026</span>
+    </div>
+
+    <div class="title-row">
+      <h1>
+        <span class="lead">— Index · 41 Works · 12 Countries</span>
+        Projects <em>&amp;<br>Places.</em>
+      </h1>
+      <div class="intro">
+        <span class="vline"></span>
+        <p>A working catalogue of completed and ongoing work — residential, civic, interior and landscape. Indexed by year, geography and discipline.</p>
+        <div class="stats">
+          <span><b>41</b>Built</span>
+          <span><b>06</b>Ongoing</span>
+          <span><b>12</b>Countries</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filterbar">
+      <div class="tags">
+        <span class="lbl">— Discipline /</span>
+        <button class="on">All<span class="ct">41</span></button>
+        <button>Residential<span class="ct">12</span></button>
+        <button>Commercial<span class="ct">08</span></button>
+        <button>Interior<span class="ct">15</span></button>
+        <button>Landscape<span class="ct">06</span></button>
+      </div>
+      <div class="right">
+        <div class="toggle" role="tablist" aria-label="View mode">
+          <button class="on" id="viewGrid">▦ Grid</button>
+          <button id="viewList">≡ List</button>
+        </div>
+        <div class="sort">
+          <span>Sort · Recent</span>
+          <span class="arr"><b>▲</b><b>▼</b></span>
+        </div>
+      </div>
+    </div>
+
+    <span class="note tr" style="top:130px;right:0">[01] page masthead · breadcrumbs · stats · filter + view toggle</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 02 FEATURED PROJECT ══════════════════════════ -->
+<section class="block featured">
+  <div class="container">
+    <div class="badge">
+      <span>—</span><b>FEATURED · 01 / 41</b><span style="color:var(--muted-2)">— Spotlight Project of the Month</span>
+    </div>
+    <div class="frame">
+      <div class="image">
+        <div class="ph">
+          <span class="corner">— PROJ / 01</span>
+          <span class="corner br">5:4 · DUSK</span>
+          <span class="x"></span>
+          IMG · 2400×1920
+        </div>
+      </div>
+      <div class="body">
+        <h2>
+          <em>Hafnarhús</em><br>Pavilion
+          <small>Reykjavík · Iceland · 2025</small>
+        </h2>
+        <p>A timber lantern at the harbour's edge — a single room held by twelve oak posts, lit by the long arctic dusk. Built as a winter reading room for the city library, the pavilion's open eastern wall reframes the bay as a single contemplative window.</p>
+        <div class="meta">
+          <span><b>Discipline</b>Architecture · Civic</span>
+          <span><b>Status</b>Completed · 2025</span>
+          <span><b>Area</b>240 m²</span>
+          <span><b>Client</b>City of Reykjavík</span>
+        </div>
+        <a class="cta" href="#">Open Case Study ↗ <span>01 / 41</span></a>
+      </div>
+    </div>
+    <span class="note" style="top:0;left:0">[02] featured · split layout · oversized image + editorial caption</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 03 PROJECT INDEX ══════════════════════════ -->
+<section class="block index">
+  <div class="container">
+    <div class="head">
+      <div class="ribbon"><b>02</b> · INDEX / CATALOGUE</div>
+      <h3>The <em>Catalogue.</em></h3>
+      <div class="results"><b>41</b>Works total</div>
+    </div>
+
+    <!-- GRID VIEW -->
+    <div class="projects-grid">
+      <a class="project wide" href="#">
+        <div class="img ph">
+          <span class="num">№ 02</span>
+          <span class="yr">2025</span>
+          <span class="status active">Completed</span>
+          <span class="x"></span>
+          IMG · 16:9 · WIDE
+        </div>
+        <div class="meta">
+          <span class="ttl">North Bank<br><em>Riverwalk Bridge</em></span>
+          <span class="cat">Civic · Bridge</span>
+        </div>
+        <div class="sub">
+          <span>London · UK</span>
+          <span>Steel · Concrete</span>
+          <span class="arr">↗</span>
+        </div>
+      </a>
+
+      <a class="project" href="#">
+        <div class="img ph">
+          <span class="num">№ 03</span>
+          <span class="yr">2024</span>
+          <span class="status">In Progress</span>
+          <span class="x"></span>
+          IMG · 4:5
+        </div>
+        <div class="meta">
+          <span class="ttl">Kasai Hall</span>
+          <span class="cat">Cultural</span>
+        </div>
+        <div class="sub"><span>Tokyo · JP</span><span>Stone</span><span class="arr">↗</span></div>
+      </a>
+
+      <a class="project" href="#">
+        <div class="img ph">
+          <span class="num">№ 04</span>
+          <span class="yr">2024</span>
+          <span class="status active">Completed</span>
+          <span class="x"></span>
+          IMG · 4:5
+        </div>
+        <div class="meta">
+          <span class="ttl"><em>Sound</em><br>Quarry</span>
+          <span class="cat">Concert</span>
+        </div>
+        <div class="sub"><span>Carrara · IT</span><span>Marble</span><span class="arr">↗</span></div>
+      </a>
+
+      <a class="project" href="#">
+        <div class="img ph">
+          <span class="num">№ 05</span>
+          <span class="yr">2023</span>
+          <span class="status active">Completed</span>
+          <span class="x"></span>
+          IMG · 4:5
+        </div>
+        <div class="meta">
+          <span class="ttl">House on the<br><em>Headland</em></span>
+          <span class="cat">Residential</span>
+        </div>
+        <div class="sub"><span>Connemara · IE</span><span>Stone · Glass</span><span class="arr">↗</span></div>
+      </a>
+
+      <a class="project tall" href="#">
+        <div class="img ph">
+          <span class="num">№ 06</span>
+          <span class="yr">2023</span>
+          <span class="status active">Completed</span>
+          <span class="x"></span>
+          IMG · 3:5 · TALL
+        </div>
+        <div class="meta">
+          <span class="ttl">Glasshouse<br><em>Refectory</em></span>
+          <span class="cat">Interior</span>
+        </div>
+        <div class="sub"><span>Cambridge · UK</span><span>Oak · Brass</span><span class="arr">↗</span></div>
+      </a>
+
+      <a class="project" href="#">
+        <div class="img ph">
+          <span class="num">№ 07</span>
+          <span class="yr">2022</span>
+          <span class="status active">Completed</span>
+          <span class="x"></span>
+          IMG · 4:5
+        </div>
+        <div class="meta">
+          <span class="ttl">Five Yard<br>Studios</span>
+          <span class="cat">Studio</span>
+        </div>
+        <div class="sub"><span>Margate · UK</span><span>Brick</span><span class="arr">↗</span></div>
+      </a>
+
+      <a class="project" href="#">
+        <div class="img ph">
+          <span class="num">№ 08</span>
+          <span class="yr">2022</span>
+          <span class="status active">Completed</span>
+          <span class="x"></span>
+          IMG · 4:5
+        </div>
+        <div class="meta">
+          <span class="ttl"><em>Atelier</em><br>Bermondsey</span>
+          <span class="cat">Interior · Office</span>
+        </div>
+        <div class="sub"><span>London · UK</span><span>Plaster</span><span class="arr">↗</span></div>
+      </a>
+
+      <a class="project wide" href="#">
+        <div class="img ph">
+          <span class="num">№ 09</span>
+          <span class="yr">2021</span>
+          <span class="status active">Completed</span>
+          <span class="x"></span>
+          IMG · 16:9 · WIDE
+        </div>
+        <div class="meta">
+          <span class="ttl">Aril Vineyard<br><em>Estate</em></span>
+          <span class="cat">Landscape · Residence</span>
+        </div>
+        <div class="sub">
+          <span>Mendoza · AR</span>
+          <span>Rammed Earth · Slate</span>
+          <span class="arr">↗</span>
+        </div>
+      </a>
+
+      <a class="project" href="#">
+        <div class="img ph">
+          <span class="num">№ 10</span>
+          <span class="yr">2021</span>
+          <span class="status active">Completed</span>
+          <span class="x"></span>
+          IMG · 4:5
+        </div>
+        <div class="meta">
+          <span class="ttl">Kettle<br>Mews</span>
+          <span class="cat">Residential</span>
+        </div>
+        <div class="sub"><span>Norfolk · UK</span><span>Brick</span><span class="arr">↗</span></div>
+      </a>
+
+      <a class="project" href="#">
+        <div class="img ph">
+          <span class="num">№ 11</span>
+          <span class="yr">2020</span>
+          <span class="status active">Completed</span>
+          <span class="x"></span>
+          IMG · 4:5
+        </div>
+        <div class="meta">
+          <span class="ttl">Maison<br><em>Étroite</em></span>
+          <span class="cat">Residential</span>
+        </div>
+        <div class="sub"><span>Paris · FR</span><span>Concrete</span><span class="arr">↗</span></div>
+      </a>
+    </div>
+
+    <!-- LIST VIEW (toggled on by view button) -->
+    <div class="projects-list" id="listView">
+      <div class="list-row" style="border-top:1px solid var(--line)">
+        <span class="num">№ 02</span>
+        <div class="ttl">North Bank Riverwalk Bridge<small>Steel · Concrete · 220 m span</small></div>
+        <div class="col"><b>Civic · Bridge</b>2025</div>
+        <div class="col"><b>London · UK</b>City of London</div>
+        <span class="status active">Completed</span>
+        <span class="arr">↗</span>
+      </div>
+      <div class="list-row">
+        <span class="num">№ 03</span>
+        <div class="ttl"><em>Kasai</em> Hall<small>Stone · Bronze · 1,400 m²</small></div>
+        <div class="col"><b>Cultural</b>2024</div>
+        <div class="col"><b>Tokyo · JP</b>Kasai District</div>
+        <span class="status">In Progress</span>
+        <span class="arr">↗</span>
+      </div>
+      <div class="list-row">
+        <span class="num">№ 04</span>
+        <div class="ttl">Sound Quarry Concert House<small>Marble · Steel · 800-seat</small></div>
+        <div class="col"><b>Concert</b>2024</div>
+        <div class="col"><b>Carrara · IT</b>Fondazione Henraux</div>
+        <span class="status active">Completed</span>
+        <span class="arr">↗</span>
+      </div>
+      <div class="list-row">
+        <span class="num">№ 05</span>
+        <div class="ttl">House on the <em>Headland</em><small>Stone · Glass · 320 m²</small></div>
+        <div class="col"><b>Residential</b>2023</div>
+        <div class="col"><b>Connemara · IE</b>Private</div>
+        <span class="status active">Completed</span>
+        <span class="arr">↗</span>
+      </div>
+      <div class="list-row">
+        <span class="num">№ 06</span>
+        <div class="ttl">Glasshouse <em>Refectory</em><small>Oak · Brass · 480 m²</small></div>
+        <div class="col"><b>Interior</b>2023</div>
+        <div class="col"><b>Cambridge · UK</b>Trinity College</div>
+        <span class="status active">Completed</span>
+        <span class="arr">↗</span>
+      </div>
+      <div class="list-row">
+        <span class="num">№ 07</span>
+        <div class="ttl">Five Yard Studios<small>Brick · Steel · Five units</small></div>
+        <div class="col"><b>Studio</b>2022</div>
+        <div class="col"><b>Margate · UK</b>Turner Estate</div>
+        <span class="status active">Completed</span>
+        <span class="arr">↗</span>
+      </div>
+    </div>
+
+    <div class="pagination">
+      <span class="prev">← Previous · 01</span>
+      <div class="pages">
+        <a class="on" href="#">01</a>
+        <a href="#">02</a>
+        <a href="#">03</a>
+        <a href="#">04</a>
+        <span class="of">/ 05</span>
+      </div>
+      <a class="next" href="#">Next · 03 →</a>
+    </div>
+
+    <span class="note" style="top:0;right:0">[03] index · grid + list toggle · mixed sizing (tall, wide, std)</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 04 IN PROGRESS (typography-led) ══════════════════════════ -->
+<section class="block progress">
+  <div class="container">
+    <div class="head">
+      <h2>
+        <span class="lead">— 04 / On The Drawing Board</span>
+        In <em>Progress.</em>
+      </h2>
+      <div class="desc">
+        <span class="vline"></span>
+        <p>A short index of unfinished work — drawings still in motion, sites still under negotiation, models still on tables. Status updated quarterly.</p>
+      </div>
+    </div>
+
+    <div class="rows">
+      <article class="row">
+        <div class="yr"><b>2026</b>SCHEMATIC</div>
+        <h3 class="ttl">Kasai Hall <em>—</em> East Wing<small>Tokyo · Japan · Phase II Cultural Block</small></h3>
+        <div class="meta">An extension to the original 2024 hall — a sunken theatre, a courtyard of plum trees, and a reading garden facing south.</div>
+        <div class="pct"><b>42%</b>Design Dev.<div class="bar"><i style="width:42%"></i></div></div>
+        <span class="arr">↗</span>
+      </article>
+
+      <article class="row">
+        <div class="yr"><b>2026</b>CONSTRUCTION</div>
+        <h3 class="ttl"><em>Maritime</em> Library<small>Ravenna · Italy · Civic / Public</small></h3>
+        <div class="meta">A reading room cantilevered over the Adriatic — concrete, weathered copper and a continuous southern terrace.</div>
+        <div class="pct"><b>78%</b>On Site<div class="bar"><i style="width:78%"></i></div></div>
+        <span class="arr">↗</span>
+      </article>
+
+      <article class="row">
+        <div class="yr"><b>2027</b>DESIGN DEV.</div>
+        <h3 class="ttl">Glen Almond <em>Bothy</em><small>Perthshire · Scotland · Residential</small></h3>
+        <div class="meta">A single-room dwelling built from local granite — a deliberately small house for a long writer's retreat.</div>
+        <div class="pct"><b>26%</b>Planning<div class="bar"><i style="width:26%"></i></div></div>
+        <span class="arr">↗</span>
+      </article>
+
+      <article class="row">
+        <div class="yr"><b>2027</b>CONCEPT</div>
+        <h3 class="ttl">Kallisto <em>Observatory</em><small>Crete · Greece · Research / Civic</small></h3>
+        <div class="meta">A research station for the Hellenic Astronomical Society — twelve concrete vaults aligned to the equinoctial sky.</div>
+        <div class="pct"><b>12%</b>Brief<div class="bar"><i style="width:12%"></i></div></div>
+        <span class="arr">↗</span>
+      </article>
+
+      <article class="row">
+        <div class="yr"><b>2028</b>FEASIBILITY</div>
+        <h3 class="ttl"><em>Vinland</em> Vineyard<small>Nova Scotia · Canada · Landscape / Residence</small></h3>
+        <div class="meta">A working vineyard at the limit of the growing zone — earthworks first, buildings second, a quiet refusal of the picturesque.</div>
+        <div class="pct"><b>06%</b>Site Studies<div class="bar"><i style="width:6%"></i></div></div>
+        <span class="arr">↗</span>
+      </article>
+    </div>
+
+    <span class="note" style="top:0;left:0">[04] typography-led · ongoing works · status bars · staggered rows</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 05 CTA ══════════════════════════ -->
+<section class="block cta-block">
+  <div class="container">
+    <div class="frame">
+      <div class="left">
+        <span class="eyebrow">— 05 / Invitation</span>
+        <h2>Have a site,<br>a brief, or<br>a <em>slow idea?</em></h2>
+        <p>We accept a small number of new commissions each year. Send a few lines about the place, the people and what you'd like to make — we'll write back.</p>
+        <div class="actions">
+          <a href="#">Begin a Project ↗</a>
+          <a href="#" class="ghost">Download Studio Profile — PDF</a>
+        </div>
+      </div>
+      <div class="right">
+        <div class="ph">
+          <span class="corner">— STUDIO / MODEL</span>
+          <span class="corner br">1:1 · B&amp;W</span>
+          <span class="x"></span>
+          IMG · MODEL PLATE
+        </div>
+      </div>
+    </div>
+    <span class="note" style="top:0;right:0">[05] CTA · invitation · paired with studio plate image</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 06 FOOTER (MAP-FORWARD) ══════════════════════════ -->
+<div class="footer-wrap">
+  <div class="container" style="position:relative">
+    <span class="note" style="top:24px;left:0">[06] map-forward footer · identical to home</span>
+    <footer class="footer">
+      <div class="grid">
+        <div class="map" aria-label="Studio location map">
+          <span class="corner">— LOCATED</span>
+          <span class="corner tr">SE1 / LDN</span>
+          <svg viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 90 L600 130" stroke="rgba(255,255,255,.18)"/>
+            <path d="M0 200 L600 240" stroke="rgba(255,255,255,.18)"/>
+            <path d="M0 320 L600 350" stroke="rgba(255,255,255,.18)"/>
+            <path d="M0 50 L600 30" stroke="rgba(255,255,255,.1)"/>
+            <path d="M120 0 L150 440" stroke="rgba(255,255,255,.18)"/>
+            <path d="M300 0 L325 440" stroke="rgba(255,255,255,.18)"/>
+            <path d="M460 0 L490 440" stroke="rgba(255,255,255,.18)"/>
+            <path d="M60 40 L540 40 L540 400 L60 400 Z" stroke="rgba(255,255,255,.22)" fill="none" stroke-dasharray="4 5"/>
+            <rect x="180" y="80" width="100" height="100" stroke="rgba(255,255,255,.32)" fill="rgba(255,255,255,.05)"/>
+            <rect x="340" y="240" width="120" height="120" stroke="rgba(255,255,255,.32)" fill="rgba(255,255,255,.05)"/>
+            <rect x="80" y="260" width="80" height="80" stroke="rgba(255,255,255,.22)" fill="none"/>
+            <path d="M0 380 C 150 360, 280 420, 600 400" stroke="rgba(255,255,255,.18)" fill="none" stroke-width="1.5"/>
+          </svg>
+          <span class="pin"></span>
+          <span class="coord">51.504° N · 0.086° W</span>
+        </div>
+
+        <div class="foot-right">
+          <div class="top">
+            <a href="Home Page Wireframe.html" class="logo">
+              <span class="mk" aria-hidden="true"></span>
+              <span class="word"><b>PRACTICE</b><small>ARCHITECTURE / STUDIO</small></span>
+            </a>
+            <div class="contact">
+              <b>visit · post</b>
+              <span>Practice Architecture</span>
+              <span>Unit 4 / Bermondsey Yard</span>
+              <span>London SE1 3UW</span>
+              <span class="ph-num">+44 20 7946 0102</span>
+            </div>
+          </div>
+          <nav class="foot-nav" aria-label="Footer">
+            <div class="col-tag">Studio · Pages</div>
+            <a href="Home Page Wireframe.html">Home <span class="arr">↗ 01</span></a>
+            <a href="#">Architecture <span class="arr">↗ 02</span></a>
+            <a href="#"><em>Interior</em> <span class="arr">↗ 03</span></a>
+            <a href="#">Planning <span class="arr">↗ 04</span></a>
+            <a href="#">Landscape <span class="arr">↗ 05</span></a>
+          </nav>
+        </div>
+      </div>
+      <div class="copy">
+        <span>© 2026 PRACTICE ARCHITECTURE</span>
+        <span class="center">ALL RIGHTS RESERVED</span>
+        <span>↑ BACK TO TOP</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Header scroll
+  const hdr = document.getElementById('siteHeader');
+  const onScroll = () => {
+    if (window.scrollY > 20) hdr.classList.add('scrolled');
+    else hdr.classList.remove('scrolled');
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Wireframe notes toggle
+  const btn = document.getElementById('notesToggle');
+  btn.addEventListener('click', () => {
+    const on = document.body.dataset.notes === 'on';
+    document.body.dataset.notes = on ? 'off' : 'on';
+    btn.textContent = on ? '◑ Wireframe notes · OFF' : '◐ Wireframe notes · ON';
+  });
+
+  // Grid / List view toggle
+  const vGrid = document.getElementById('viewGrid');
+  const vList = document.getElementById('viewList');
+  const setView = (mode) => {
+    document.body.dataset.view = mode;
+    vGrid.classList.toggle('on', mode === 'grid');
+    vList.classList.toggle('on', mode === 'list');
+  };
+  vGrid.addEventListener('click', () => setView('grid'));
+  vList.addEventListener('click', () => setView('list'));
+
+  // Filter chips (visual only — wireframe state)
+  document.querySelectorAll('.filterbar .tags button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.filterbar .tags button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>

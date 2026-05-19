@@ -1,0 +1,1412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hafnarhús Pavilion — Practice Architecture</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ────────────────────────────────────────────────
+     PRACTICE ARCHITECTURE — PROJECT DETAIL
+     Single project · monograph rhythm
+     ──────────────────────────────────────────────── */
+  :root{
+    --bg:#000;
+    --fg:#fff;
+    --muted:#a3a3a3;
+    --muted-2:#737373;
+    --line:#262626;
+    --line-2:#404040;
+    --note:#ffb347;
+    --serif:'Cormorant Garamond','Playfair Display',serif;
+    --sans:'Inter','Manrope',sans-serif;
+    --mono:'JetBrains Mono', monospace;
+    --tracking:-0.02em;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);letter-spacing:var(--tracking);
+    -webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  /* ─── Placeholder (consistent) ─── */
+  .ph{
+    position:relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 1px, transparent 1px 12px),
+      #0a0a0a;
+    border:1px solid var(--line);
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,.35);
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .ph::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.06)}
+  .ph .corner{position:absolute;top:10px;left:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,.4);text-transform:uppercase}
+  .ph .corner.br{top:auto;left:auto;bottom:10px;right:12px}
+  .ph .x{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(to top right, transparent calc(50% - .5px), rgba(255,255,255,.08) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+      linear-gradient(to top left,  transparent calc(50% - .5px), rgba(255,255,255,.08) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+  }
+  /* Technical drawing placeholder (whiter, faint grid) */
+  .ph.draw{
+    background:
+      linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0/40px 40px,
+      #050505;
+  }
+  .ph.draw::before{display:none}
+
+  /* ─── Wireframe annotation labels ─── */
+  body[data-notes="off"] .note{display:none !important}
+  .note{
+    position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--note);line-height:1.3;
+    pointer-events:none;z-index:50;
+  }
+  .note::before{
+    content:"";display:inline-block;width:8px;height:8px;border:1px solid var(--note);
+    border-radius:50%;margin-right:6px;vertical-align:middle;
+  }
+  .note.tr{text-align:right}
+  .note.tr::before{margin-right:0;margin-left:6px}
+
+  .toggle-notes{
+    position:fixed;top:18px;right:18px;z-index:100;
+    appearance:none;border:1px solid var(--note);background:transparent;
+    color:var(--note);font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    padding:8px 12px;text-transform:uppercase;cursor:default;
+  }
+  .toggle-notes:hover{background:rgba(255,179,71,.08)}
+  body[data-notes="off"] .toggle-notes{color:#666;border-color:#444}
+
+  /* ─── HEADER ─── */
+  header.site{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 40px;
+    transition:background .3s ease, backdrop-filter .3s ease, border-color .3s ease, padding .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.site.scrolled{
+    background:rgba(0,0,0,.55);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--line);padding:16px 40px;
+  }
+  .logo{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+  .logo .mk{width:30px;height:18px;border:1px solid #fff;display:flex;align-items:center;justify-content:center;position:relative}
+  .logo .mk::before{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.5)}
+  .logo .mk::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.4);transform:translateX(-.5px)}
+  .logo .word{display:flex;flex-direction:column;line-height:1.1}
+  .logo .word b{font-weight:500;letter-spacing:.32em}
+  .logo .word small{font-size:8.5px;letter-spacing:.32em;color:var(--muted);font-weight:300}
+  nav.primary{display:flex;align-items:center;gap:36px}
+  nav.primary a{
+    font-family:var(--sans);font-size:11px;font-weight:400;
+    letter-spacing:.24em;text-transform:uppercase;color:#fff;position:relative;padding:6px 0;
+  }
+  nav.primary a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+  nav.primary a:hover::after, nav.primary a.active::after{transform:scaleX(1)}
+  nav.primary a.active::after{opacity:.5}
+  nav.primary .cta{margin-left:8px;border:1px solid #fff;padding:10px 14px;font-size:10px;letter-spacing:.24em}
+
+  /* Reading progress (top thin bar) */
+  .progress-bar{
+    position:fixed;top:0;left:0;height:1px;background:#fff;width:0;
+    z-index:70;transition:width .1s linear;
+  }
+
+  section.block{position:relative;padding:0 40px}
+  .container{max-width:1440px;margin:0 auto;position:relative}
+
+  /* ────────────────────────────────────────────
+     01 — PROJECT MASTHEAD
+     ──────────────────────────────────────────── */
+  .masthead{padding:130px 0 0}
+  .crumbs{
+    display:flex;align-items:center;gap:14px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:48px;
+  }
+  .crumbs a{color:var(--muted)}.crumbs a:hover{color:#fff}
+  .crumbs .sep{opacity:.5}.crumbs .here{color:#fff}
+
+  .masthead .head{
+    display:grid;grid-template-columns:1fr auto;gap:32px;align-items:flex-end;
+    padding-bottom:36px;border-bottom:1px solid var(--line);margin-bottom:48px;
+  }
+  .masthead .lead{
+    font-family:var(--mono);font-size:11px;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:32px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .masthead .lead::before{content:"";width:32px;height:1px;background:var(--muted)}
+  .masthead .lead b{color:#fff;font-weight:500}
+  .masthead h1{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(76px,11vw,196px);line-height:.88;letter-spacing:-.04em;margin:0;
+  }
+  .masthead h1 em{font-style:italic;font-weight:300}
+  .masthead .right{
+    text-align:right;display:flex;flex-direction:column;gap:8px;padding-bottom:20px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .masthead .right b{color:#fff;font-weight:500}
+
+  /* Cover image — full-bleed cinematic */
+  .cover{
+    height:80vh;min-height:560px;max-height:920px;
+    position:relative;border:1px solid var(--line);
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 12px),
+      #0a0a0a;
+    overflow:hidden;
+  }
+  .cover .x{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(to top right, transparent calc(50% - .5px), rgba(255,255,255,.06) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+      linear-gradient(to top left,  transparent calc(50% - .5px), rgba(255,255,255,.06) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+  }
+  .cover .corner{
+    position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:rgba(255,255,255,.65);
+  }
+  .cover .corner.tl{top:18px;left:20px}
+  .cover .corner.tr{top:18px;right:20px}
+  .cover .corner.bl{bottom:18px;left:20px}
+  .cover .corner.br{bottom:18px;right:20px}
+  .cover .center-stamp{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    text-align:center;color:rgba(255,255,255,.65);font-family:var(--mono);
+    font-size:11px;letter-spacing:.32em;
+  }
+  .cover .center-stamp small{display:block;margin-top:8px;color:rgba(255,255,255,.4)}
+
+  /* ────────────────────────────────────────────
+     02 — DATASHEET (project facts)
+     ──────────────────────────────────────────── */
+  .datasheet{padding:90px 0 80px;border-bottom:1px solid var(--line)}
+  .datasheet .head{
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:14px;margin-bottom:36px;
+  }
+  .datasheet .head::before{content:"";width:32px;height:1px;background:var(--muted)}
+  .datasheet .head b{color:#fff;font-weight:500}
+  .datasheet .grid{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:32px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:32px 0;
+  }
+  .datasheet .grid .cell{
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .datasheet .grid .cell .k{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .datasheet .grid .cell .v{
+    font-family:var(--serif);font-weight:300;font-size:24px;line-height:1.05;
+    letter-spacing:-.015em;color:#fff;
+  }
+  .datasheet .grid .cell .v em{font-style:italic;color:var(--muted)}
+  .datasheet .grid .cell .sub{
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--muted-2);
+  }
+
+  /* ────────────────────────────────────────────
+     03 — NARRATIVE / OVERVIEW
+     ──────────────────────────────────────────── */
+  .narrative{padding:140px 0 120px;border-bottom:1px solid var(--line)}
+  .narrative .frame{
+    display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:flex-start;
+  }
+  .narrative .meta{
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);
+    display:flex;flex-direction:column;gap:18px;min-width:160px;
+    border-right:1px solid var(--line);padding-right:48px;
+  }
+  .narrative .meta b{color:#fff;font-weight:500}
+  .narrative .body{max-width:780px;display:flex;flex-direction:column;gap:24px}
+  .narrative .body .opener{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:clamp(28px,3vw,40px);line-height:1.25;letter-spacing:-.015em;
+    color:#fff;margin:0 0 8px;
+  }
+  .narrative .body .opener::first-letter{
+    font-family:var(--serif);font-weight:300;font-style:normal;
+    font-size:1.6em;line-height:.85;float:left;
+    margin:6px 14px 0 0;color:#fff;
+  }
+  .narrative .body p{
+    font-family:var(--sans);font-weight:300;font-size:15.5px;line-height:1.85;
+    color:#bdbdbd;margin:0;letter-spacing:.005em;
+  }
+  .narrative .body p .drop{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;
+    color:var(--muted);text-transform:uppercase;margin-right:6px;
+  }
+
+  /* ────────────────────────────────────────────
+     04 — GALLERY (asymmetric)
+     ──────────────────────────────────────────── */
+  .gallery{padding:140px 0;border-bottom:1px solid var(--line)}
+  .gallery .head{
+    display:grid;grid-template-columns:auto 1fr auto;
+    gap:32px;align-items:baseline;margin-bottom:48px;
+    padding-bottom:14px;border-bottom:1px solid var(--line);
+  }
+  .gallery .head .lbl{
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .gallery .head .lbl b{color:#fff}
+  .gallery .head h2{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:clamp(36px,4vw,64px);line-height:1;letter-spacing:-.025em;margin:0;
+  }
+  .gallery .head .count{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+  }
+
+  .gallery .grid{
+    display:grid;grid-template-columns:repeat(12,1fr);gap:24px;
+  }
+  .gimg{position:relative}
+  .gimg .ph{width:100%;height:100%;aspect-ratio:auto}
+  .gimg .caption{
+    margin-top:10px;display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .gimg .caption b{color:#fff;font-weight:500}
+  .gimg .caption em{font-style:normal;color:var(--muted-2)}
+
+  /* asymmetric sizes */
+  .gimg.w7{grid-column:span 7}
+  .gimg.w5{grid-column:span 5}
+  .gimg.w6{grid-column:span 6}
+  .gimg.w4{grid-column:span 4}
+  .gimg.w8{grid-column:span 8}
+  .gimg.w12{grid-column:span 12}
+  .gimg.r45 .ph{aspect-ratio:4/5}
+  .gimg.r54 .ph{aspect-ratio:5/4}
+  .gimg.r169 .ph{aspect-ratio:16/9}
+  .gimg.r43 .ph{aspect-ratio:4/3}
+  .gimg.r34 .ph{aspect-ratio:3/4}
+
+  /* full-bleed pull-quote */
+  .pullquote{
+    padding:140px 0;border-bottom:1px solid var(--line);
+    position:relative;text-align:center;
+  }
+  .pullquote::before{
+    content:"";position:absolute;left:50%;top:32px;
+    width:1px;height:48px;background:#fff;opacity:.5;
+  }
+  .pullquote .lead{
+    font-family:var(--mono);font-size:10px;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:64px;
+  }
+  .pullquote blockquote{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:clamp(36px,5.5vw,82px);
+    line-height:1.05;letter-spacing:-.025em;margin:0;
+    max-width:1080px;margin-left:auto;margin-right:auto;
+  }
+  .pullquote blockquote .mark{
+    color:var(--muted);font-style:italic;
+  }
+  .pullquote .attrib{
+    margin-top:64px;display:inline-flex;flex-direction:column;align-items:center;
+    gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .pullquote .attrib::before{content:"";width:24px;height:1px;background:var(--muted);margin-bottom:10px}
+  .pullquote .attrib b{color:#fff;font-family:var(--serif);font-style:italic;font-size:18px;font-weight:400;letter-spacing:-.01em;text-transform:none}
+
+  /* ────────────────────────────────────────────
+     05 — DRAWINGS (technical)
+     ──────────────────────────────────────────── */
+  .drawings{padding:140px 0 120px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .drawings::before{
+    /* faint drafting grid */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+    background-size:96px 96px;
+    mask-image:radial-gradient(ellipse 80% 60% at center, #000 30%, transparent 85%);
+  }
+  .drawings .head{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:80px;align-items:flex-end;
+    margin-bottom:48px;position:relative;
+  }
+  .drawings h2{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:clamp(56px,9vw,140px);line-height:.9;letter-spacing:-.04em;margin:0;
+  }
+  .drawings h2 .lead{
+    display:block;font-family:var(--mono);font-size:11px;letter-spacing:.32em;
+    color:var(--muted);text-transform:uppercase;font-style:normal;margin-bottom:28px;font-weight:400;
+  }
+  .drawings .desc{
+    display:flex;flex-direction:column;gap:14px;max-width:380px;
+    padding-bottom:14px;justify-self:end;
+  }
+  .drawings .desc .vline{width:48px;height:1px;background:#fff;opacity:.6}
+  .drawings .desc p{font-family:var(--sans);font-weight:300;font-size:14px;line-height:1.75;color:#bdbdbd;margin:0}
+
+  .drawings .strip{
+    display:flex;align-items:center;justify-content:space-between;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:14px 0;margin-bottom:48px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted);gap:24px;flex-wrap:wrap;
+  }
+  .drawings .strip span{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+  .drawings .strip span::before{content:"";width:6px;height:6px;border:1px solid var(--muted)}
+  .drawings .strip span:nth-child(odd)::before{transform:rotate(45deg)}
+
+  .drawings .sheets{
+    display:grid;grid-template-columns:repeat(12,1fr);gap:24px;position:relative;
+  }
+  .sheet{
+    grid-column:span 6;display:flex;flex-direction:column;
+  }
+  .sheet.wide{grid-column:span 12}
+  .sheet.third{grid-column:span 4}
+  .sheet .frame{
+    border:1px solid var(--line-2);padding:14px;
+    background:#000;position:relative;
+  }
+  .sheet .frame::before{
+    content:"";position:absolute;inset:6px;
+    border:1px dashed rgba(255,255,255,.18);
+    pointer-events:none;
+  }
+  .sheet .ph{aspect-ratio:3/2;border:none}
+  .sheet.wide .ph{aspect-ratio:21/9}
+  .sheet.third .ph{aspect-ratio:1/1}
+  .sheet .caption{
+    display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;
+    padding:14px 0 0;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .sheet .caption b{color:#fff;font-weight:500}
+  .sheet .caption .ttl{
+    color:#fff;font-family:var(--serif);font-weight:400;font-size:15px;
+    letter-spacing:-.005em;text-transform:none;font-style:italic;
+  }
+  .sheet .caption .scale{color:var(--muted-2)}
+
+  /* ────────────────────────────────────────────
+     06 — MATERIALS / SPECIFICATIONS
+     ──────────────────────────────────────────── */
+  .materials{padding:140px 0;border-bottom:1px solid var(--line)}
+  .materials .head{
+    display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:flex-end;
+    margin-bottom:48px;padding-bottom:14px;border-bottom:1px solid var(--line);
+  }
+  .materials .head .lbl{
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .materials .head .lbl b{color:#fff}
+  .materials .head h2{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:clamp(36px,4vw,64px);line-height:1;letter-spacing:-.025em;margin:0;text-align:right;
+  }
+  .materials .rows{display:flex;flex-direction:column}
+  .mat-row{
+    display:grid;grid-template-columns:60px 240px 1fr 1.2fr 120px;
+    gap:32px;align-items:flex-start;padding:28px 0;
+    border-bottom:1px solid var(--line);
+    transition:padding-left .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .mat-row:hover{padding-left:14px}
+  .mat-row .n{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--muted)}
+  .mat-row .swatch{
+    height:80px;border:1px solid var(--line-2);position:relative;overflow:hidden;
+  }
+  .mat-row .swatch::before{
+    content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 1px, transparent 1px 8px),
+      #0a0a0a;
+  }
+  .mat-row .swatch.s2::before{background:repeating-linear-gradient(180deg, rgba(255,255,255,.08) 0 1px, transparent 1px 6px), #0a0a0a}
+  .mat-row .swatch.s3::before{background:radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0/8px 8px, #0a0a0a}
+  .mat-row .swatch.s4::before{background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.02)), #0a0a0a}
+  .mat-row .swatch.s5::before{background:repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 2px, transparent 2px 14px), #0a0a0a}
+  .mat-row .swatch .tag{
+    position:absolute;left:8px;bottom:8px;
+    font-family:var(--mono);font-size:9px;letter-spacing:.18em;
+    color:rgba(255,255,255,.55);text-transform:uppercase;
+  }
+  .mat-row .name{
+    font-family:var(--serif);font-weight:300;font-size:28px;line-height:1.05;
+    letter-spacing:-.02em;color:#fff;
+  }
+  .mat-row .name em{font-style:italic;color:var(--muted)}
+  .mat-row .name small{
+    display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);margin-top:8px;font-weight:400;
+  }
+  .mat-row .mat-note{
+    font-family:var(--sans);font-weight:300;font-size:13.5px;line-height:1.7;color:#bdbdbd;
+    margin:0;
+  }
+  .mat-row .src{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--muted);
+    text-transform:uppercase;text-align:right;line-height:1.6;
+  }
+  .mat-row .src b{color:#fff;display:block;font-weight:500;font-size:11px}
+
+  /* ────────────────────────────────────────────
+     07 — TIMELINE / PROCESS
+     ──────────────────────────────────────────── */
+  .timeline{padding:140px 0 120px;border-bottom:1px solid var(--line)}
+  .timeline .head{
+    display:grid;grid-template-columns:1fr auto;gap:40px;align-items:baseline;
+    margin-bottom:48px;padding-bottom:14px;border-bottom:1px solid var(--line);
+  }
+  .timeline h2{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:clamp(36px,4vw,64px);line-height:1;letter-spacing:-.025em;margin:0;
+  }
+  .timeline h2 .lead{
+    display:block;font-family:var(--mono);font-size:11px;letter-spacing:.32em;
+    color:var(--muted);text-transform:uppercase;font-style:normal;margin-bottom:18px;font-weight:400;
+  }
+  .timeline .head .total{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);text-align:right;line-height:1.6;
+  }
+  .timeline .head .total b{color:#fff;font-family:var(--serif);font-style:italic;font-weight:300;font-size:36px;letter-spacing:-.02em;display:block;line-height:1}
+
+  .tline{position:relative;padding-left:32px}
+  .tline::before{
+    content:"";position:absolute;left:7px;top:0;bottom:0;width:1px;background:var(--line);
+  }
+  .tl-step{
+    position:relative;padding:18px 0 24px 0;
+    display:grid;grid-template-columns:160px 1fr 1fr;gap:32px;
+    border-bottom:1px solid var(--line);
+  }
+  .tl-step::before{
+    content:"";position:absolute;left:-32px;top:30px;
+    width:15px;height:15px;border:1px solid #fff;
+    background:#000;border-radius:50%;
+  }
+  .tl-step.done::before{background:#fff}
+  .tl-step .date{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted);padding-top:6px;
+  }
+  .tl-step .date b{display:block;color:#fff;font-weight:500;font-size:13px;margin-bottom:4px}
+  .tl-step .ttl{
+    font-family:var(--serif);font-weight:300;font-size:28px;line-height:1.05;
+    letter-spacing:-.02em;color:#fff;
+  }
+  .tl-step .ttl em{font-style:italic}
+  .tl-step .desc{
+    font-family:var(--sans);font-weight:300;font-size:13.5px;line-height:1.75;color:#bdbdbd;
+    padding-top:6px;
+  }
+
+  /* ────────────────────────────────────────────
+     08 — CREDITS
+     ──────────────────────────────────────────── */
+  .credits{padding:120px 0;border-bottom:1px solid var(--line)}
+  .credits .head{
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:14px;margin-bottom:36px;
+  }
+  .credits .head::before{content:"";width:32px;height:1px;background:var(--muted)}
+  .credits .head b{color:#fff}
+  .credits .colset{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:32px;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .credits .col h4{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:400;
+  }
+  .credits .col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .credits .col ul li{
+    font-family:var(--serif);font-weight:300;font-size:17px;line-height:1.3;
+    letter-spacing:-.01em;color:#fff;
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    padding-bottom:6px;border-bottom:1px solid var(--line);
+  }
+  .credits .col ul li em{font-style:italic;color:var(--muted)}
+  .credits .col ul li small{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;
+    color:var(--muted-2);text-transform:uppercase;
+  }
+
+  /* ────────────────────────────────────────────
+     09 — NEXT PROJECT
+     ──────────────────────────────────────────── */
+  .next-project{padding:120px 0 140px;position:relative;border-bottom:1px solid var(--line)}
+  .next-project .nav{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:48px;
+  }
+  .next-project .nav a{color:#fff;display:inline-flex;align-items:center;gap:14px;border-bottom:1px solid #fff;padding-bottom:6px}
+  .next-project .nav .index{color:var(--muted)}
+  .next-project .frame{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end;
+    position:relative;
+  }
+  .next-project .image .ph{aspect-ratio:5/4;min-height:480px}
+  .next-project .body{display:flex;flex-direction:column;gap:20px;padding-bottom:24px}
+  .next-project .body .lead{
+    font-family:var(--mono);font-size:11px;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:14px;
+  }
+  .next-project .body .lead::before{content:"";width:32px;height:1px;background:var(--muted)}
+  .next-project .body h2{
+    font-family:var(--serif);font-weight:300;font-size:clamp(48px,6vw,96px);
+    line-height:.95;letter-spacing:-.03em;margin:0;
+  }
+  .next-project .body h2 em{font-style:italic;color:var(--muted)}
+  .next-project .body .meta{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;
+    padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .next-project .body .meta b{display:block;color:#fff;font-weight:500;margin-bottom:4px;font-size:11px}
+  .next-project .body .cta{
+    display:inline-flex;align-items:center;gap:14px;align-self:flex-start;
+    border:1px solid #fff;padding:18px 26px;font-family:var(--mono);
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#fff;
+    transition:background .35s, color .35s;margin-top:8px;
+  }
+  .next-project .body .cta:hover{background:#fff;color:#000}
+
+  /* ────────────────────────────────────────────
+     10 — FOOTER (Map-forward, identical)
+     ──────────────────────────────────────────── */
+  .footer-wrap{padding:60px 40px 40px}
+  .footer{
+    background:#000;border:1px solid #fff;border-radius:32px;
+    padding:48px;position:relative;overflow:hidden;
+  }
+  .footer::before{content:"";position:absolute;inset:14px;border:1px dashed rgba(255,255,255,.15);border-radius:22px;pointer-events:none}
+  .footer .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:stretch;position:relative}
+  .map{
+    position:relative;border:1px solid rgba(255,255,255,.5);
+    border-radius:18px;
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+    overflow:hidden;min-height:360px;
+  }
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .map .pin{
+    position:absolute;left:48%;top:42%;width:14px;height:14px;border-radius:50%;background:#fff;
+    box-shadow:0 0 0 6px rgba(255,255,255,.15),0 0 0 14px rgba(255,255,255,.06);transform:translate(-50%,-50%);
+  }
+  .map .pin::after{
+    content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;
+    border-radius:50%;border:1px solid rgba(255,255,255,.4);
+    transform:translate(-50%,-50%);animation:ping 2.6s ease-out infinite;
+  }
+  @keyframes ping{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}80%,100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+  .map .coord{
+    position:absolute;left:14px;bottom:14px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,.6);
+    border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.35);
+  }
+  .map .corner{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:rgba(255,255,255,.55);text-transform:uppercase}
+  .map .corner.tr{left:auto;right:14px;text-align:right}
+
+  .foot-right{display:flex;flex-direction:column;gap:32px;padding-left:8px;justify-content:space-between}
+  .foot-right .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+  .foot-right .top .logo .mk{width:34px;height:20px}
+  .foot-right .contact{display:flex;flex-direction:column;gap:6px;text-align:right;font-family:var(--sans);font-size:13px;color:#bdbdbd;font-weight:300;line-height:1.5}
+  .foot-right .contact b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;font-weight:400;margin-bottom:6px}
+  .foot-right .contact .ph-num{font-family:var(--serif);color:#fff;font-size:22px;font-weight:300;letter-spacing:-.01em;margin-top:4px}
+  .foot-nav{display:flex;flex-direction:column}
+  .foot-nav .col-tag{
+    font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:14px;
+  }
+  .foot-nav .col-tag::before{content:"";width:18px;height:1px;background:var(--muted)}
+  .foot-nav a{
+    font-family:var(--serif);font-weight:300;font-size:34px;line-height:1;letter-spacing:-.02em;
+    color:#fff;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);
+    display:flex;align-items:baseline;justify-content:space-between;transition:padding .3s ease;
+  }
+  .foot-nav a:last-child{border-bottom:none}
+  .foot-nav a .arr{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted)}
+  .foot-nav a:hover{padding-left:8px}
+  .foot-nav a em{font-style:italic;color:var(--muted)}
+  .copy{
+    margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.24em;
+    text-transform:uppercase;position:relative;
+  }
+  .copy .center{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+
+  /* ─── Responsive ─── */
+  @media (max-width:1100px){
+    section.block{padding:0 24px}
+    header.site{padding:18px 24px}
+    nav.primary{display:none}
+    .masthead .head{grid-template-columns:1fr;gap:24px}
+    .masthead .right{text-align:left}
+    .datasheet .grid{grid-template-columns:repeat(3,1fr)}
+    .narrative .frame{grid-template-columns:1fr;gap:32px}
+    .narrative .meta{border-right:none;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:24px}
+    .gallery .grid{grid-template-columns:repeat(6,1fr)}
+    .gimg.w7,.gimg.w5,.gimg.w6,.gimg.w4,.gimg.w8,.gimg.w12{grid-column:span 6}
+    .drawings .head{grid-template-columns:1fr;gap:24px}
+    .drawings .desc{justify-self:start;max-width:none}
+    .sheet{grid-column:span 12}
+    .sheet.third{grid-column:span 6}
+    .mat-row{grid-template-columns:40px 120px 1fr;gap:18px}
+    .mat-row .mat-note,.mat-row .src{grid-column:1 / -1;text-align:left}
+    .tl-step{grid-template-columns:120px 1fr;gap:18px}
+    .tl-step .desc{grid-column:1 / -1}
+    .credits .colset{grid-template-columns:repeat(2,1fr)}
+    .next-project .frame{grid-template-columns:1fr;gap:24px}
+    .next-project .image .ph{min-height:360px}
+    .footer .grid{grid-template-columns:1fr}
+    .materials .head{grid-template-columns:1fr;gap:18px}
+    .materials .head h2{text-align:left}
+  }
+  @media (max-width:680px){
+    .datasheet .grid{grid-template-columns:repeat(2,1fr)}
+    .credits .colset{grid-template-columns:1fr}
+    .gallery .grid{grid-template-columns:1fr}
+    .gimg.w7,.gimg.w5,.gimg.w6,.gimg.w4,.gimg.w8,.gimg.w12{grid-column:span 1}
+    .footer{padding:28px;border-radius:22px}
+  }
+</style>
+</head>
+<body data-notes="on">
+
+<button class="toggle-notes" id="notesToggle" type="button">◐ Wireframe notes · ON</button>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- HEADER -->
+<header class="site" id="siteHeader">
+  <a href="Home Page Wireframe.html" class="logo" aria-label="Practice Architecture">
+    <span class="mk" aria-hidden="true"></span>
+    <span class="word"><b>PRACTICE</b><small>ARCHITECTURE / STUDIO</small></span>
+  </a>
+  <nav class="primary" aria-label="Primary">
+    <a href="Home Page Wireframe.html">Home</a>
+    <a href="Project Listing Wireframe.html" class="active">Projects</a>
+    <a href="#">Studio</a>
+    <a href="#">Journal</a>
+    <a href="#">Contact</a>
+    <a href="#" class="cta">Enquire ↗</a>
+  </nav>
+</header>
+
+<!-- 01 MASTHEAD -->
+<section class="block masthead">
+  <div class="container">
+    <div class="crumbs">
+      <a href="Home Page Wireframe.html">Practice</a>
+      <span class="sep">/</span>
+      <a href="Project Listing Wireframe.html">Projects</a>
+      <span class="sep">/</span>
+      <span class="here">№ 01 · Hafnarhús Pavilion</span>
+    </div>
+
+    <div class="head">
+      <div>
+        <div class="lead"><b>№ 01 / 41</b> · Civic / Pavilion · 2025</div>
+        <h1><em>Hafnarhús</em><br>Pavilion.</h1>
+      </div>
+      <div class="right">
+        <span><b>Reykjavík</b>Iceland · 64°9′N</span>
+        <span><b>240 m²</b>Floor area</span>
+        <span><b>RIBA Award</b>Shortlisted 2025</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="cover" aria-hidden="true">
+      <span class="x"></span>
+      <span class="corner tl">— COVER / 01 · DUSK · NORTH ELEVATION</span>
+      <span class="corner tr">IMG · 3840 × 2160</span>
+      <span class="corner bl">© PRACTICE · 2025</span>
+      <span class="corner br">CAM · ARRI · 50MM</span>
+      <span class="center-stamp">— FULL BLEED HERO IMAGE —<small>4:3 / 5:4 / 16:9 · cinematic</small></span>
+    </div>
+    <span class="note" style="top:130px;left:0">[01] masthead · breadcrumbs · oversized title · cover hero image full-bleed</span>
+  </div>
+</section>
+
+<!-- 02 DATASHEET -->
+<section class="block datasheet">
+  <div class="container">
+    <div class="head">— <b>02</b> / Project Datasheet · Specifications</div>
+    <div class="grid">
+      <div class="cell"><span class="k">Year</span><span class="v">2025</span><span class="sub">Commission 2022</span></div>
+      <div class="cell"><span class="k">Type</span><span class="v">Pavilion</span><span class="sub">Civic / Reading</span></div>
+      <div class="cell"><span class="k">Status</span><span class="v">Completed</span><span class="sub">Opened Oct 2025</span></div>
+      <div class="cell"><span class="k">Location</span><span class="v">Reykjavík</span><span class="sub">Iceland · IS</span></div>
+      <div class="cell"><span class="k">Area</span><span class="v">240 m²</span><span class="sub">2,583 sq ft</span></div>
+      <div class="cell"><span class="k">Budget</span><span class="v"><em>Undisclosed</em></span><span class="sub">Public + Private</span></div>
+
+      <div class="cell"><span class="k">Client</span><span class="v">City of Reykjavík</span><span class="sub">Public</span></div>
+      <div class="cell"><span class="k">Awards</span><span class="v">RIBA · 2025</span><span class="sub">Shortlist</span></div>
+      <div class="cell"><span class="k">Lead</span><span class="v">M. Holt</span><span class="sub">Principal</span></div>
+      <div class="cell"><span class="k">Team</span><span class="v">07 people</span><span class="sub">2022 — 2025</span></div>
+      <div class="cell"><span class="k">Engineer</span><span class="v">Verkís</span><span class="sub">Structural</span></div>
+      <div class="cell"><span class="k">Photography</span><span class="v"><em>Lárus Sigurðsson</em></span><span class="sub">all rights</span></div>
+    </div>
+    <span class="note" style="top:60px;right:0">[02] datasheet · 6-col fact grid · serif values, mono keys</span>
+  </div>
+</section>
+
+<!-- 03 NARRATIVE -->
+<section class="block narrative">
+  <div class="container">
+    <div class="frame">
+      <div class="meta">
+        <span><b>—</b> 03 / Essay</span>
+        <span>Lat <b>64.146° N</b></span>
+        <span>Lon <b>21.940° W</b></span>
+        <span>Elev <b>06 m</b></span>
+        <span>Reading <b>4 min</b></span>
+      </div>
+      <div class="body">
+        <p class="opener">A timber lantern at the harbour's edge — a single room held by twelve oak posts, lit by the long arctic dusk. The pavilion was conceived as a winter reading room for the city library, a quiet civic threshold between the working harbour and the old quarter behind it.</p>
+        <p><span class="drop">— I —</span>The brief asked for something modest. A room of perhaps three hundred square metres, open to the harbour, that could shelter readers, lectures and the occasional small recital. We responded with a single volume: 18 metres by 13 metres, held by twelve oak posts arranged on a 4.5-metre grid, with no internal walls.</p>
+        <p>The eastern wall is open. A full-height glazing line — twelve panes corresponding to twelve bays — frames the harbour as a single, slowly-moving picture. In winter the room receives less than five hours of direct light; the orientation is calibrated so that the December sun grazes the western wall at its lowest, briefly turning the entire interior a tobacco-warm gold.</p>
+        <p><span class="drop">— II —</span>Structure is the architecture. The twelve oak posts, milled from a single grove in Finland, carry a slatted spruce ceiling of seventy-two beams. There is no ornament. The floor is poured concrete, scored on the same 4.5-metre module. The walls — those that exist — are limewashed plaster on cross-laminated timber.</p>
+        <p>What we did not do is more important than what we did. We did not orient the building to the iconic mountain to the north. We did not raise it on a plinth, although the harbour wall offered a tempting one. We did not articulate the entrance. The pavilion is entered through a low cut in the western wall; you stoop slightly and then you are inside, with the bay laid out before you. A small civic gesture, made carefully.</p>
+      </div>
+    </div>
+    <span class="note tr" style="top:60px;right:0">[03] narrative · drop-cap italic opener · numbered essay marks · &lt;4 min read</span>
+  </div>
+</section>
+
+<!-- 04 GALLERY -->
+<section class="block gallery">
+  <div class="container">
+    <div class="head">
+      <span class="lbl">— <b>04</b> / Photography</span>
+      <h2>Selected <em>views.</em></h2>
+      <span class="count">12 Plates · MMXXV</span>
+    </div>
+
+    <div class="grid">
+      <figure class="gimg w7 r54">
+        <div class="ph">
+          <span class="corner">— PLATE 01 / EAST ELEVATION</span>
+          <span class="corner br">5:4 · DAWN</span>
+          <span class="x"></span>
+          IMG · 3000×2400
+        </div>
+        <figcaption class="caption"><b>01.</b><em>East elevation, harbour at dawn</em><span>5:4 · 3000×2400</span></figcaption>
+      </figure>
+
+      <figure class="gimg w5 r45">
+        <div class="ph">
+          <span class="corner">— 02</span>
+          <span class="corner br">4:5</span>
+          <span class="x"></span>
+          IMG · INTERIOR
+        </div>
+        <figcaption class="caption"><b>02.</b><em>Reading hall, looking south</em><span>4:5</span></figcaption>
+      </figure>
+
+      <figure class="gimg w4 r34">
+        <div class="ph">
+          <span class="corner">— 03 / DETAIL</span>
+          <span class="corner br">3:4</span>
+          <span class="x"></span>
+          IMG · POST · DETAIL
+        </div>
+        <figcaption class="caption"><b>03.</b><em>Oak post, base detail</em><span>3:4</span></figcaption>
+      </figure>
+
+      <figure class="gimg w4 r34">
+        <div class="ph">
+          <span class="corner">— 04</span>
+          <span class="corner br">3:4</span>
+          <span class="x"></span>
+          IMG · CEILING
+        </div>
+        <figcaption class="caption"><b>04.</b><em>Slatted spruce ceiling</em><span>3:4</span></figcaption>
+      </figure>
+
+      <figure class="gimg w4 r34">
+        <div class="ph">
+          <span class="corner">— 05</span>
+          <span class="corner br">3:4 · DUSK</span>
+          <span class="x"></span>
+          IMG · DUSK
+        </div>
+        <figcaption class="caption"><b>05.</b><em>December dusk, 14:42</em><span>3:4</span></figcaption>
+      </figure>
+
+      <figure class="gimg w12 r169">
+        <div class="ph">
+          <span class="corner">— PLATE 06 / NIGHT</span>
+          <span class="corner br">16:9 · CINEMA</span>
+          <span class="x"></span>
+          IMG · 5760×3240 · PANORAMA
+        </div>
+        <figcaption class="caption"><b>06.</b><em>Full-bleed panorama — night, looking east across the bay</em><span>16:9 · panorama</span></figcaption>
+      </figure>
+
+      <figure class="gimg w6 r43">
+        <div class="ph">
+          <span class="corner">— 07 / NORTH</span>
+          <span class="corner br">4:3</span>
+          <span class="x"></span>
+          IMG · CONTEXT
+        </div>
+        <figcaption class="caption"><b>07.</b><em>North approach from old harbour</em><span>4:3</span></figcaption>
+      </figure>
+
+      <figure class="gimg w6 r43">
+        <div class="ph">
+          <span class="corner">— 08</span>
+          <span class="corner br">4:3 · MODEL</span>
+          <span class="x"></span>
+          IMG · 1:50 MODEL
+        </div>
+        <figcaption class="caption"><b>08.</b><em>Working model, 1:50 — oak &amp; basswood</em><span>4:3</span></figcaption>
+      </figure>
+    </div>
+
+    <span class="note" style="top:0;left:0">[04] gallery · asymmetric 12-col grid · captions with plate № &amp; format</span>
+  </div>
+</section>
+
+<!-- PULL-QUOTE -->
+<section class="block pullquote">
+  <div class="container">
+    <div class="lead">— Essay / Marginal Note</div>
+    <blockquote>
+      <span class="mark">"</span>What we did not<br>do is more important<br>than <em>what we did.</em><span class="mark">"</span>
+    </blockquote>
+    <div class="attrib">
+      <b>Maren Holt</b>
+      <span>Founding Principal · 2025</span>
+    </div>
+  </div>
+</section>
+
+<!-- 05 DRAWINGS -->
+<section class="block drawings">
+  <div class="container">
+    <div class="head">
+      <h2><span class="lead">— 05 / Drawings &amp; Documentation</span>Plans <em>&amp; Sections.</em></h2>
+      <div class="desc">
+        <span class="vline"></span>
+        <p>Selected technical sheets from the construction issue, January 2024. Reproduced at reduced scale; original drawings held in the studio archive.</p>
+      </div>
+    </div>
+
+    <div class="strip" aria-hidden="true">
+      <span>Sheet Set · 04 / 26</span>
+      <span>Issue · Construction</span>
+      <span>Jan 2024</span>
+      <span>Scale 1:100 · 1:50</span>
+      <span>Drawn · M.H. / J.K.</span>
+    </div>
+
+    <div class="sheets">
+      <div class="sheet wide">
+        <div class="frame">
+          <div class="ph draw">
+            <span class="corner">A-02 / SITE PLAN</span>
+            <span class="corner br">1 : 500</span>
+            <svg viewBox="0 0 1200 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:.6" aria-hidden="true">
+              <path d="M0 280 C 200 260, 400 320, 700 290 S 1100 270, 1200 300 L 1200 480 L 0 480 Z" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.35)"/>
+              <rect x="430" y="160" width="220" height="160" stroke="#fff" fill="rgba(255,255,255,.05)" stroke-width="1.2"/>
+              <line x1="430" y1="200" x2="650" y2="200" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/>
+              <line x1="430" y1="240" x2="650" y2="240" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/>
+              <line x1="430" y1="280" x2="650" y2="280" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/>
+              <line x1="490" y1="160" x2="490" y2="320" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/>
+              <line x1="550" y1="160" x2="550" y2="320" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/>
+              <line x1="610" y1="160" x2="610" y2="320" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/>
+              <circle cx="100" cy="80" r="24" stroke="rgba(255,255,255,.5)" fill="none"/>
+              <line x1="100" y1="56" x2="100" y2="40" stroke="rgba(255,255,255,.5)"/>
+              <text x="100" y="36" fill="rgba(255,255,255,.6)" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2">N</text>
+              <line x1="900" y1="420" x2="1080" y2="420" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
+              <line x1="900" y1="414" x2="900" y2="426" stroke="rgba(255,255,255,.6)"/>
+              <line x1="990" y1="414" x2="990" y2="426" stroke="rgba(255,255,255,.6)"/>
+              <line x1="1080" y1="414" x2="1080" y2="426" stroke="rgba(255,255,255,.6)"/>
+              <text x="990" y="444" fill="rgba(255,255,255,.55)" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2">0    25    50 M</text>
+            </svg>
+          </div>
+        </div>
+        <div class="caption">
+          <b>A-02</b>
+          <span class="ttl">Site Plan — Quayside &amp; Approach</span>
+          <span class="scale">SCALE · 1 : 500</span>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <div class="frame">
+          <div class="ph draw">
+            <span class="corner">A-04 / GROUND FLOOR</span>
+            <span class="corner br">1 : 100</span>
+            <svg viewBox="0 0 600 400" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:.7" aria-hidden="true">
+              <rect x="80" y="80" width="440" height="240" stroke="#fff" fill="rgba(255,255,255,.04)" stroke-width="1.5"/>
+              <line x1="520" y1="80" x2="520" y2="320" stroke="rgba(255,255,255,.45)" stroke-width="3"/>
+              <g stroke="rgba(255,255,255,.55)" stroke-width="1">
+                <circle cx="140" cy="140" r="6" fill="#000"/>
+                <circle cx="220" cy="140" r="6" fill="#000"/>
+                <circle cx="300" cy="140" r="6" fill="#000"/>
+                <circle cx="380" cy="140" r="6" fill="#000"/>
+                <circle cx="460" cy="140" r="6" fill="#000"/>
+                <circle cx="140" cy="200" r="6" fill="#000"/>
+                <circle cx="220" cy="200" r="6" fill="#000"/>
+                <circle cx="300" cy="200" r="6" fill="#000"/>
+                <circle cx="380" cy="200" r="6" fill="#000"/>
+                <circle cx="460" cy="200" r="6" fill="#000"/>
+                <circle cx="140" cy="260" r="6" fill="#000"/>
+                <circle cx="460" cy="260" r="6" fill="#000"/>
+              </g>
+              <g stroke="rgba(255,255,255,.3)" stroke-dasharray="2 4">
+                <line x1="80" y1="140" x2="520" y2="140"/>
+                <line x1="80" y1="200" x2="520" y2="200"/>
+                <line x1="80" y1="260" x2="520" y2="260"/>
+                <line x1="140" y1="80" x2="140" y2="320"/>
+                <line x1="220" y1="80" x2="220" y2="320"/>
+                <line x1="300" y1="80" x2="300" y2="320"/>
+                <line x1="380" y1="80" x2="380" y2="320"/>
+                <line x1="460" y1="80" x2="460" y2="320"/>
+              </g>
+              <line x1="80" y1="350" x2="520" y2="350" stroke="rgba(255,255,255,.55)"/>
+              <line x1="80" y1="344" x2="80" y2="356" stroke="rgba(255,255,255,.55)"/>
+              <line x1="520" y1="344" x2="520" y2="356" stroke="rgba(255,255,255,.55)"/>
+              <text x="300" y="370" fill="rgba(255,255,255,.55)" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2">18.000 M</text>
+            </svg>
+          </div>
+        </div>
+        <div class="caption">
+          <b>A-04</b>
+          <span class="ttl">Ground Floor Plan</span>
+          <span class="scale">1 : 100</span>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <div class="frame">
+          <div class="ph draw">
+            <span class="corner">A-07 / LONG SECTION</span>
+            <span class="corner br">1 : 100</span>
+            <svg viewBox="0 0 600 400" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:.7" aria-hidden="true">
+              <rect x="60" y="280" width="500" height="40" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/>
+              <polygon points="60,280 60,160 560,160 560,280" fill="none" stroke="#fff" stroke-width="1.2"/>
+              <line x1="60" y1="180" x2="560" y2="180" stroke="rgba(255,255,255,.35)"/>
+              <g stroke="rgba(255,255,255,.55)" stroke-width="1.5">
+                <line x1="120" y1="180" x2="120" y2="280"/>
+                <line x1="180" y1="180" x2="180" y2="280"/>
+                <line x1="240" y1="180" x2="240" y2="280"/>
+                <line x1="300" y1="180" x2="300" y2="280"/>
+                <line x1="360" y1="180" x2="360" y2="280"/>
+                <line x1="420" y1="180" x2="420" y2="280"/>
+                <line x1="480" y1="180" x2="480" y2="280"/>
+              </g>
+              <line x1="60" y1="160" x2="560" y2="160" stroke="rgba(255,255,255,.5)" stroke-dasharray="6 4"/>
+              <line x1="60" y1="170" x2="560" y2="170" stroke="rgba(255,255,255,.5)" stroke-dasharray="6 4"/>
+              <g stroke="rgba(255,255,255,.35)" stroke-width="1">
+                <line x1="80" y1="280" x2="80" y2="160"/>
+                <text x="84" y="220" fill="rgba(255,255,255,.55)" font-family="JetBrains Mono" font-size="9">4.2m</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="caption">
+          <b>A-07</b>
+          <span class="ttl">Long Section — Through Hall</span>
+          <span class="scale">1 : 100</span>
+        </div>
+      </div>
+
+      <div class="sheet third">
+        <div class="frame">
+          <div class="ph draw">
+            <span class="corner">A-12</span>
+            <span class="corner br">1 : 20</span>
+            <svg viewBox="0 0 300 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:.75" aria-hidden="true">
+              <rect x="120" y="40" width="60" height="200" stroke="#fff" fill="rgba(255,255,255,.05)" stroke-width="1.2"/>
+              <line x1="120" y1="60" x2="180" y2="60" stroke="rgba(255,255,255,.3)" stroke-dasharray="2 3"/>
+              <line x1="120" y1="100" x2="180" y2="100" stroke="rgba(255,255,255,.3)" stroke-dasharray="2 3"/>
+              <line x1="120" y1="140" x2="180" y2="140" stroke="rgba(255,255,255,.3)" stroke-dasharray="2 3"/>
+              <line x1="120" y1="180" x2="180" y2="180" stroke="rgba(255,255,255,.3)" stroke-dasharray="2 3"/>
+              <rect x="105" y="240" width="90" height="20" stroke="rgba(255,255,255,.5)" fill="rgba(255,255,255,.06)"/>
+              <line x1="220" y1="40" x2="220" y2="240" stroke="rgba(255,255,255,.4)"/>
+              <line x1="216" y1="40" x2="224" y2="40" stroke="rgba(255,255,255,.4)"/>
+              <line x1="216" y1="240" x2="224" y2="240" stroke="rgba(255,255,255,.4)"/>
+              <text x="234" y="148" fill="rgba(255,255,255,.55)" font-family="JetBrains Mono" font-size="9">3.6 M</text>
+            </svg>
+          </div>
+        </div>
+        <div class="caption">
+          <b>A-12</b>
+          <span class="ttl">Oak Post Detail</span>
+          <span class="scale">1 : 20</span>
+        </div>
+      </div>
+
+      <div class="sheet third">
+        <div class="frame">
+          <div class="ph draw">
+            <span class="corner">A-14</span>
+            <span class="corner br">1 : 10</span>
+            <svg viewBox="0 0 300 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:.75" aria-hidden="true">
+              <polyline points="40,200 80,200 80,140 140,140 140,160 220,160 220,210 260,210" stroke="#fff" stroke-width="1.4" fill="none"/>
+              <line x1="40" y1="220" x2="260" y2="220" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+              <g stroke="rgba(255,255,255,.3)" stroke-dasharray="2 3">
+                <line x1="40" y1="180" x2="260" y2="180"/>
+                <line x1="40" y1="160" x2="260" y2="160"/>
+              </g>
+              <circle cx="80" cy="140" r="3" fill="#fff"/>
+              <circle cx="140" cy="160" r="3" fill="#fff"/>
+              <circle cx="220" cy="160" r="3" fill="#fff"/>
+              <text x="150" y="260" fill="rgba(255,255,255,.55)" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="2">SECTION DETAIL — EAVE</text>
+            </svg>
+          </div>
+        </div>
+        <div class="caption">
+          <b>A-14</b>
+          <span class="ttl">Eave / Glazing Junction</span>
+          <span class="scale">1 : 10</span>
+        </div>
+      </div>
+
+      <div class="sheet third">
+        <div class="frame">
+          <div class="ph draw">
+            <span class="corner">A-21</span>
+            <span class="corner br">1 : 5</span>
+            <svg viewBox="0 0 300 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:.75" aria-hidden="true">
+              <rect x="80" y="80" width="140" height="160" stroke="#fff" fill="rgba(255,255,255,.05)" stroke-width="1.4"/>
+              <rect x="95" y="90" width="110" height="40" stroke="rgba(255,255,255,.4)" fill="none"/>
+              <rect x="95" y="140" width="110" height="30" stroke="rgba(255,255,255,.4)" fill="none"/>
+              <rect x="95" y="180" width="110" height="50" stroke="rgba(255,255,255,.4)" fill="none"/>
+              <g stroke="rgba(255,255,255,.35)" stroke-dasharray="2 2">
+                <line x1="100" y1="80" x2="100" y2="250"/>
+                <line x1="125" y1="80" x2="125" y2="250"/>
+                <line x1="175" y1="80" x2="175" y2="250"/>
+                <line x1="200" y1="80" x2="200" y2="250"/>
+              </g>
+              <text x="150" y="270" fill="rgba(255,255,255,.55)" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="2">FLOOR · WALL BUILDUP</text>
+            </svg>
+          </div>
+        </div>
+        <div class="caption">
+          <b>A-21</b>
+          <span class="ttl">Floor &amp; Wall Build-up</span>
+          <span class="scale">1 : 5</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="note tr" style="top:0;right:0">[05] technical drawings · framed sheets · SVG inline plans · drafting grid bg</span>
+  </div>
+</section>
+
+<!-- 06 MATERIALS -->
+<section class="block materials">
+  <div class="container">
+    <div class="head">
+      <span class="lbl">— <b>06</b> / Materials &amp; Specification</span>
+      <h2>The <em>palette.</em></h2>
+    </div>
+    <div class="rows">
+      <div class="mat-row">
+        <span class="n">— 01</span>
+        <div class="swatch s4"><span class="tag">A · OAK</span></div>
+        <div>
+          <div class="name">European Oak<small>Quercus robur · Untreated</small></div>
+        </div>
+        <p class="mat-note">Twelve structural posts, milled from a single 80-year stand near Mikkeli. Surfaces hand-planed and finished with raw linseed.</p>
+        <div class="src"><b>Suomen Tammi</b>Mikkeli · Finland<br>Specified 03 / 2023</div>
+      </div>
+
+      <div class="mat-row">
+        <span class="n">— 02</span>
+        <div class="swatch s5"><span class="tag">B · SPRUCE</span></div>
+        <div>
+          <div class="name"><em>Slatted</em> Spruce<small>Picea abies · 72 beams</small></div>
+        </div>
+        <p class="mat-note">Ceiling of 72 narrow beams at 60mm centres. Sawn green, kiln-dried, and oiled in situ once installed.</p>
+        <div class="src"><b>Stora Enso</b>Värmland · Sweden<br>Installed 06 / 2024</div>
+      </div>
+
+      <div class="mat-row">
+        <span class="n">— 03</span>
+        <div class="swatch s2"><span class="tag">C · CONCRETE</span></div>
+        <div>
+          <div class="name">Concrete Floor<small>Scored · 4.5m grid</small></div>
+        </div>
+        <p class="mat-note">Single pour, 220mm slab with hydronic heating. Scored on the structural grid; surface ground to 200-grit, then waxed.</p>
+        <div class="src"><b>Steypustöðin</b>Reykjavík · IS<br>Poured 09 / 2024</div>
+      </div>
+
+      <div class="mat-row">
+        <span class="n">— 04</span>
+        <div class="swatch s3"><span class="tag">D · LIMEWASH</span></div>
+        <div>
+          <div class="name">Limewash <em>Plaster</em><small>NHL 3.5 · CLT substrate</small></div>
+        </div>
+        <p class="mat-note">Three coats over a render coat. Pigmented with raw chalk; intentionally allowed to spot under weather.</p>
+        <div class="src"><b>Kalkfärger</b>Gotland · Sweden<br>Applied 08 / 2024</div>
+      </div>
+
+      <div class="mat-row">
+        <span class="n">— 05</span>
+        <div class="swatch s1"><span class="tag">E · GLASS</span></div>
+        <div>
+          <div class="name">Triple Glazing<small>Low-iron · 12 panes</small></div>
+        </div>
+        <p class="mat-note">Twelve 3.0 × 4.2 m panes on the east elevation. Argon-filled triple unit; visible light transmission 78%.</p>
+        <div class="src"><b>Saint-Gobain</b>Compiègne · FR<br>Glazed 11 / 2024</div>
+      </div>
+    </div>
+    <span class="note" style="top:0;right:0">[06] materials · 5-row spec table · swatches · sources right-aligned</span>
+  </div>
+</section>
+
+<!-- 07 TIMELINE -->
+<section class="block timeline">
+  <div class="container">
+    <div class="head">
+      <h2><span class="lead">— 07 / Chronology</span><em>Three years,</em> twelve posts.</h2>
+      <div class="total"><b>34</b>Months</div>
+    </div>
+
+    <div class="tline">
+      <div class="tl-step done">
+        <div class="date"><b>03 / 2022</b>Commission</div>
+        <div class="ttl">First conversation</div>
+        <div class="desc">The city's chief librarian visits the studio. A single-page brief: "A small reading room. Quiet."</div>
+      </div>
+      <div class="tl-step done">
+        <div class="date"><b>09 / 2022</b>Concept</div>
+        <div class="ttl">Twelve posts, <em>one room</em></div>
+        <div class="desc">Three concept schemes presented. The simplest — a single open hall on a 4.5m structural grid — is chosen unanimously.</div>
+      </div>
+      <div class="tl-step done">
+        <div class="date"><b>04 / 2023</b>Planning</div>
+        <div class="ttl">Consent granted</div>
+        <div class="desc">Approved without modification by the harbour planning board, after consultation with the Coastal Heritage Trust.</div>
+      </div>
+      <div class="tl-step done">
+        <div class="date"><b>09 / 2023</b>Tender</div>
+        <div class="ttl">Three-stage tender</div>
+        <div class="desc">Local main contractor appointed after a two-round process. Oak procurement begins in Finland.</div>
+      </div>
+      <div class="tl-step done">
+        <div class="date"><b>02 / 2024</b>Construction</div>
+        <div class="ttl">Groundworks &amp; <em>slab</em></div>
+        <div class="desc">First pour of the heated concrete slab. Twelve post locations cast in. The first frost arrives mid-pour.</div>
+      </div>
+      <div class="tl-step done">
+        <div class="date"><b>10 / 2024</b>Topping out</div>
+        <div class="ttl">Twelve posts raised</div>
+        <div class="desc">Posts erected over five days. The slatted ceiling installed by hand in the following month. Glazing follows.</div>
+      </div>
+      <div class="tl-step done">
+        <div class="date"><b>10 / 2025</b>Opening</div>
+        <div class="ttl">First reading</div>
+        <div class="desc">Halldór Laxness's <em>The Atom Station</em> read aloud in full by the city librarian, beginning at 14:00 on October 14, 2025.</div>
+      </div>
+    </div>
+
+    <span class="note" style="top:0;right:0">[07] chronology · 7-step timeline · numbered milestones</span>
+  </div>
+</section>
+
+<!-- 08 CREDITS -->
+<section class="block credits">
+  <div class="container">
+    <div class="head">— <b>08</b> / Credits &amp; Acknowledgements</div>
+    <div class="colset">
+      <div class="col">
+        <h4>— Studio</h4>
+        <ul>
+          <li>Maren Holt <small>PRINCIPAL</small></li>
+          <li>Jonas Keller <small>PROJECT LEAD</small></li>
+          <li><em>Ines Vargas</em> <small>ARCHITECT</small></li>
+          <li>Soo-Jin Park <small>ARCHITECT</small></li>
+          <li>Tom Hadley <small>JUNIOR</small></li>
+          <li>Ari Sigurðsson <small>ARCHITECT · IS</small></li>
+          <li>Lena Brandt <small>VISUALISATION</small></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>— Consultants</h4>
+        <ul>
+          <li><em>Verkís</em> <small>STRUCTURAL</small></li>
+          <li>Mannvit <small>MEP</small></li>
+          <li>Hjarðar &amp; Co. <small>ACOUSTICS</small></li>
+          <li>Stúdíó Ljós <small>LIGHTING</small></li>
+          <li>NÁ Studio <small>LANDSCAPE</small></li>
+          <li>Hornsteinn <small>QS</small></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>— Contractors</h4>
+        <ul>
+          <li>Ístak <small>MAIN CONTRACTOR</small></li>
+          <li>Trésmiðjan <small>JOINERY</small></li>
+          <li>Steypustöðin <small>CONCRETE</small></li>
+          <li>Glerverk <small>GLAZING</small></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>— Photography &amp; Press</h4>
+        <ul>
+          <li><em>Lárus Sigurðsson</em> <small>ALL PLATES</small></li>
+          <li>Studio model <small>IN-HOUSE</small></li>
+          <li>Drawings <small>PRACTICE</small></li>
+          <li>Press kit <small>ON REQUEST</small></li>
+        </ul>
+      </div>
+    </div>
+    <span class="note" style="top:0;right:0">[08] credits · 4-column · names serif, roles mono</span>
+  </div>
+</section>
+
+<!-- 09 NEXT PROJECT -->
+<section class="block next-project">
+  <div class="container">
+    <div class="nav">
+      <a href="#" aria-label="Previous"><span>← Previous</span> <span>№ 00 · Aril Vineyard Estate</span></a>
+      <span class="index">№ 01 / 41</span>
+      <span style="color:#fff">Next →</span>
+    </div>
+    <div class="frame">
+      <div class="image">
+        <div class="ph">
+          <span class="corner">— NEXT / 02</span>
+          <span class="corner br">5:4</span>
+          <span class="x"></span>
+          IMG · NEXT PROJECT
+        </div>
+      </div>
+      <div class="body">
+        <span class="lead"><b>№ 02 / 41</b> · 2025</span>
+        <h2>North Bank<br><em>Riverwalk</em> Bridge</h2>
+        <div class="meta">
+          <span><b>Discipline</b>Civic · Bridge</span>
+          <span><b>Status</b>Completed · 2025</span>
+          <span><b>Location</b>London · UK</span>
+          <span><b>Materials</b>Steel · Concrete</span>
+        </div>
+        <a href="#" class="cta">Open Project ↗ <span>02 / 41</span></a>
+      </div>
+    </div>
+    <span class="note" style="top:90px;left:0">[09] next project · prev/next nav · oversized teaser</span>
+  </div>
+</section>
+
+<!-- 10 FOOTER -->
+<div class="footer-wrap">
+  <div class="container" style="position:relative">
+    <span class="note" style="top:24px;left:0">[10] map-forward footer · identical to home / listing</span>
+    <footer class="footer">
+      <div class="grid">
+        <div class="map" aria-label="Studio location map">
+          <span class="corner">— LOCATED</span>
+          <span class="corner tr">SE1 / LDN</span>
+          <svg viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 90 L600 130" stroke="rgba(255,255,255,.18)"/>
+            <path d="M0 200 L600 240" stroke="rgba(255,255,255,.18)"/>
+            <path d="M0 320 L600 350" stroke="rgba(255,255,255,.18)"/>
+            <path d="M0 50 L600 30" stroke="rgba(255,255,255,.1)"/>
+            <path d="M120 0 L150 440" stroke="rgba(255,255,255,.18)"/>
+            <path d="M300 0 L325 440" stroke="rgba(255,255,255,.18)"/>
+            <path d="M460 0 L490 440" stroke="rgba(255,255,255,.18)"/>
+            <path d="M60 40 L540 40 L540 400 L60 400 Z" stroke="rgba(255,255,255,.22)" fill="none" stroke-dasharray="4 5"/>
+            <rect x="180" y="80" width="100" height="100" stroke="rgba(255,255,255,.32)" fill="rgba(255,255,255,.05)"/>
+            <rect x="340" y="240" width="120" height="120" stroke="rgba(255,255,255,.32)" fill="rgba(255,255,255,.05)"/>
+            <rect x="80" y="260" width="80" height="80" stroke="rgba(255,255,255,.22)" fill="none"/>
+            <path d="M0 380 C 150 360, 280 420, 600 400" stroke="rgba(255,255,255,.18)" fill="none" stroke-width="1.5"/>
+          </svg>
+          <span class="pin"></span>
+          <span class="coord">51.504° N · 0.086° W</span>
+        </div>
+
+        <div class="foot-right">
+          <div class="top">
+            <a href="Home Page Wireframe.html" class="logo">
+              <span class="mk" aria-hidden="true"></span>
+              <span class="word"><b>PRACTICE</b><small>ARCHITECTURE / STUDIO</small></span>
+            </a>
+            <div class="contact">
+              <b>visit · post</b>
+              <span>Practice Architecture</span>
+              <span>Unit 4 / Bermondsey Yard</span>
+              <span>London SE1 3UW</span>
+              <span class="ph-num">+44 20 7946 0102</span>
+            </div>
+          </div>
+          <nav class="foot-nav" aria-label="Footer">
+            <div class="col-tag">Studio · Pages</div>
+            <a href="Home Page Wireframe.html">Home <span class="arr">↗ 01</span></a>
+            <a href="Project Listing Wireframe.html">Architecture <span class="arr">↗ 02</span></a>
+            <a href="#"><em>Interior</em> <span class="arr">↗ 03</span></a>
+            <a href="#">Planning <span class="arr">↗ 04</span></a>
+            <a href="#">Landscape <span class="arr">↗ 05</span></a>
+          </nav>
+        </div>
+      </div>
+      <div class="copy">
+        <span>© 2026 PRACTICE ARCHITECTURE</span>
+        <span class="center">ALL RIGHTS RESERVED</span>
+        <span>↑ BACK TO TOP</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sticky header
+  const hdr = document.getElementById('siteHeader');
+  const bar = document.getElementById('progressBar');
+  const onScroll = () => {
+    if (window.scrollY > 20) hdr.classList.add('scrolled');
+    else hdr.classList.remove('scrolled');
+    const h = document.documentElement;
+    const pct = (h.scrollTop || document.body.scrollTop) / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (pct * 100) + '%';
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Notes toggle
+  const btn = document.getElementById('notesToggle');
+  btn.addEventListener('click', () => {
+    const on = document.body.dataset.notes === 'on';
+    document.body.dataset.notes = on ? 'off' : 'on';
+    btn.textContent = on ? '◑ Wireframe notes · OFF' : '◐ Wireframe notes · ON';
+  });
+</script>
+</body>
+</html>

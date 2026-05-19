@@ -1,0 +1,3070 @@
+
+====================================================================================================
+FOLDER: .
+====================================================================================================
+
+--------------------------------------------------------------------------------
+SUBFOLDER: layout
+--------------------------------------------------------------------------------
+
+====================================================================================================
+FOLDER: layout
+====================================================================================================
+
+####################################################################################################
+FILE NAME   : footer.tsx
+FILE PATH   : layout\footer.tsx
+####################################################################################################
+FILE CONTENT START
+import { Logo } from "@/components/shared/logo";
+import Link from "next/link";
+
+const footNav = [
+  { label: "Home", num: "01", href: "/" },
+  { label: "Architecture", num: "02", href: "/projects/architecture" },
+  { label: "Interior", num: "03", italic: true, href: "/projects/interior" },
+  { label: "Planning", num: "04", href: "/projects/planning" },
+  { label: "Landscape", num: "05", href: "/projects/landscape" },
+];
+
+export function Footer() {
+  return (
+    <div className="px-6 pb-10 pt-20 lg:px-10">
+      <div className="relative mx-auto max-w-[1440px]">
+        <footer className="relative overflow-hidden rounded-[22px] border border-foreground bg-background p-7 lg:rounded-[32px] lg:p-12">
+          {/* dashed inner ring */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[14px] rounded-[14px] border border-dashed border-foreground/15 lg:rounded-[22px]"
+          />
+
+          <div className="relative grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+            {/* MAP HERO */}
+            <div
+              className="relative min-h-[360px] overflow-hidden rounded-[18px] border border-foreground/50"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01))",
+              }}
+              aria-label="Studio location map"
+            >
+              <span className="absolute left-3.5 top-3.5 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/55">
+                — LOCATED
+              </span>
+              <span className="absolute right-3.5 top-3.5 text-right font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/55">
+                SE1 / LDN
+              </span>
+
+              <svg
+                viewBox="0 0 600 440"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full"
+              >
+                <path d="M0 90 L600 130" stroke="rgba(255,255,255,.18)" />
+                <path d="M0 200 L600 240" stroke="rgba(255,255,255,.18)" />
+                <path d="M0 320 L600 350" stroke="rgba(255,255,255,.18)" />
+                <path d="M0 50 L600 30" stroke="rgba(255,255,255,.1)" />
+                <path d="M120 0 L150 440" stroke="rgba(255,255,255,.18)" />
+                <path d="M300 0 L325 440" stroke="rgba(255,255,255,.18)" />
+                <path d="M460 0 L490 440" stroke="rgba(255,255,255,.18)" />
+                <path
+                  d="M60 40 L540 40 L540 400 L60 400 Z"
+                  stroke="rgba(255,255,255,.22)"
+                  fill="none"
+                  strokeDasharray="4 5"
+                />
+                <rect
+                  x="180"
+                  y="80"
+                  width="100"
+                  height="100"
+                  stroke="rgba(255,255,255,.32)"
+                  fill="rgba(255,255,255,.05)"
+                />
+                <rect
+                  x="340"
+                  y="240"
+                  width="120"
+                  height="120"
+                  stroke="rgba(255,255,255,.32)"
+                  fill="rgba(255,255,255,.05)"
+                />
+                <rect
+                  x="80"
+                  y="260"
+                  width="80"
+                  height="80"
+                  stroke="rgba(255,255,255,.22)"
+                  fill="none"
+                />
+                <path
+                  d="M0 380 C 150 360, 280 420, 600 400"
+                  stroke="rgba(255,255,255,.18)"
+                  fill="none"
+                  strokeWidth="1.5"
+                />
+              </svg>
+              <span className="map-pin" style={{ left: "48%", top: "42%" }} />
+              <span className="absolute bottom-3.5 left-3.5 rounded-full border border-foreground/30 bg-black/35 px-2.5 py-1.5 font-mono text-[10px] tracking-[0.18em] text-foreground/60">
+                51.504° N · 0.086° W
+              </span>
+            </div>
+
+            {/* RIGHT STACK */}
+            <div className="flex flex-col justify-between gap-8 pl-2">
+              <div className="flex items-start justify-between gap-6">
+                <Logo markSize="md" />
+                <div className="flex flex-col gap-1.5 text-right font-sans text-[13px] font-light leading-[1.5] text-neutral-400">
+                  <b className="mb-1.5 block font-mono text-[10px] font-normal uppercase tracking-[0.24em] text-muted-foreground">
+                    visit · post
+                  </b>
+                  <span>Practice Architecture</span>
+                  <span>Unit 4 / Bermondsey Yard</span>
+                  <span>London SE1 3UW</span>
+                  <span className="mt-1 font-serif text-[22px] font-light tracking-[-0.01em] text-foreground">
+                    +44 20 7946 0102
+                  </span>
+                </div>
+              </div>
+
+              <nav className="flex flex-col" aria-label="Footer">
+                <div className="mb-3.5 flex items-center gap-2.5 border-b border-foreground/20 pb-3.5 font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground before:h-px before:w-4 before:bg-muted-foreground before:content-['']">
+                  Studio · Pages
+                </div>
+
+                {footNav.map((item, i) => (
+                  <Link
+                    key={item.label}
+                    href={item.href || "/"}
+                    className={`foot-nav-link flex items-baseline justify-between border-b border-foreground/10 py-3.5 font-serif text-[28px] font-light leading-none tracking-[-0.02em] text-foreground transition-opacity hover:opacity-70 sm:text-[34px] ${
+                      i === footNav.length - 1 ? "border-b-0" : ""
+                    }`}
+                  >
+                    {item.italic ? (
+                      <em className="italic font-light text-muted-foreground">
+                        {item.label}
+                      </em>
+                    ) : (
+                      item.label
+                    )}
+
+                    <span className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground">
+                      ↗ {item.num}
+                    </span>
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          </div>
+
+          <div className="relative mt-9 flex items-center justify-between gap-3 border-t border-foreground/20 pt-[18px] font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+            <span>© 2026 PRACTICE ARCHITECTURE</span>
+            <span className="absolute left-1/2 -translate-x-1/2 text-center">
+              ALL RIGHTS RESERVED
+            </span>
+            <span>↑ BACK TO TOP</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : header.tsx
+FILE PATH   : layout\header.tsx
+####################################################################################################
+FILE CONTENT START
+"use client";
+
+import { useEffect, useState } from "react";
+import { Logo } from "@/components/shared/logo";
+
+const navItems = [
+  { label: "Home", href: "#", active: true },
+  { label: "Architect", href: "/projects/architect" },
+  { label: "Interior", href: "/projects/interior" },
+  { label: "Planning", href: "/projects/planning" },
+  { label: "Landscape", href: "/projects/landscape" },
+];
+
+export function Header() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    document.addEventListener("scroll", onScroll, { passive: true });
+    return () => document.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`site-header fixed inset-x-0 top-0 z-[60] flex items-center justify-between border-b px-6 lg:px-10 ${
+        scrolled
+          ? "border-border bg-black/55 py-4 backdrop-blur-md backdrop-saturate-150"
+          : "border-transparent py-5"
+      }`}
+    >
+      <Logo />
+
+      <nav
+        aria-label="Primary"
+        className="hidden items-center gap-9 lg:flex"
+      >
+        {navItems.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            className={`nav-link font-sans text-[11px] font-normal uppercase tracking-[0.24em] text-foreground ${
+              item.active ? "active" : ""
+            }`}
+          >
+            {item.label}
+          </a>
+        ))}
+        <a
+          href="#"
+          className="ml-2 border border-foreground px-3.5 py-2.5 font-sans text-[10px] uppercase tracking-[0.24em] text-foreground"
+        >
+          Enquire ↗
+        </a>
+      </nav>
+    </header>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+--------------------------------------------------------------------------------
+SUBFOLDER: sections
+--------------------------------------------------------------------------------
+
+====================================================================================================
+FOLDER: sections
+====================================================================================================
+
+####################################################################################################
+FILE NAME   : achievements.tsx
+FILE PATH   : sections\achievements.tsx
+####################################################################################################
+FILE CONTENT START
+import { SectionRibbon } from "@/components/shared/section-ribbon";
+import Image from "next/image";
+
+const items = [
+  { ttl: "National Design Award", yr: "2024", imageSrc: "/award1.png" },
+  { ttl: "AR House of the Year", yr: "2023", imageSrc: "/award2.png" },
+  { ttl: "Wallpaper* Studio of the Year", yr: "2023", imageSrc: "/award3.jpg" },
+  { ttl: "RIBA Stirling Shortlist", yr: "2022", imageSrc: "/award4.jpg" },
+  { ttl: "Dezeen Architecture Awards", yr: "2022", imageSrc: "/award5.png" },
+  { ttl: "AIA International Honor", yr: "2021", imageSrc: "/award6.png" },
+  { ttl: "Mies van der Rohe Nominee", yr: "2020", imageSrc: "/award7.png" },
+  { ttl: "World Architecture Festival", yr: "2019", imageSrc: "/award8.png" },
+];
+
+function AchCard({
+  ttl,
+  yr,
+  i,
+  imageSrc,
+}: {
+  ttl: string;
+  yr: string;
+  i: number;
+  imageSrc: string;
+}) {
+  return (
+    <article className="ach-card flex w-[280px] flex-none flex-col border border-border">
+      <div className="ph relative" style={{ aspectRatio: "4 / 3" }}>
+        {/* <span className="ph-corner">— A / {String(i + 1).padStart(2, "0")}</span>
+        <span className="ph-corner br">4:3</span> */}
+        <Image
+          src={
+            imageSrc ||
+            "https://placehold.jp/333333/ffffff/276x207.png"
+          }
+          alt={`Award ${i + 1}`}
+          fill
+          className="object-cover"
+        />
+        {/* <span className="ph-x" /> */}
+        IMG · AWARD
+      </div>
+      <div className="flex flex-col gap-1.5 border-t border-border px-4 py-4 pb-5">
+        <span className="font-serif text-[20px] font-normal leading-[1.15] tracking-[-0.01em]">
+          {ttl}
+        </span>
+        <span className="mt-1.5 flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground before:h-px before:w-4 before:bg-muted-foreground before:content-['']">
+          {yr}
+        </span>
+      </div>
+    </article>
+  );
+}
+
+export function AchievementsSection() {
+  // Double the list for seamless loop
+  const doubled = [...items, ...items];
+  return (
+    <section className="relative border-t border-border">
+      <div className="px-6 lg:px-10">
+        <div className="mx-auto max-w-[1440px] pb-12 pt-28 lg:pt-32">
+          <div className="mb-12 flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
+            <div className="flex max-w-[760px] flex-col gap-5">
+              {/* <SectionRibbon num="03" label="ACHIEVEMENTS / RECOGNITION" /> */}
+              <h2 className="m-0 font-serif font-light leading-[0.95] tracking-[-0.04em] text-[clamp(48px,7vw,108px)]">
+                <em className="italic font-normal text-muted-foreground">
+                  Achievements.
+                </em>
+              </h2>
+            </div>
+            <p className="max-w-[340px] text-left font-sans text-[13px] font-light leading-[1.65] text-neutral-400 lg:text-right">
+              A selection of awards and recognitions across two decades of
+              quiet, deliberate practice — pause the marquee to read.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        className="marquee-mask relative overflow-hidden border-t  border-border py-9"
+        aria-label="Achievements carousel"
+      >
+        <div className="marquee-track flex w-max gap-6">
+          {doubled.map((it, idx) => (
+            <AchCard key={idx} ttl={it.ttl} yr={it.yr} i={idx % items.length} imageSrc={it.imageSrc} />
+          ))}
+        </div>
+      </div>
+
+      {/* <div className="px-6 pb-28 lg:px-10 lg:pb-24" /> */}
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : competitions.tsx
+FILE PATH   : sections\competitions.tsx
+####################################################################################################
+FILE CONTENT START
+type Row = {
+  year: string;
+  status: string;
+  title: React.ReactNode;
+  meta: string;
+  desc: string;
+  indent: 1 | 2 | 3 | 4 | 5 | 6;
+  watermark?: string;
+  watermarkSide?: "right" | "left";
+};
+
+const rows: Row[] = [
+  {
+    year: "2025",
+    status: "WINNER · OPEN",
+    title: (
+      <>
+        <em className="italic font-light">Hafnarhús</em>
+        <br />
+        Pavilion
+      </>
+    ),
+    meta: "Reykjavík · Iceland · Open Invitation",
+    desc:
+      "A timber lantern at the harbour's edge — a single room held by twelve oak posts, lit by the long arctic dusk.",
+    indent: 1,
+    watermark: "25",
+    watermarkSide: "right",
+  },
+  {
+    year: "2024",
+    status: "SHORTLIST",
+    title: (
+      <>
+        North Bank
+        <br />
+        Riverwalk Bridge
+      </>
+    ),
+    meta: "London · UK · Open Competition",
+    desc:
+      "A pedestrian crossing read as a horizon line — concrete, weathered steel, and the surface of the Thames as floor.",
+    indent: 2,
+  },
+  {
+    year: "2024",
+    status: "FINALIST",
+    title: (
+      <>
+        Kasai
+        <br />
+        <em className="italic font-light">Cultural Hall</em>
+      </>
+    ),
+    meta: "Tokyo · Japan · Invited",
+    desc:
+      "A civic room composed entirely of thresholds. Twelve doors, no walls, one continuous floor of polished stone.",
+    indent: 3,
+    watermark: "24",
+    watermarkSide: "left",
+  },
+  {
+    year: "2023",
+    status: "FINALIST",
+    title: (
+      <>
+        Sound Quarry
+        <br />
+        Concert House
+      </>
+    ),
+    meta: "Carrara · Italy · International Open",
+    desc:
+      "A performance hall cut into the marble cliff — the geology becomes the acoustic instrument.",
+    indent: 4,
+  },
+  {
+    year: "2023",
+    status: "HONOURABLE MENTION",
+    title: (
+      <>
+        <em className="italic font-light">House on the</em>
+        <br />
+        Headland
+      </>
+    ),
+    meta: "Connemara · Ireland · Open Ideas",
+    desc:
+      "A small dwelling that disappears against the cliff. Read from the sea it is rock; from the land, only sky.",
+    indent: 5,
+  },
+  {
+    year: "2022",
+    status: "COMMENDED",
+    title: (
+      <>
+        Five Yard
+        <br />
+        Studios
+      </>
+    ),
+    meta: "Margate · UK · Open Competition",
+    desc:
+      "Five identical artist studios, each rotated nine degrees — together they describe an open palm to the sea.",
+    indent: 6,
+    watermark: "22",
+    watermarkSide: "right",
+  },
+];
+
+// const indentMap: Record<Row["indent"], string> = {
+//   1: "lg:ml-0",
+//   2: "lg:ml-[96px]",
+//   3: "lg:ml-[48px]",
+//   4: "lg:ml-[172px]",
+//   5: "lg:ml-[24px]",
+//   6: "lg:ml-[128px]",
+// };
+
+export function CompetitionsSection() {
+  return (
+    <section className="drafting-grid relative overflow-hidden border-t border-border px-6 lg:px-10">
+      {/* Drafting corner ticks (hidden on mobile via responsive utility) */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-10 top-[120px] z-[2] hidden h-[18px] w-[18px] border border-foreground/50 border-b-0 border-r-0 lg:block"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-10 top-[120px] z-[2] hidden h-[18px] w-[18px] border border-foreground/50 border-b-0 border-l-0 lg:block"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[100px] left-10 z-[2] hidden h-[18px] w-[18px] border border-foreground/50 border-r-0 border-t-0 lg:block"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[100px] right-10 z-[2] hidden h-[18px] w-[18px] border border-foreground/50 border-l-0 border-t-0 lg:block"
+      />
+
+      <div className="relative mx-auto max-w-[1440px] pb-32 pt-36 lg:pb-36 lg:pt-44">
+        {/* Head */}
+        <div className="relative mb-12 grid grid-cols-1 items-end gap-6 lg:mb-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+          <h2 className="m-0 font-serif italic font-light leading-[0.85] tracking-[-0.05em] text-[clamp(72px,12vw,156px)]">
+            {/* <span className="mb-7 block font-mono not-italic text-[11px] font-normal uppercase tracking-[0.3em] text-muted-foreground">
+              — 04 / Competitions · 2014 — 2026
+            </span> */}
+            Competi-
+            {/* <br /> */}
+            tions
+            <span className="font-light italic text-muted-foreground text-[0.7em]">.</span>
+          </h2>
+          <div className="flex max-w-[380px] flex-col gap-3.5 pb-3.5 lg:justify-self-end">
+            <span className="h-px w-12 bg-foreground opacity-60" />
+            <p className="m-0 font-sans text-sm font-light leading-[1.75] tracking-[0.005em] text-neutral-400">
+              A continuing record of speculative work. Each entry an essay in matter
+              and light — investigations made not to be built, but to learn what
+              could be.
+            </p>
+            <p className="m-0 font-sans text-sm font-light leading-[1.75] tracking-[0.005em] text-neutral-400">
+              Exhibited as drawings, not photographs.
+            </p>
+          </div>
+        </div>
+
+        {/* Technical strip */}
+        {/* <div
+          aria-hidden="true"
+          className="mb-20 flex flex-wrap items-center justify-between gap-6 border-y border-border py-3.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-muted-foreground lg:mb-24"
+        >
+          {[
+            { label: "N 51°30′24″", rotated: true },
+            { label: "W 0°05′09″", rotated: false },
+            { label: "SHEET 01 / 06", rotated: true },
+            { label: "SCALE 1 : 1", rotated: false },
+            { label: "FOLIO · MMXXVI", rotated: true },
+          ].map((s) => (
+            <span
+              key={s.label}
+              className="inline-flex items-center gap-2.5 whitespace-nowrap"
+            >
+              <span
+                className={`inline-block h-1.5 w-1.5 border border-muted-foreground ${
+                  s.rotated ? "rotate-45" : ""
+                }`}
+              />
+              {s.label}
+            </span>
+          ))}
+        </div> */}
+
+        {/* Wall */}
+        <div className="relative flex flex-col">
+
+          {rows.map((row, idx) => (
+            <article
+              key={`${row.year}-${idx}`}
+              // ${indentMap[row.indent]}
+              className={`comp-row relative grid items-start gap-6 border-t border-border py-10 last:border-b lg:grid-cols-[160px_1fr_280px] lg:gap-12  lg:ml-0`}
+            >
+              <div className="relative z-[2] flex flex-col gap-1.5 pt-5 font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground before:mb-1.5 before:block before:h-px before:w-4 before:bg-muted-foreground before:content-['']">
+                <b className="text-sm font-medium tracking-[0.18em] text-foreground">
+                  {row.year}
+                </b>
+                <i className="not-italic text-foreground/55">{row.status}</i>
+              </div>
+
+              <h3 className="comp-title relative z-[2] m-0 font-serif font-light leading-[0.95] tracking-[-0.025em] text-foreground text-[clamp(40px,5.6vw,84px)]">
+                {row.title}
+                <small className="mt-4 block font-mono text-[10px] font-normal uppercase tracking-[0.24em] text-muted-foreground">
+                  {row.meta}
+                </small>
+              </h3>
+
+              <p className="relative z-[2] m-0 col-span-full pt-1.5 font-sans text-[13px] font-light leading-[1.75] tracking-[0.005em] text-neutral-500 before:mb-3 before:block before:h-px before:w-6 before:bg-muted-foreground before:content-[''] lg:col-span-1 lg:pt-5">
+                {row.desc}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+--------------------------------------------------------------------------------
+SUBFOLDER: sections\detail
+--------------------------------------------------------------------------------
+
+====================================================================================================
+FOLDER: sections\detail
+====================================================================================================
+
+####################################################################################################
+FILE NAME   : credits.tsx
+FILE PATH   : sections\detail\credits.tsx
+####################################################################################################
+FILE CONTENT START
+type Entry = { name: React.ReactNode; role: string };
+type Column = { heading: string; entries: Entry[] };
+
+const columns: Column[] = [
+  {
+    heading: "— Studio",
+    entries: [
+      { name: "Maren Holt", role: "PRINCIPAL" },
+      { name: "Jonas Keller", role: "PROJECT LEAD" },
+      { name: <em className="italic text-muted-foreground">Ines Vargas</em>, role: "ARCHITECT" },
+      { name: "Soo-Jin Park", role: "ARCHITECT" },
+      { name: "Tom Hadley", role: "JUNIOR" },
+      { name: "Ari Sigurðsson", role: "ARCHITECT · IS" },
+      { name: "Lena Brandt", role: "VISUALISATION" },
+    ],
+  },
+  {
+    heading: "— Consultants",
+    entries: [
+      { name: <em className="italic text-muted-foreground">Verkís</em>, role: "STRUCTURAL" },
+      { name: "Mannvit", role: "MEP" },
+      { name: "Hjarðar & Co.", role: "ACOUSTICS" },
+      { name: "Stúdíó Ljós", role: "LIGHTING" },
+      { name: "NÁ Studio", role: "LANDSCAPE" },
+      { name: "Hornsteinn", role: "QS" },
+    ],
+  },
+  {
+    heading: "— Contractors",
+    entries: [
+      { name: "Ístak", role: "MAIN CONTRACTOR" },
+      { name: "Trésmiðjan", role: "JOINERY" },
+      { name: "Steypustöðin", role: "CONCRETE" },
+      { name: "Glerverk", role: "GLAZING" },
+    ],
+  },
+  {
+    heading: "— Photography & Press",
+    entries: [
+      { name: <em className="italic text-muted-foreground">Lárus Sigurðsson</em>, role: "ALL PLATES" },
+      { name: "Studio model", role: "IN-HOUSE" },
+      { name: "Drawings", role: "PRACTICE" },
+      { name: "Press kit", role: "ON REQUEST" },
+    ],
+  },
+];
+
+export function DetailCredits() {
+  return (
+    <section className="relative border-b border-border px-6 py-[120px] lg:px-10">
+      <div className="relative mx-auto max-w-[1440px]">
+        <div className="mb-9 flex items-center gap-3.5 font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground before:h-px before:w-8 before:bg-muted-foreground before:content-['']">
+          —
+          <b className="font-medium text-foreground">08</b>
+          <span>/ Credits &amp; Acknowledgements</span>
+        </div>
+        <div className="grid grid-cols-1 gap-8 border-t border-border pt-5 sm:grid-cols-2 lg:grid-cols-4">
+          {columns.map((col) => (
+            <div key={col.heading}>
+              <h4 className="m-0 mb-3.5 font-mono text-[10px] font-normal uppercase tracking-[0.22em] text-muted-foreground">
+                {col.heading}
+              </h4>
+              <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                {col.entries.map((e, i) => (
+                  <li
+                    key={i}
+                    className="flex items-baseline justify-between gap-3.5 border-b border-border pb-1.5 font-serif text-[17px] font-light leading-[1.3] tracking-[-0.01em] text-foreground"
+                  >
+                    <span>{e.name}</span>
+                    <small className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#737373]">
+                      {e.role}
+                    </small>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : datasheet.tsx
+FILE PATH   : sections\detail\datasheet.tsx
+####################################################################################################
+FILE CONTENT START
+type Cell = { k: string; v: React.ReactNode; sub: string };
+
+const cells: Cell[] = [
+  { k: "Year", v: "2025", sub: "Commission 2022" },
+  { k: "Type", v: "Pavilion", sub: "Civic / Reading" },
+  { k: "Status", v: "Completed", sub: "Opened Oct 2025" },
+  { k: "Location", v: "Reykjavík", sub: "Iceland · IS" },
+  { k: "Area", v: "240 m²", sub: "2,583 sq ft" },
+  {
+    k: "Budget",
+    v: <em className="italic text-muted-foreground">Undisclosed</em>,
+    sub: "Public + Private",
+  },
+  { k: "Client", v: "City of Reykjavík", sub: "Public" },
+  { k: "Awards", v: "RIBA · 2025", sub: "Shortlist" },
+  { k: "Lead", v: "M. Holt", sub: "Principal" },
+  { k: "Team", v: "07 people", sub: "2022 — 2025" },
+  { k: "Engineer", v: "Verkís", sub: "Structural" },
+  {
+    k: "Photography",
+    v: <em className="italic text-muted-foreground">Lárus Sigurðsson</em>,
+    sub: "all rights",
+  },
+];
+
+export function DetailDatasheet() {
+  return (
+    <section className="relative border-b border-border px-6 py-[90px] lg:px-10">
+      <div className="relative mx-auto max-w-[1440px]">
+        <div className="mb-9 flex items-center gap-3.5 font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground before:h-px before:w-8 before:bg-muted-foreground before:content-['']">
+          —
+          <b className="font-medium text-foreground">02</b>
+          <span>/ Project Datasheet · Specifications</span>
+        </div>
+        <div className="grid grid-cols-2 gap-8 border-y border-border py-8 sm:grid-cols-3 lg:grid-cols-6">
+          {cells.map((c) => (
+            <div key={c.k} className="flex flex-col gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                {c.k}
+              </span>
+              <span className="font-serif text-[24px] font-light leading-[1.05] tracking-[-0.015em] text-foreground">
+                {c.v}
+              </span>
+              <span className="font-mono text-[10px] tracking-[0.18em] text-[#737373]">
+                {c.sub}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : drawings.tsx
+FILE PATH   : sections\detail\drawings.tsx
+####################################################################################################
+FILE CONTENT START
+type Sheet = {
+  code: string;
+  title: string;
+  scale: string;
+  corner: string;
+  cornerBr: string;
+  size: "wide" | "half" | "third";
+  svg: React.ReactNode;
+};
+
+const sheets: Sheet[] = [
+  {
+    code: "A-02",
+    title: "Site Plan — Quayside & Approach",
+    scale: "1 : 500",
+    corner: "A-02 / SITE PLAN",
+    cornerBr: "1 : 500",
+    size: "wide",
+    svg: (
+      <svg
+        viewBox="0 0 1200 480"
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full opacity-60"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 280 C 200 260, 400 320, 700 290 S 1100 270, 1200 300 L 1200 480 L 0 480 Z"
+          fill="rgba(255,255,255,.04)"
+          stroke="rgba(255,255,255,.35)"
+        />
+        <rect x="430" y="160" width="220" height="160" stroke="#fff" fill="rgba(255,255,255,.05)" strokeWidth="1.2" />
+        <line x1="430" y1="200" x2="650" y2="200" stroke="rgba(255,255,255,.35)" strokeDasharray="3 4" />
+        <line x1="430" y1="240" x2="650" y2="240" stroke="rgba(255,255,255,.35)" strokeDasharray="3 4" />
+        <line x1="430" y1="280" x2="650" y2="280" stroke="rgba(255,255,255,.35)" strokeDasharray="3 4" />
+        <line x1="490" y1="160" x2="490" y2="320" stroke="rgba(255,255,255,.35)" strokeDasharray="3 4" />
+        <line x1="550" y1="160" x2="550" y2="320" stroke="rgba(255,255,255,.35)" strokeDasharray="3 4" />
+        <line x1="610" y1="160" x2="610" y2="320" stroke="rgba(255,255,255,.35)" strokeDasharray="3 4" />
+        <circle cx="100" cy="80" r="24" stroke="rgba(255,255,255,.5)" fill="none" />
+        <line x1="100" y1="56" x2="100" y2="40" stroke="rgba(255,255,255,.5)" />
+        <text x="100" y="36" fill="rgba(255,255,255,.6)" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="10" letterSpacing="2">
+          N
+        </text>
+        <line x1="900" y1="420" x2="1080" y2="420" stroke="rgba(255,255,255,.6)" strokeWidth="1.2" />
+        <line x1="900" y1="414" x2="900" y2="426" stroke="rgba(255,255,255,.6)" />
+        <line x1="990" y1="414" x2="990" y2="426" stroke="rgba(255,255,255,.6)" />
+        <line x1="1080" y1="414" x2="1080" y2="426" stroke="rgba(255,255,255,.6)" />
+        <text x="990" y="444" fill="rgba(255,255,255,.55)" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="10" letterSpacing="2">
+          0    25    50 M
+        </text>
+      </svg>
+    ),
+  },
+  {
+    code: "A-04",
+    title: "Ground Floor Plan",
+    scale: "1 : 100",
+    corner: "A-04 / GROUND FLOOR",
+    cornerBr: "1 : 100",
+    size: "half",
+    svg: (
+      <svg
+        viewBox="0 0 600 400"
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full opacity-70"
+        aria-hidden="true"
+      >
+        <rect x="80" y="80" width="440" height="240" stroke="#fff" fill="rgba(255,255,255,.04)" strokeWidth="1.5" />
+        <line x1="520" y1="80" x2="520" y2="320" stroke="rgba(255,255,255,.45)" strokeWidth="3" />
+        <g stroke="rgba(255,255,255,.55)" strokeWidth="1">
+          {[140, 220, 300, 380, 460].map((x) => (
+            <g key={`r1-${x}`}>
+              <circle cx={x} cy="140" r="6" fill="#000" />
+              <circle cx={x} cy="200" r="6" fill="#000" />
+            </g>
+          ))}
+          <circle cx="140" cy="260" r="6" fill="#000" />
+          <circle cx="460" cy="260" r="6" fill="#000" />
+        </g>
+        <g stroke="rgba(255,255,255,.3)" strokeDasharray="2 4">
+          <line x1="80" y1="140" x2="520" y2="140" />
+          <line x1="80" y1="200" x2="520" y2="200" />
+          <line x1="80" y1="260" x2="520" y2="260" />
+          {[140, 220, 300, 380, 460].map((x) => (
+            <line key={`v-${x}`} x1={x} y1="80" x2={x} y2="320" />
+          ))}
+        </g>
+        <line x1="80" y1="350" x2="520" y2="350" stroke="rgba(255,255,255,.55)" />
+        <line x1="80" y1="344" x2="80" y2="356" stroke="rgba(255,255,255,.55)" />
+        <line x1="520" y1="344" x2="520" y2="356" stroke="rgba(255,255,255,.55)" />
+        <text x="300" y="370" fill="rgba(255,255,255,.55)" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="10" letterSpacing="2">
+          18.000 M
+        </text>
+      </svg>
+    ),
+  },
+  {
+    code: "A-07",
+    title: "Long Section — Through Hall",
+    scale: "1 : 100",
+    corner: "A-07 / LONG SECTION",
+    cornerBr: "1 : 100",
+    size: "half",
+    svg: (
+      <svg
+        viewBox="0 0 600 400"
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full opacity-70"
+        aria-hidden="true"
+      >
+        <rect x="60" y="280" width="500" height="40" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)" strokeWidth="1.2" />
+        <polygon points="60,280 60,160 560,160 560,280" fill="none" stroke="#fff" strokeWidth="1.2" />
+        <line x1="60" y1="180" x2="560" y2="180" stroke="rgba(255,255,255,.35)" />
+        <g stroke="rgba(255,255,255,.55)" strokeWidth="1.5">
+          {[120, 180, 240, 300, 360, 420, 480].map((x) => (
+            <line key={`p-${x}`} x1={x} y1="180" x2={x} y2="280" />
+          ))}
+        </g>
+        <line x1="60" y1="160" x2="560" y2="160" stroke="rgba(255,255,255,.5)" strokeDasharray="6 4" />
+        <line x1="60" y1="170" x2="560" y2="170" stroke="rgba(255,255,255,.5)" strokeDasharray="6 4" />
+        <g stroke="rgba(255,255,255,.35)" strokeWidth="1">
+          <line x1="80" y1="280" x2="80" y2="160" />
+          <text x="84" y="220" fill="rgba(255,255,255,.55)" fontFamily="JetBrains Mono" fontSize="9">
+            4.2m
+          </text>
+        </g>
+      </svg>
+    ),
+  },
+  {
+    code: "A-12",
+    title: "Oak Post Detail",
+    scale: "1 : 20",
+    corner: "A-12",
+    cornerBr: "1 : 20",
+    size: "third",
+    svg: (
+      <svg
+        viewBox="0 0 300 300"
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full opacity-75"
+        aria-hidden="true"
+      >
+        <rect x="120" y="40" width="60" height="200" stroke="#fff" fill="rgba(255,255,255,.05)" strokeWidth="1.2" />
+        {[60, 100, 140, 180].map((y) => (
+          <line key={`h-${y}`} x1="120" y1={y} x2="180" y2={y} stroke="rgba(255,255,255,.3)" strokeDasharray="2 3" />
+        ))}
+        <rect x="105" y="240" width="90" height="20" stroke="rgba(255,255,255,.5)" fill="rgba(255,255,255,.06)" />
+        <line x1="220" y1="40" x2="220" y2="240" stroke="rgba(255,255,255,.4)" />
+        <line x1="216" y1="40" x2="224" y2="40" stroke="rgba(255,255,255,.4)" />
+        <line x1="216" y1="240" x2="224" y2="240" stroke="rgba(255,255,255,.4)" />
+        <text x="234" y="148" fill="rgba(255,255,255,.55)" fontFamily="JetBrains Mono" fontSize="9">
+          3.6 M
+        </text>
+      </svg>
+    ),
+  },
+  {
+    code: "A-14",
+    title: "Eave / Glazing Junction",
+    scale: "1 : 10",
+    corner: "A-14",
+    cornerBr: "1 : 10",
+    size: "third",
+    svg: (
+      <svg
+        viewBox="0 0 300 300"
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full opacity-75"
+        aria-hidden="true"
+      >
+        <polyline
+          points="40,200 80,200 80,140 140,140 140,160 220,160 220,210 260,210"
+          stroke="#fff"
+          strokeWidth="1.4"
+          fill="none"
+        />
+        <line x1="40" y1="220" x2="260" y2="220" stroke="rgba(255,255,255,.5)" strokeWidth="1.5" />
+        <g stroke="rgba(255,255,255,.3)" strokeDasharray="2 3">
+          <line x1="40" y1="180" x2="260" y2="180" />
+          <line x1="40" y1="160" x2="260" y2="160" />
+        </g>
+        <circle cx="80" cy="140" r="3" fill="#fff" />
+        <circle cx="140" cy="160" r="3" fill="#fff" />
+        <circle cx="220" cy="160" r="3" fill="#fff" />
+        <text x="150" y="260" fill="rgba(255,255,255,.55)" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="9" letterSpacing="2">
+          SECTION DETAIL — EAVE
+        </text>
+      </svg>
+    ),
+  },
+  {
+    code: "A-21",
+    title: "Floor & Wall Build-up",
+    scale: "1 : 5",
+    corner: "A-21",
+    cornerBr: "1 : 5",
+    size: "third",
+    svg: (
+      <svg
+        viewBox="0 0 300 300"
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full opacity-75"
+        aria-hidden="true"
+      >
+        <rect x="80" y="80" width="140" height="160" stroke="#fff" fill="rgba(255,255,255,.05)" strokeWidth="1.4" />
+        <rect x="95" y="90" width="110" height="40" stroke="rgba(255,255,255,.4)" fill="none" />
+        <rect x="95" y="140" width="110" height="30" stroke="rgba(255,255,255,.4)" fill="none" />
+        <rect x="95" y="180" width="110" height="50" stroke="rgba(255,255,255,.4)" fill="none" />
+        <g stroke="rgba(255,255,255,.35)" strokeDasharray="2 2">
+          {[100, 125, 175, 200].map((x) => (
+            <line key={`b-${x}`} x1={x} y1="80" x2={x} y2="250" />
+          ))}
+        </g>
+        <text x="150" y="270" fill="rgba(255,255,255,.55)" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="9" letterSpacing="2">
+          FLOOR · WALL BUILDUP
+        </text>
+      </svg>
+    ),
+  },
+];
+
+const spans: Record<Sheet["size"], string> = {
+  wide: "lg:col-span-12 col-span-12",
+  half: "lg:col-span-6 col-span-12",
+  third: "lg:col-span-4 sm:col-span-6 col-span-12",
+};
+
+export function DetailDrawings() {
+  return (
+    <section className="relative overflow-hidden border-b border-border px-6 py-[140px] lg:px-10">
+      <div className="drafting-grid pointer-events-none absolute inset-0" />
+      <div className="relative mx-auto max-w-[1440px]">
+        <div className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+          <h2
+            className="m-0 font-serif font-light italic leading-[0.9] tracking-[-0.04em]"
+            style={{ fontSize: "clamp(56px, 9vw, 140px)" }}
+          >
+            <span className="mb-7 block font-mono text-[11px] font-normal not-italic uppercase tracking-[0.32em] text-muted-foreground">
+              — 05 / Drawings &amp; Documentation
+            </span>
+            Plans <em className="italic">&amp; Sections.</em>
+          </h2>
+          <div className="flex max-w-[380px] flex-col gap-3.5 pb-3.5 lg:justify-self-end">
+            <span className="h-px w-12 bg-white/60" />
+            <p className="m-0 font-sans text-[14px] font-light leading-[1.75] text-neutral-300">
+              Selected technical sheets from the construction issue, January 2024. Reproduced at reduced scale; original drawings held in the studio archive.
+            </p>
+          </div>
+        </div>
+
+        <div className="mb-12 flex flex-wrap items-center justify-between gap-6 border-y border-border py-3.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-muted-foreground">
+          <span className="inline-flex items-center gap-2.5 whitespace-nowrap before:h-1.5 before:w-1.5 before:rotate-45 before:border before:border-muted-foreground before:content-['']">
+            Sheet Set · 04 / 26
+          </span>
+          <span className="inline-flex items-center gap-2.5 whitespace-nowrap before:h-1.5 before:w-1.5 before:border before:border-muted-foreground before:content-['']">
+            Issue · Construction
+          </span>
+          <span className="inline-flex items-center gap-2.5 whitespace-nowrap before:h-1.5 before:w-1.5 before:rotate-45 before:border before:border-muted-foreground before:content-['']">
+            Jan 2024
+          </span>
+          <span className="inline-flex items-center gap-2.5 whitespace-nowrap before:h-1.5 before:w-1.5 before:border before:border-muted-foreground before:content-['']">
+            Scale 1:100 · 1:50
+          </span>
+          <span className="inline-flex items-center gap-2.5 whitespace-nowrap before:h-1.5 before:w-1.5 before:rotate-45 before:border before:border-muted-foreground before:content-['']">
+            Drawn · M.H. / J.K.
+          </span>
+        </div>
+
+        <div className="relative grid grid-cols-12 gap-6">
+          {sheets.map((s) => (
+            <div key={s.code} className={`flex flex-col ${spans[s.size]}`}>
+              <div className="relative border border-[#404040] bg-black p-3.5">
+                <span className="pointer-events-none absolute inset-1.5 border border-dashed border-white/15" />
+                <div
+                  className="ph relative"
+                  style={{
+                    aspectRatio:
+                      s.size === "wide" ? "21 / 9" : s.size === "third" ? "1 / 1" : "3 / 2",
+                    background:
+                      "linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0/40px 40px, #050505",
+                    border: "none",
+                  }}
+                >
+                  <span className="ph-corner">{s.corner}</span>
+                  <span className="ph-corner br">{s.cornerBr}</span>
+                  {s.svg}
+                </div>
+              </div>
+              <div className="grid grid-cols-[auto_1fr_auto] items-baseline gap-3.5 pt-3.5 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                <b className="font-medium text-foreground">{s.code}</b>
+                <span className="font-serif text-[15px] font-normal italic normal-case tracking-[-0.005em] text-foreground">
+                  {s.title}
+                </span>
+                <span className="text-[#737373]">SCALE · {s.scale}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : gallery.tsx
+FILE PATH   : sections\detail\gallery.tsx
+####################################################################################################
+FILE CONTENT START
+type Plate = {
+  n: string;
+  caption: string;
+  meta: string;
+  corner: string;
+  cornerBr: string;
+  body: string;
+  span: number; // 12-col span
+  ratio: string;
+};
+
+const plates: Plate[] = [
+  {
+    n: "01.",
+    caption: "East elevation, harbour at dawn",
+    meta: "5:4 · 3000×2400",
+    corner: "— PLATE 01 / EAST ELEVATION",
+    cornerBr: "5:4 · DAWN",
+    body: "IMG · 3000×2400",
+    span: 7,
+    ratio: "5 / 4",
+  },
+  {
+    n: "02.",
+    caption: "Reading hall, looking south",
+    meta: "4:5",
+    corner: "— 02",
+    cornerBr: "4:5",
+    body: "IMG · INTERIOR",
+    span: 5,
+    ratio: "4 / 5",
+  },
+  {
+    n: "03.",
+    caption: "Oak post, base detail",
+    meta: "3:4",
+    corner: "— 03 / DETAIL",
+    cornerBr: "3:4",
+    body: "IMG · POST · DETAIL",
+    span: 4,
+    ratio: "3 / 4",
+  },
+  {
+    n: "04.",
+    caption: "Slatted spruce ceiling",
+    meta: "3:4",
+    corner: "— 04",
+    cornerBr: "3:4",
+    body: "IMG · CEILING",
+    span: 4,
+    ratio: "3 / 4",
+  },
+  {
+    n: "05.",
+    caption: "December dusk, 14:42",
+    meta: "3:4",
+    corner: "— 05",
+    cornerBr: "3:4 · DUSK",
+    body: "IMG · DUSK",
+    span: 4,
+    ratio: "3 / 4",
+  },
+  {
+    n: "06.",
+    caption: "Full-bleed panorama — night, looking east across the bay",
+    meta: "16:9 · panorama",
+    corner: "— PLATE 06 / NIGHT",
+    cornerBr: "16:9 · CINEMA",
+    body: "IMG · 5760×3240 · PANORAMA",
+    span: 12,
+    ratio: "16 / 9",
+  },
+  {
+    n: "07.",
+    caption: "North approach from old harbour",
+    meta: "4:3",
+    corner: "— 07 / NORTH",
+    cornerBr: "4:3",
+    body: "IMG · CONTEXT",
+    span: 6,
+    ratio: "4 / 3",
+  },
+  {
+    n: "08.",
+    caption: "Working model, 1:50 — oak & basswood",
+    meta: "4:3",
+    corner: "— 08",
+    cornerBr: "4:3 · MODEL",
+    body: "IMG · 1:50 MODEL",
+    span: 6,
+    ratio: "4 / 3",
+  },
+];
+
+export function DetailGallery() {
+  return (
+    <section className="relative border-b border-border px-6 py-[140px] lg:px-10">
+      <div className="relative mx-auto max-w-[1440px]">
+        <div className="mb-12 grid grid-cols-1 items-baseline gap-4 border-b border-border pb-3.5 lg:grid-cols-[auto_1fr_auto] lg:gap-8">
+          <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
+            — <b className="font-medium text-foreground">04</b> / Photography
+          </span>
+          <h2
+            className="m-0 font-serif font-light leading-none tracking-[-0.025em]"
+            style={{ fontSize: "clamp(36px, 4vw, 64px)" }}
+          >
+            Selected <em className="font-light italic">views.</em>
+          </h2>
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+            12 Plates · MMXXV
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-6 lg:grid-cols-12">
+          {plates.map((p) => (
+            <figure
+              key={p.n}
+              className="relative m-0"
+              style={{ gridColumn: `span ${p.span}` }}
+            >
+              <div
+                className="ph relative w-full"
+                style={{ aspectRatio: p.ratio }}
+              >
+                <span className="ph-corner">{p.corner}</span>
+                <span className="ph-corner br">{p.cornerBr}</span>
+                <span className="ph-x" />
+                {p.body}
+              </div>
+              <figcaption className="mt-2.5 flex items-baseline justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                <b className="font-medium text-foreground">{p.n}</b>
+                <em className="not-italic text-[#737373]">{p.caption}</em>
+                <span>{p.meta}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function DetailPullQuote() {
+  return (
+    <section className="relative border-b border-border px-6 py-[140px] text-center lg:px-10">
+      <span className="pointer-events-none absolute left-1/2 top-8 h-12 w-px -translate-x-1/2 bg-white/50" />
+      <div className="relative mx-auto max-w-[1440px]">
+        <div className="mb-16 font-mono text-[10px] uppercase tracking-[0.32em] text-muted-foreground">
+          — Essay / Marginal Note
+        </div>
+        <blockquote
+          className="mx-auto m-0 max-w-[1080px] font-serif font-light italic leading-[1.05] tracking-[-0.025em]"
+          style={{ fontSize: "clamp(36px, 5.5vw, 82px)" }}
+        >
+          <span className="italic text-muted-foreground">&ldquo;</span>What we did not
+          <br />
+          do is more important
+          <br />
+          than <em className="italic">what we did.</em>
+          <span className="italic text-muted-foreground">&rdquo;</span>
+        </blockquote>
+        <div className="mt-16 inline-flex flex-col items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.28em] text-muted-foreground before:mb-2.5 before:h-px before:w-6 before:bg-muted-foreground before:content-['']">
+          <b className="font-serif text-[18px] font-normal italic tracking-[-0.01em] text-foreground normal-case">
+            Maren Holt
+          </b>
+          <span>Founding Principal · 2025</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : masthead.tsx
+FILE PATH   : sections\detail\masthead.tsx
+####################################################################################################
+FILE CONTENT START
+import Link from "next/link";
+
+export function DetailMasthead() {
+  return (
+    <section className="relative px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1440px] pt-[130px]">
+        {/* Breadcrumbs */}
+        <div className="mb-12 flex items-center gap-3.5 font-mono text-[10.5px] uppercase tracking-[0.28em] text-muted-foreground">
+          <Link href="/" className="hover:text-foreground">
+            Practice
+          </Link>
+          <span className="opacity-50">/</span>
+          <Link href="/projects" className="hover:text-foreground">
+            Projects
+          </Link>
+          <span className="opacity-50">/</span>
+          <span className="text-foreground">№ 01 · Hafnarhús Pavilion</span>
+        </div>
+
+        {/* Title row */}
+        <div className="mb-12 grid grid-cols-1 items-end gap-8 border-b border-border pb-9 lg:grid-cols-[1fr_auto]">
+          <div>
+            <div className="mb-8 flex items-center gap-3.5 font-mono text-[11px] uppercase tracking-[0.32em] text-muted-foreground before:h-px before:w-8 before:bg-muted-foreground before:content-['']">
+              <b className="font-medium text-foreground">№ 01 / 41</b>
+              <span>· Civic / Pavilion · 2025</span>
+            </div>
+            <h1
+              className="m-0 font-serif font-light leading-[0.88] tracking-[-0.04em]"
+              style={{ fontSize: "clamp(76px, 11vw, 196px)" }}
+            >
+              <em className="font-light italic">Hafnarhús</em>
+              <br />
+              Pavilion.
+            </h1>
+          </div>
+          <div className="flex flex-col gap-2 pb-5 text-left font-mono text-[10.5px] uppercase tracking-[0.24em] text-muted-foreground lg:text-right">
+            <span>
+              <b className="font-medium text-foreground">Reykjavík</b> · Iceland · 64°9′N
+            </span>
+            <span>
+              <b className="font-medium text-foreground">240 m²</b> · Floor area
+            </span>
+            <span>
+              <b className="font-medium text-foreground">RIBA Award</b> · Shortlisted 2025
+            </span>
+          </div>
+        </div>
+
+        {/* Cover image */}
+        <div
+          className="relative overflow-hidden border border-border"
+          style={{
+            height: "80vh",
+            minHeight: 560,
+            maxHeight: 920,
+            background:
+              "repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 12px), #0a0a0a",
+          }}
+          aria-hidden="true"
+        >
+          <span className="ph-x" />
+          <span className="absolute left-5 top-[18px] font-mono text-[10px] uppercase tracking-[0.22em] text-white/65">
+            — COVER / 01 · DUSK · NORTH ELEVATION
+          </span>
+          <span className="absolute right-5 top-[18px] font-mono text-[10px] uppercase tracking-[0.22em] text-white/65">
+            IMG · 3840 × 2160
+          </span>
+          <span className="absolute bottom-[18px] left-5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/65">
+            © PRACTICE · 2025
+          </span>
+          <span className="absolute bottom-[18px] right-5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/65">
+            CAM · ARRI · 50MM
+          </span>
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center font-mono text-[11px] uppercase tracking-[0.32em] text-white/65">
+            — FULL BLEED HERO IMAGE —
+            <small className="mt-2 block text-white/40">4:3 / 5:4 / 16:9 · cinematic</small>
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : materials.tsx
+FILE PATH   : sections\detail\materials.tsx
+####################################################################################################
+FILE CONTENT START
+type Material = {
+  n: string;
+  tag: string;
+  swatch: string; // CSS style key
+  name: React.ReactNode;
+  small: string;
+  note: string;
+  src: string;
+  loc: string;
+  date: string;
+};
+
+const swatchBg: Record<string, string> = {
+  s1: "repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 1px, transparent 1px 8px), #0a0a0a",
+  s2: "repeating-linear-gradient(180deg, rgba(255,255,255,.08) 0 1px, transparent 1px 6px), #0a0a0a",
+  s3: "radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0/8px 8px, #0a0a0a",
+  s4: "linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.02)), #0a0a0a",
+  s5: "repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 2px, transparent 2px 14px), #0a0a0a",
+};
+
+const materials: Material[] = [
+  {
+    n: "— 01",
+    tag: "A · OAK",
+    swatch: "s4",
+    name: "European Oak",
+    small: "Quercus robur · Untreated",
+    note: "Twelve structural posts, milled from a single 80-year stand near Mikkeli. Surfaces hand-planed and finished with raw linseed.",
+    src: "Suomen Tammi",
+    loc: "Mikkeli · Finland",
+    date: "Specified 03 / 2023",
+  },
+  {
+    n: "— 02",
+    tag: "B · SPRUCE",
+    swatch: "s5",
+    name: (
+      <>
+        <em className="italic text-muted-foreground">Slatted</em> Spruce
+      </>
+    ),
+    small: "Picea abies · 72 beams",
+    note: "Ceiling of 72 narrow beams at 60mm centres. Sawn green, kiln-dried, and oiled in situ once installed.",
+    src: "Stora Enso",
+    loc: "Värmland · Sweden",
+    date: "Installed 06 / 2024",
+  },
+  {
+    n: "— 03",
+    tag: "C · CONCRETE",
+    swatch: "s2",
+    name: "Concrete Floor",
+    small: "Scored · 4.5m grid",
+    note: "Single pour, 220mm slab with hydronic heating. Scored on the structural grid; surface ground to 200-grit, then waxed.",
+    src: "Steypustöðin",
+    loc: "Reykjavík · IS",
+    date: "Poured 09 / 2024",
+  },
+  {
+    n: "— 04",
+    tag: "D · LIMEWASH",
+    swatch: "s3",
+    name: (
+      <>
+        Limewash <em className="italic text-muted-foreground">Plaster</em>
+      </>
+    ),
+    small: "NHL 3.5 · CLT substrate",
+    note: "Three coats over a render coat. Pigmented with raw chalk; intentionally allowed to spot under weather.",
+    src: "Kalkfärger",
+    loc: "Gotland · Sweden",
+    date: "Applied 08 / 2024",
+  },
+  {
+    n: "— 05",
+    tag: "E · GLASS",
+    swatch: "s1",
+    name: "Triple Glazing",
+    small: "Low-iron · 12 panes",
+    note: "Twelve 3.0 × 4.2 m panes on the east elevation. Argon-filled triple unit; visible light transmission 78%.",
+    src: "Saint-Gobain",
+    loc: "Compiègne · FR",
+    date: "Glazed 11 / 2024",
+  },
+];
+
+export function DetailMaterials() {
+  return (
+    <section className="relative border-b border-border px-6 py-[140px] lg:px-10">
+      <div className="relative mx-auto max-w-[1440px]">
+        <div className="mb-12 grid grid-cols-1 items-end gap-4 border-b border-border pb-3.5 lg:grid-cols-[auto_1fr] lg:gap-20">
+          <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
+            — <b className="font-medium text-foreground">06</b> / Materials &amp; Specification
+          </span>
+          <h2
+            className="m-0 text-left font-serif font-light italic leading-none tracking-[-0.025em] lg:text-right"
+            style={{ fontSize: "clamp(36px, 4vw, 64px)" }}
+          >
+            The <em className="italic">palette.</em>
+          </h2>
+        </div>
+
+        <div className="flex flex-col">
+          {materials.map((m) => (
+            <div
+              key={m.n}
+              className="mat-row grid items-start gap-4 border-b border-border py-7 lg:grid-cols-[60px_240px_1fr_1.2fr_120px] lg:gap-8"
+            >
+              <span className="font-mono text-[11px] tracking-[0.24em] text-muted-foreground">
+                {m.n}
+              </span>
+              <div className="relative h-20 overflow-hidden border border-[#404040]">
+                <span
+                  className="absolute inset-0"
+                  style={{ background: swatchBg[m.swatch] }}
+                />
+                <span className="absolute bottom-2 left-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/55">
+                  {m.tag}
+                </span>
+              </div>
+              <div>
+                <div className="font-serif text-[28px] font-light leading-[1.05] tracking-[-0.02em] text-foreground">
+                  {m.name}
+                  <small className="mt-2 block font-mono text-[10px] font-normal uppercase tracking-[0.22em] text-muted-foreground">
+                    {m.small}
+                  </small>
+                </div>
+              </div>
+              <p className="m-0 font-sans text-[13.5px] font-light leading-[1.7] text-neutral-300">
+                {m.note}
+              </p>
+              <div className="text-right font-mono text-[10px] uppercase leading-[1.6] tracking-[0.22em] text-muted-foreground">
+                <b className="block text-[11px] font-medium text-foreground">{m.src}</b>
+                {m.loc}
+                <br />
+                {m.date}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : narrative.tsx
+FILE PATH   : sections\detail\narrative.tsx
+####################################################################################################
+FILE CONTENT START
+export function DetailNarrative() {
+  return (
+    <section className="relative border-b border-border px-6 py-[140px] lg:px-10">
+      <div className="relative mx-auto max-w-[1440px]">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[auto_1fr] lg:gap-20">
+          <div className="flex min-w-[160px] flex-col gap-4 border-b border-border pb-6 font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground lg:border-b-0 lg:border-r lg:pb-0 lg:pr-12">
+            <span>
+              <b className="font-medium text-foreground">—</b> 03 / Essay
+            </span>
+            <span>
+              Lat <b className="font-medium text-foreground">64.146° N</b>
+            </span>
+            <span>
+              Lon <b className="font-medium text-foreground">21.940° W</b>
+            </span>
+            <span>
+              Elev <b className="font-medium text-foreground">06 m</b>
+            </span>
+            <span>
+              Reading <b className="font-medium text-foreground">4 min</b>
+            </span>
+          </div>
+          <div className="flex max-w-[780px] flex-col gap-6">
+            <p
+              className="m-0 font-serif font-light italic leading-[1.25] tracking-[-0.015em] text-foreground"
+              style={{
+                fontSize: "clamp(28px, 3vw, 40px)",
+              }}
+            >
+              <span className="float-left mr-3.5 mt-1.5 font-serif text-[1.6em] font-light not-italic leading-[0.85] text-foreground">
+                A
+              </span>
+              timber lantern at the harbour&apos;s edge — a single room held by twelve oak posts, lit by the long arctic dusk. The pavilion was conceived as a winter reading room for the city library, a quiet civic threshold between the working harbour and the old quarter behind it.
+            </p>
+            <p className="m-0 font-sans text-[15.5px] font-light leading-[1.85] tracking-[0.005em] text-neutral-300">
+              <span className="mr-1.5 font-mono text-[9.5px] uppercase tracking-[0.24em] text-muted-foreground">
+                — I —
+              </span>
+              The brief asked for something modest. A room of perhaps three hundred square metres, open to the harbour, that could shelter readers, lectures and the occasional small recital. We responded with a single volume: 18 metres by 13 metres, held by twelve oak posts arranged on a 4.5-metre grid, with no internal walls.
+            </p>
+            <p className="m-0 font-sans text-[15.5px] font-light leading-[1.85] tracking-[0.005em] text-neutral-300">
+              The eastern wall is open. A full-height glazing line — twelve panes corresponding to twelve bays — frames the harbour as a single, slowly-moving picture. In winter the room receives less than five hours of direct light; the orientation is calibrated so that the December sun grazes the western wall at its lowest, briefly turning the entire interior a tobacco-warm gold.
+            </p>
+            <p className="m-0 font-sans text-[15.5px] font-light leading-[1.85] tracking-[0.005em] text-neutral-300">
+              <span className="mr-1.5 font-mono text-[9.5px] uppercase tracking-[0.24em] text-muted-foreground">
+                — II —
+              </span>
+              Structure is the architecture. The twelve oak posts, milled from a single grove in Finland, carry a slatted spruce ceiling of seventy-two beams. There is no ornament. The floor is poured concrete, scored on the same 4.5-metre module. The walls — those that exist — are limewashed plaster on cross-laminated timber.
+            </p>
+            <p className="m-0 font-sans text-[15.5px] font-light leading-[1.85] tracking-[0.005em] text-neutral-300">
+              What we did not do is more important than what we did. We did not orient the building to the iconic mountain to the north. We did not raise it on a plinth, although the harbour wall offered a tempting one. We did not articulate the entrance. The pavilion is entered through a low cut in the western wall; you stoop slightly and then you are inside, with the bay laid out before you. A small civic gesture, made carefully.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : next-project.tsx
+FILE PATH   : sections\detail\next-project.tsx
+####################################################################################################
+FILE CONTENT START
+import Link from "next/link";
+
+export function DetailNextProject() {
+  return (
+    <section className="relative border-b border-border px-6 pb-[140px] pt-[120px] lg:px-10">
+      <div className="relative mx-auto max-w-[1440px]">
+        <div className="mb-12 flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.28em] text-muted-foreground">
+          <Link
+            href="#"
+            aria-label="Previous"
+            className="inline-flex items-center gap-3.5 border-b border-foreground pb-1.5 text-foreground"
+          >
+            <span>← Previous</span> <span>№ 00 · Aril Vineyard Estate</span>
+          </Link>
+          <span>№ 01 / 41</span>
+          <span className="text-foreground">Next →</span>
+        </div>
+
+        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+          <div>
+            <div
+              className="ph relative w-full"
+              style={{ aspectRatio: "5 / 4", minHeight: 360 }}
+            >
+              <span className="ph-corner">— NEXT / 02</span>
+              <span className="ph-corner br">5:4</span>
+              <span className="ph-x" />
+              IMG · NEXT PROJECT
+            </div>
+          </div>
+          <div className="flex flex-col gap-5 pb-6">
+            <span className="flex items-center gap-3.5 font-mono text-[11px] uppercase tracking-[0.32em] text-muted-foreground before:h-px before:w-8 before:bg-muted-foreground before:content-['']">
+              <b className="font-medium text-foreground">№ 02 / 41</b>
+              <span>· 2025</span>
+            </span>
+            <h2
+              className="m-0 font-serif font-light leading-[0.95] tracking-[-0.03em]"
+              style={{ fontSize: "clamp(48px, 6vw, 96px)" }}
+            >
+              North Bank
+              <br />
+              <em className="font-light italic text-muted-foreground">Riverwalk</em> Bridge
+            </h2>
+            <div className="grid grid-cols-1 gap-3.5 border-t border-border pt-5 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground sm:grid-cols-2 sm:gap-x-6">
+              <span>
+                <b className="mb-1 block text-[11px] font-medium text-foreground">Discipline</b>
+                Civic · Bridge
+              </span>
+              <span>
+                <b className="mb-1 block text-[11px] font-medium text-foreground">Status</b>
+                Completed · 2025
+              </span>
+              <span>
+                <b className="mb-1 block text-[11px] font-medium text-foreground">Location</b>
+                London · UK
+              </span>
+              <span>
+                <b className="mb-1 block text-[11px] font-medium text-foreground">Materials</b>
+                Steel · Concrete
+              </span>
+            </div>
+            <Link
+              href="#"
+              className="next-cta mt-2 inline-flex items-center gap-3.5 self-start border border-foreground px-6 py-4 font-mono text-[11px] uppercase tracking-[0.24em] text-foreground"
+            >
+              Open Project ↗ <span>02 / 41</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : reading-progress.tsx
+FILE PATH   : sections\detail\reading-progress.tsx
+####################################################################################################
+FILE CONTENT START
+"use client";
+
+import { useEffect, useState } from "react";
+
+export function ReadingProgress() {
+  const [pct, setPct] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const h = document.documentElement;
+      const scrolled = h.scrollTop || document.body.scrollTop;
+      const max = h.scrollHeight - h.clientHeight;
+      setPct(max > 0 ? (scrolled / max) * 100 : 0);
+    };
+    onScroll();
+    document.addEventListener("scroll", onScroll, { passive: true });
+    return () => document.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="fixed left-0 top-0 z-[70] h-px bg-foreground transition-[width] duration-100"
+      style={{ width: `${pct}%` }}
+    />
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : timeline.tsx
+FILE PATH   : sections\detail\timeline.tsx
+####################################################################################################
+FILE CONTENT START
+type Step = {
+  date: string;
+  phase: string;
+  title: React.ReactNode;
+  desc: React.ReactNode;
+};
+
+const steps: Step[] = [
+  {
+    date: "03 / 2022",
+    phase: "Commission",
+    title: "First conversation",
+    desc: "The city's chief librarian visits the studio. A single-page brief: \"A small reading room. Quiet.\"",
+  },
+  {
+    date: "09 / 2022",
+    phase: "Concept",
+    title: (
+      <>
+        Twelve posts, <em className="italic">one room</em>
+      </>
+    ),
+    desc: "Three concept schemes presented. The simplest — a single open hall on a 4.5m structural grid — is chosen unanimously.",
+  },
+  {
+    date: "04 / 2023",
+    phase: "Planning",
+    title: "Consent granted",
+    desc: "Approved without modification by the harbour planning board, after consultation with the Coastal Heritage Trust.",
+  },
+  {
+    date: "09 / 2023",
+    phase: "Tender",
+    title: "Three-stage tender",
+    desc: "Local main contractor appointed after a two-round process. Oak procurement begins in Finland.",
+  },
+  {
+    date: "02 / 2024",
+    phase: "Construction",
+    title: (
+      <>
+        Groundworks &amp; <em className="italic">slab</em>
+      </>
+    ),
+    desc: "First pour of the heated concrete slab. Twelve post locations cast in. The first frost arrives mid-pour.",
+  },
+  {
+    date: "10 / 2024",
+    phase: "Topping out",
+    title: "Twelve posts raised",
+    desc: "Posts erected over five days. The slatted ceiling installed by hand in the following month. Glazing follows.",
+  },
+  {
+    date: "10 / 2025",
+    phase: "Opening",
+    title: "First reading",
+    desc: (
+      <>
+        Halldór Laxness&apos;s <em className="italic">The Atom Station</em> read aloud in full by the city librarian, beginning at 14:00 on October 14, 2025.
+      </>
+    ),
+  },
+];
+
+export function DetailTimeline() {
+  return (
+    <section className="relative border-b border-border px-6 py-[140px] lg:px-10">
+      <div className="relative mx-auto max-w-[1440px]">
+        <div className="mb-12 grid grid-cols-1 items-baseline gap-6 border-b border-border pb-3.5 lg:grid-cols-[1fr_auto] lg:gap-10">
+          <h2
+            className="m-0 font-serif font-light italic leading-none tracking-[-0.025em]"
+            style={{ fontSize: "clamp(36px, 4vw, 64px)" }}
+          >
+            <span className="mb-4 block font-mono text-[11px] font-normal not-italic uppercase tracking-[0.32em] text-muted-foreground">
+              — 07 / Chronology
+            </span>
+            <em className="italic">Three years,</em> twelve posts.
+          </h2>
+          <div className="text-right font-mono text-[10px] uppercase leading-[1.6] tracking-[0.22em] text-muted-foreground">
+            <b className="block font-serif text-[36px] font-light italic leading-none tracking-[-0.02em] text-foreground">
+              34
+            </b>
+            Months
+          </div>
+        </div>
+
+        <div className="relative pl-8 before:absolute before:bottom-0 before:left-[7px] before:top-0 before:w-px before:bg-border before:content-['']">
+          {steps.map((s, i) => (
+            <div
+              key={i}
+              className="relative grid grid-cols-1 gap-4 border-b border-border py-5 lg:grid-cols-[160px_1fr_1fr] lg:gap-8"
+            >
+              <span className="absolute -left-8 top-7 h-[15px] w-[15px] rounded-full border border-foreground bg-foreground" />
+              <div className="pt-1.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-muted-foreground">
+                <b className="mb-1 block text-[13px] font-medium text-foreground">{s.date}</b>
+                {s.phase}
+              </div>
+              <div className="font-serif text-[28px] font-light leading-[1.05] tracking-[-0.02em] text-foreground">
+                {s.title}
+              </div>
+              <div className="pt-1.5 font-sans text-[13.5px] font-light leading-[1.75] text-neutral-300">
+                {s.desc}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : hero.tsx
+FILE PATH   : sections\hero.tsx
+####################################################################################################
+FILE CONTENT START
+import { SectionRibbon } from "@/components/shared/section-ribbon";
+import Image from "next/image";
+
+export function HeroSection() {
+  return (
+    <section className="relative px-6 lg:px-10">
+      <div className="relative mx-auto grid min-h-screen max-w-[1440px] grid-cols-1 items-stretch gap-10 pt-[90px] lg:grid-cols-[1.05fr_1fr]">
+        {/* LEFT — brand block + intro */}
+        <div className="relative flex flex-col justify-center gap-12 pb-20 pt-12">
+          {/* <SectionRibbon num="01" label="HERO / SPLIT" /> */}
+
+          <div
+            className="brand-hatch relative flex items-center justify-center border border-border"
+            style={{ aspectRatio: "16 / 5" }}
+            aria-hidden="true"
+          >
+            {/* <span className="ph-corner"> — LOGO / LANDSCAPE</span> */}
+            {/* <span className="ph-corner br">16 : 5</span> */}
+            <span
+              className="text-center font-serif font-light leading-[0.95] tracking-[-0.04em] text-foreground"
+              style={{ fontSize: "min(7vw, 84px)" }}
+            >
+              <Image
+                src="/logo.webp"
+                alt="Logo"
+                fill
+                className="mb-1 inline-block"
+              />
+              {/* Practice
+              <br />
+              <em className="font-normal italic text-muted-foreground">
+                Architecture
+              </em> */}
+            </span>
+          </div>
+
+          <div className="flex max-w-[540px] flex-col gap-6">
+            <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              <span className="h-px w-8 bg-muted-foreground" />
+              EST. 2014 · LONDON / SE1
+            </div>
+            <h1 className="m-0 font-serif text-[40px] font-light leading-[1.05] tracking-[-0.025em] sm:text-[54px]">
+              Shaping the quiet
+              <br />
+              between{" "}
+              <em className="font-normal text-muted-foreground">structure</em>
+              <br />
+              and the everyday.
+            </h1>
+            <p className="m-0 max-w-[440px] font-sans text-[15px] font-light leading-[1.7] tracking-[0.005em] text-neutral-300">
+              An independent studio for architecture, interior and landscape. We
+              work patiently — through drawing, model and conversation — to make
+              places that feel inevitable.
+            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-6 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+              <span>
+                <span className="text-foreground">68+</span> · projects
+              </span>
+              <span>
+                <span className="text-foreground">12</span> · countries
+              </span>
+              <span>
+                <span className="text-foreground">04</span> · disciplines
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* RIGHT — portrait placeholder */}
+        <div className="relative pb-20 lg:pt-12">
+          <div className="h-full w-full">
+            <div
+              className="ph relative h-full w-full min-h-[420px] lg:min-h-[520px]"
+              style={{ aspectRatio: "3 / 4" }}
+            >
+              <Image
+                src="/founder.png"
+                alt="Portrait of Maren Holt"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+              {/* <span className="ph-corner">— FOUNDER / PORTRAIT</span> */}
+              {/* <span className="ph-corner br">3 : 4 · B&amp;W</span> */}
+              {/* <span className="ph-x" />
+              IMG · 1200×1600 */}
+            </div>
+          </div>
+          <div className="absolute bottom-24 -left-7 flex flex-col gap-1 border border-border bg-background px-3.5 py-2.5 font-mono text-[10px] uppercase leading-[1.2] tracking-[0.22em] text-muted-foreground">
+            <b className="font-medium text-foreground">Maren Holt</b>
+            <span>Founding Principal</span>
+            <span>RIBA · ARB</span>
+          </div>
+        </div>
+
+        {/* Scroll cue — bottom-left of container */}
+        {/* <div className="absolute bottom-8 left-0 hidden items-center gap-3.5 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground md:flex">
+          <span>SCROLL</span>
+          <span className="scroll-cue-line h-px w-12 bg-muted-foreground" />
+          <span>01 / 05</span>
+        </div> */}
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+--------------------------------------------------------------------------------
+SUBFOLDER: sections\listing
+--------------------------------------------------------------------------------
+
+====================================================================================================
+FOLDER: sections\listing
+====================================================================================================
+
+####################################################################################################
+FILE NAME   : catalog.tsx
+FILE PATH   : sections\listing\catalog.tsx
+####################################################################################################
+FILE CONTENT START
+import Link from "next/link";
+
+type Status = "Completed" | "In Progress";
+type Variant = "std" | "wide" | "tall";
+
+type Project = {
+  num: string;
+  year: string;
+  status: Status;
+  variant: Variant;
+  titleTop: string;
+  titleBottom?: string;
+  titleEmTop?: boolean;
+  titleEmBottom?: boolean;
+  cat: string;
+  location: string;
+  material: string;
+  imgLabel: string;
+  small?: string; // for list view subtitle
+};
+
+const projectHref = "/projects/hafnarhus-pavilion";
+
+const projects: Project[] = [
+  {
+    num: "№ 02",
+    year: "2025",
+    status: "Completed",
+    variant: "wide",
+    titleTop: "North Bank",
+    titleBottom: "Riverwalk Bridge",
+    titleEmBottom: true,
+    cat: "Civic · Bridge",
+    location: "London · UK",
+    material: "Steel · Concrete",
+    imgLabel: "IMG · 16:9 · WIDE",
+    small: "Steel · Concrete · 220 m span",
+  },
+  {
+    num: "№ 03",
+    year: "2024",
+    status: "In Progress",
+    variant: "std",
+    titleTop: "Kasai Hall",
+    cat: "Cultural",
+    location: "Tokyo · JP",
+    material: "Stone",
+    imgLabel: "IMG · 4:5",
+    small: "Stone · Bronze · 1,400 m²",
+    titleEmTop: false,
+  },
+  {
+    num: "№ 04",
+    year: "2024",
+    status: "Completed",
+    variant: "std",
+    titleTop: "Sound",
+    titleEmTop: true,
+    titleBottom: "Quarry",
+    cat: "Concert",
+    location: "Carrara · IT",
+    material: "Marble",
+    imgLabel: "IMG · 4:5",
+    small: "Marble · Steel · 800-seat",
+  },
+  {
+    num: "№ 05",
+    year: "2023",
+    status: "Completed",
+    variant: "std",
+    titleTop: "House on the",
+    titleBottom: "Headland",
+    titleEmBottom: true,
+    cat: "Residential",
+    location: "Connemara · IE",
+    material: "Stone · Glass",
+    imgLabel: "IMG · 4:5",
+    small: "Stone · Glass · 320 m²",
+  },
+  {
+    num: "№ 06",
+    year: "2023",
+    status: "Completed",
+    variant: "tall",
+    titleTop: "Glasshouse",
+    titleBottom: "Refectory",
+    titleEmBottom: true,
+    cat: "Interior",
+    location: "Cambridge · UK",
+    material: "Oak · Brass",
+    imgLabel: "IMG · 3:5 · TALL",
+    small: "Oak · Brass · 480 m²",
+  },
+  {
+    num: "№ 07",
+    year: "2022",
+    status: "Completed",
+    variant: "std",
+    titleTop: "Five Yard",
+    titleBottom: "Studios",
+    cat: "Studio",
+    location: "Margate · UK",
+    material: "Brick",
+    imgLabel: "IMG · 4:5",
+    small: "Brick · Steel · Five units",
+  },
+  {
+    num: "№ 08",
+    year: "2022",
+    status: "Completed",
+    variant: "std",
+    titleTop: "Atelier",
+    titleEmTop: true,
+    titleBottom: "Bermondsey",
+    cat: "Interior · Office",
+    location: "London · UK",
+    material: "Plaster",
+    imgLabel: "IMG · 4:5",
+  },
+  {
+    num: "№ 09",
+    year: "2021",
+    status: "Completed",
+    variant: "wide",
+    titleTop: "Aril Vineyard",
+    titleBottom: "Estate",
+    titleEmBottom: true,
+    cat: "Landscape · Residence",
+    location: "Mendoza · AR",
+    material: "Rammed Earth · Slate",
+    imgLabel: "IMG · 16:9 · WIDE",
+  },
+  {
+    num: "№ 10",
+    year: "2021",
+    status: "Completed",
+    variant: "std",
+    titleTop: "Kettle",
+    titleBottom: "Mews",
+    cat: "Residential",
+    location: "Norfolk · UK",
+    material: "Brick",
+    imgLabel: "IMG · 4:5",
+  },
+  {
+    num: "№ 11",
+    year: "2020",
+    status: "Completed",
+    variant: "std",
+    titleTop: "Maison",
+    titleBottom: "Étroite",
+    titleEmBottom: true,
+    cat: "Residential",
+    location: "Paris · FR",
+    material: "Concrete",
+    imgLabel: "IMG · 4:5",
+  },
+];
+
+// List-view rows (first 6 per wireframe)
+const listRows = [
+  {
+    num: "№ 02",
+    title: "North Bank Riverwalk Bridge",
+    titleEm: false,
+    small: "Steel · Concrete · 220 m span",
+    col1Top: "Civic · Bridge",
+    col1Bottom: "2025",
+    col2Top: "London · UK",
+    col2Bottom: "City of London",
+    status: "Completed" as Status,
+  },
+  {
+    num: "№ 03",
+    titlePre: "",
+    titleEmText: "Kasai",
+    titlePost: " Hall",
+    small: "Stone · Bronze · 1,400 m²",
+    col1Top: "Cultural",
+    col1Bottom: "2024",
+    col2Top: "Tokyo · JP",
+    col2Bottom: "Kasai District",
+    status: "In Progress" as Status,
+  },
+  {
+    num: "№ 04",
+    title: "Sound Quarry Concert House",
+    titleEm: false,
+    small: "Marble · Steel · 800-seat",
+    col1Top: "Concert",
+    col1Bottom: "2024",
+    col2Top: "Carrara · IT",
+    col2Bottom: "Fondazione Henraux",
+    status: "Completed" as Status,
+  },
+  {
+    num: "№ 05",
+    titlePre: "House on the ",
+    titleEmText: "Headland",
+    titlePost: "",
+    small: "Stone · Glass · 320 m²",
+    col1Top: "Residential",
+    col1Bottom: "2023",
+    col2Top: "Connemara · IE",
+    col2Bottom: "Private",
+    status: "Completed" as Status,
+  },
+  {
+    num: "№ 06",
+    titlePre: "Glasshouse ",
+    titleEmText: "Refectory",
+    titlePost: "",
+    small: "Oak · Brass · 480 m²",
+    col1Top: "Interior",
+    col1Bottom: "2023",
+    col2Top: "Cambridge · UK",
+    col2Bottom: "Trinity College",
+    status: "Completed" as Status,
+  },
+  {
+    num: "№ 07",
+    title: "Five Yard Studios",
+    titleEm: false,
+    small: "Brick · Steel · Five units",
+    col1Top: "Studio",
+    col1Bottom: "2022",
+    col2Top: "Margate · UK",
+    col2Bottom: "Turner Estate",
+    status: "Completed" as Status,
+  },
+];
+
+function Title({ p }: { p: Project }) {
+  return (
+    <span className="font-serif text-[28px] font-light leading-[1.05] tracking-[-0.02em] sm:text-[32px]">
+      {p.titleEmTop ? <em className="italic font-light">{p.titleTop}</em> : p.titleTop}
+      {p.titleBottom && (
+        <>
+          <br />
+          {p.titleEmBottom ? <em className="italic font-light">{p.titleBottom}</em> : p.titleBottom}
+        </>
+      )}
+    </span>
+  );
+}
+
+function ProjectCard({ p }: { p: Project }) {
+  const wide = p.variant === "wide";
+  const tall = p.variant === "tall";
+  const ratio = wide ? "16 / 9" : tall ? "3 / 5" : "4 / 5";
+
+  return (
+    <Link
+      href={projectHref}
+      className={`project-card relative flex flex-col ${wide ? "lg:col-span-2 sm:col-span-2" : ""}`}
+    >
+      <div
+        className="ph relative w-full transition-colors duration-300"
+        style={{ aspectRatio: ratio }}
+      >
+        <span className="absolute left-3.5 top-3.5 z-[2] font-mono text-[10px] uppercase tracking-[0.22em] text-white/55">
+          {p.num}
+        </span>
+        <span className="absolute right-3.5 top-3.5 z-[2] font-mono text-[10px] tracking-[0.22em] text-white/55">
+          {p.year}
+        </span>
+        <span
+          className={`absolute bottom-3.5 left-3.5 z-[2] border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.22em] ${
+            p.status === "Completed"
+              ? "border-white text-white"
+              : "border-white/35 text-white/60"
+          }`}
+          style={{ background: "rgba(0,0,0,.35)" }}
+        >
+          {p.status}
+        </span>
+        <span className="ph-x" />
+        {p.imgLabel}
+      </div>
+
+      <div className="flex items-baseline justify-between gap-4 pb-1.5 pt-5">
+        <Title p={p} />
+        <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+          {p.cat}
+        </span>
+      </div>
+
+      <div className="flex justify-between gap-4 border-t border-border pt-2 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+        <span>{p.location}</span>
+        <span>{p.material}</span>
+        <span className="project-card-arr text-foreground/60 transition-[transform,opacity] duration-300">
+          ↗
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+export function ProjectCatalog({ view }: { view: "grid" | "list" }) {
+  return (
+    <section className="relative border-t border-border px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1440px] pb-20 pt-6">
+        <div className="mb-16 grid grid-cols-1 items-end gap-8 lg:grid-cols-[auto_1fr_auto]">
+          <div className="flex items-center gap-3.5 pb-5 font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
+            <span className="h-px w-8 bg-muted-foreground" />
+            <b className="font-medium text-foreground">02</b>
+            <span>· INDEX / CATALOGUE</span>
+          </div>
+          <h3
+            className="m-0 font-serif font-light italic leading-[0.95] tracking-[-0.03em]"
+            style={{ fontSize: "clamp(36px, 6vw, 84px)" }}
+          >
+            The <em className="italic">Catalogue.</em>
+          </h3>
+          <div className="pb-4 text-right font-mono text-[10px] uppercase leading-[1.6] tracking-[0.22em] text-muted-foreground">
+            <b className="block font-serif text-[42px] font-light italic leading-none tracking-[-0.02em] text-foreground">
+              41
+            </b>
+            Works total
+          </div>
+        </div>
+
+        {view === "grid" ? (
+          <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((p) => (
+              <ProjectCard key={p.num} p={p} />
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col border-t border-border">
+            {listRows.map((row, i) => (
+              <Link
+                key={row.num}
+                href={projectHref}
+                className={`list-row grid items-center gap-4 border-b border-border py-7 lg:grid-cols-[80px_1.4fr_1fr_1fr_140px_40px] lg:gap-6 ${
+                  i === 0 ? "" : ""
+                }`}
+              >
+                <span className="font-mono text-[11px] tracking-[0.22em] text-muted-foreground">
+                  {row.num}
+                </span>
+                <div className="font-serif text-[28px] font-light leading-none tracking-[-0.02em] lg:text-[32px]">
+                  {"title" in row && row.title ? (
+                    row.title
+                  ) : (
+                    <>
+                      {row.titlePre}
+                      <em className="italic">{row.titleEmText}</em>
+                      {row.titlePost}
+                    </>
+                  )}
+                  <small className="mt-2 block font-mono text-[10px] font-normal uppercase tracking-[0.22em] text-muted-foreground">
+                    {row.small}
+                  </small>
+                </div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                  <b className="mb-1 block font-medium text-foreground">
+                    {row.col1Top}
+                  </b>
+                  {row.col1Bottom}
+                </div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                  <b className="mb-1 block font-medium text-foreground">
+                    {row.col2Top}
+                  </b>
+                  {row.col2Bottom}
+                </div>
+                <span
+                  className={`justify-self-start border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] ${
+                    row.status === "Completed"
+                      ? "border-foreground text-foreground"
+                      : "border-border text-[#737373]"
+                  }`}
+                >
+                  {row.status}
+                </span>
+                <span className="text-right font-mono text-[14px] text-foreground/60">
+                  ↗
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {/* Pagination */}
+        <div className="mt-20 grid grid-cols-1 items-center gap-8 border-t border-border pt-8 font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground lg:grid-cols-[1fr_auto_1fr]">
+          <span className="justify-self-start">← Previous · 01</span>
+          <div className="flex items-center gap-3.5 justify-self-center">
+            <a
+              href="#"
+              className="inline-flex h-7 w-7 items-center justify-center border border-foreground bg-foreground text-[10px] text-background"
+            >
+              01
+            </a>
+            <a
+              href="#"
+              className="inline-flex h-7 w-7 items-center justify-center border border-border text-[10px] text-muted-foreground"
+            >
+              02
+            </a>
+            <a
+              href="#"
+              className="inline-flex h-7 w-7 items-center justify-center border border-border text-[10px] text-muted-foreground"
+            >
+              03
+            </a>
+            <a
+              href="#"
+              className="inline-flex h-7 w-7 items-center justify-center border border-border text-[10px] text-muted-foreground"
+            >
+              04
+            </a>
+            <span className="text-[10px] text-[#737373]">/ 05</span>
+          </div>
+          <a
+            href="#"
+            className="inline-flex items-center gap-3.5 justify-self-end border-b border-foreground pb-1.5 text-foreground"
+          >
+            Next · 03 →
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : cta-invite.tsx
+FILE PATH   : sections\listing\cta-invite.tsx
+####################################################################################################
+FILE CONTENT START
+export function CtaInvite() {
+  return (
+    <section className="relative border-t border-border px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1440px] pb-32 pt-36">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="flex flex-col gap-6">
+            <span className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              <span className="h-px w-8 bg-muted-foreground" />— 05 / Invitation
+            </span>
+            <h2
+              className="m-0 font-serif font-light leading-[0.95] tracking-[-0.03em]"
+              style={{ fontSize: "clamp(40px, 6vw, 88px)" }}
+            >
+              Have a site,
+              <br />a brief, or
+              <br />a <em className="italic font-light text-muted-foreground">slow idea?</em>
+            </h2>
+            <p className="m-0 max-w-[440px] font-sans text-[15px] font-light leading-[1.75] text-neutral-300">
+              We accept a small number of new commissions each year. Send a few
+              lines about the place, the people and what you&apos;d like to make
+              — we&apos;ll write back.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-5">
+              <a
+                href="#"
+                className="cta-solid inline-flex items-center gap-3.5 border border-foreground px-6 py-4 font-mono text-[11px] uppercase tracking-[0.24em] text-foreground transition-colors duration-300 hover:bg-foreground hover:text-background"
+              >
+                Begin a Project ↗
+              </a>
+              <a
+                href="#"
+                className="cta-ghost inline-flex items-center gap-3.5 border border-[#404040] px-6 py-4 font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground transition-colors duration-300 hover:border-foreground hover:text-foreground"
+              >
+                Download Studio Profile — PDF
+              </a>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div
+              className="ph relative h-auto w-full"
+              style={{ aspectRatio: "1 / 1" }}
+            >
+              <span className="ph-corner">— STUDIO / MODEL</span>
+              <span className="ph-corner br">1:1 · B&amp;W</span>
+              <span className="ph-x" />
+              IMG · MODEL PLATE
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : featured.tsx
+FILE PATH   : sections\listing\featured.tsx
+####################################################################################################
+FILE CONTENT START
+export function FeaturedProject() {
+  return (
+    <section className="relative px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1440px] pb-32">
+        <div className="mb-7 flex items-center gap-3.5 font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
+          <span className="h-px w-6 bg-muted-foreground" />
+          <b className="font-medium text-foreground">FEATURED · 01 / 41</b>
+          <span style={{ color: "#737373" }}>— Spotlight Project of the Month</span>
+        </div>
+
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[1.6fr_1fr]">
+          <div className="relative">
+            <div
+              className="ph relative h-full min-h-[420px] w-full lg:min-h-[520px]"
+              style={{ aspectRatio: "5 / 4" }}
+            >
+              <span className="ph-corner">— PROJ / 01</span>
+              <span className="ph-corner br">5:4 · DUSK</span>
+              <span className="ph-x" />
+              IMG · 2400×1920
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between gap-6 py-6">
+            <h2
+              className="m-0 font-serif font-light leading-[0.95] tracking-[-0.03em]"
+              style={{ fontSize: "clamp(40px, 5.5vw, 84px)" }}
+            >
+              <em className="font-light italic text-foreground">Hafnarhús</em>
+              <br />
+              Pavilion
+              <small className="mt-6 block font-mono text-[11px] font-normal not-italic uppercase tracking-[0.28em] text-muted-foreground">
+                Reykjavík · Iceland · 2025
+              </small>
+            </h2>
+
+            <p className="m-0 max-w-[420px] font-sans text-[15px] font-light leading-[1.75] text-neutral-300">
+              A timber lantern at the harbour&apos;s edge — a single room held
+              by twelve oak posts, lit by the long arctic dusk. Built as a
+              winter reading room for the city library, the pavilion&apos;s open
+              eastern wall reframes the bay as a single contemplative window.
+            </p>
+
+            <div className="grid grid-cols-2 gap-x-7 gap-y-4 border-t border-border pt-6 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+              <span>
+                <b className="mb-1 block text-[11px] font-medium tracking-[0.22em] text-foreground">
+                  Discipline
+                </b>
+                Architecture · Civic
+              </span>
+              <span>
+                <b className="mb-1 block text-[11px] font-medium tracking-[0.22em] text-foreground">
+                  Status
+                </b>
+                Completed · 2025
+              </span>
+              <span>
+                <b className="mb-1 block text-[11px] font-medium tracking-[0.22em] text-foreground">
+                  Area
+                </b>
+                240 m²
+              </span>
+              <span>
+                <b className="mb-1 block text-[11px] font-medium tracking-[0.22em] text-foreground">
+                  Client
+                </b>
+                City of Reykjavík
+              </span>
+            </div>
+
+            <a
+              href="#"
+              className="featured-cta inline-flex items-center gap-3.5 self-start border-b border-foreground pb-2 font-mono text-[11px] uppercase tracking-[0.28em] text-foreground"
+            >
+              Open Case Study ↗ <span>01 / 41</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : in-progress.tsx
+FILE PATH   : sections\listing\in-progress.tsx
+####################################################################################################
+FILE CONTENT START
+type Row = {
+  year: string;
+  phase: string;
+  titlePre?: string;
+  titleEm?: string;
+  titlePost?: string;
+  small: string;
+  meta: string;
+  pct: number;
+  pctLabel: string;
+};
+
+const rows: Row[] = [
+  {
+    year: "2026",
+    phase: "SCHEMATIC",
+    titlePre: "Kasai Hall ",
+    titleEm: "—",
+    titlePost: " East Wing",
+    small: "Tokyo · Japan · Phase II Cultural Block",
+    meta: "An extension to the original 2024 hall — a sunken theatre, a courtyard of plum trees, and a reading garden facing south.",
+    pct: 42,
+    pctLabel: "Design Dev.",
+  },
+  {
+    year: "2026",
+    phase: "CONSTRUCTION",
+    titleEm: "Maritime",
+    titlePost: " Library",
+    small: "Ravenna · Italy · Civic / Public",
+    meta: "A reading room cantilevered over the Adriatic — concrete, weathered copper and a continuous southern terrace.",
+    pct: 78,
+    pctLabel: "On Site",
+  },
+  {
+    year: "2027",
+    phase: "DESIGN DEV.",
+    titlePre: "Glen Almond ",
+    titleEm: "Bothy",
+    small: "Perthshire · Scotland · Residential",
+    meta: "A single-room dwelling built from local granite — a deliberately small house for a long writer's retreat.",
+    pct: 26,
+    pctLabel: "Planning",
+  },
+  {
+    year: "2027",
+    phase: "CONCEPT",
+    titlePre: "Kallisto ",
+    titleEm: "Observatory",
+    small: "Crete · Greece · Research / Civic",
+    meta: "A research station for the Hellenic Astronomical Society — twelve concrete vaults aligned to the equinoctial sky.",
+    pct: 12,
+    pctLabel: "Brief",
+  },
+  {
+    year: "2028",
+    phase: "FEASIBILITY",
+    titleEm: "Vinland",
+    titlePost: " Vineyard",
+    small: "Nova Scotia · Canada · Landscape / Residence",
+    meta: "A working vineyard at the limit of the growing zone — earthworks first, buildings second, a quiet refusal of the picturesque.",
+    pct: 6,
+    pctLabel: "Site Studies",
+  },
+];
+
+export function InProgressStrip() {
+  return (
+    <section className="drafting-grid relative overflow-hidden border-t border-border px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1440px] pb-24 pt-28">
+        <div className="mb-16 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+          <h2
+            className="m-0 font-serif font-light italic leading-[0.9] tracking-[-0.04em]"
+            style={{ fontSize: "clamp(48px, 9vw, 140px)" }}
+          >
+            <span className="mb-7 block font-mono text-[11px] font-normal not-italic uppercase tracking-[0.32em] text-muted-foreground">
+              — 04 / On The Drawing Board
+            </span>
+            In <em className="italic">Progress.</em>
+          </h2>
+          <div className="flex max-w-[380px] flex-col gap-3.5 pb-3.5 lg:justify-self-end">
+            <span className="h-px w-12 bg-foreground/60" />
+            <p className="m-0 font-sans text-[14px] font-light leading-[1.75] text-neutral-300">
+              A short index of unfinished work — drawings still in motion, sites
+              still under negotiation, models still on tables. Status updated
+              quarterly.
+            </p>
+          </div>
+        </div>
+
+        <div className="relative">
+          {rows.map((r, i) => (
+            <article
+              key={i}
+              className={`progress-row relative grid items-start gap-5 border-t border-border py-8 lg:grid-cols-[120px_1fr_1.2fr_160px_60px] lg:gap-9 ${
+                i === rows.length - 1 ? "border-b border-border" : ""
+              }`}
+            >
+              <div className="pt-4 font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+                <b className="mb-1.5 block text-[13px] font-medium text-foreground">
+                  {r.year}
+                </b>
+                {r.phase}
+              </div>
+              <h3
+                className="progress-title m-0 font-serif font-light leading-none tracking-[-0.025em] text-foreground"
+                style={{ fontSize: "clamp(28px, 3.8vw, 56px)" }}
+              >
+                {r.titlePre}
+                {r.titleEm && <em className="italic">{r.titleEm}</em>}
+                {r.titlePost}
+                <small className="mt-3.5 block font-mono text-[10px] font-normal uppercase tracking-[0.24em] text-muted-foreground">
+                  {r.small}
+                </small>
+              </h3>
+              <div className="pt-4 font-sans text-[13px] font-light leading-[1.7] text-neutral-300">
+                {r.meta}
+              </div>
+              <div className="pt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                <b className="mb-1 block text-[13px] font-medium text-foreground">
+                  {r.pct < 10 ? `0${r.pct}%` : `${r.pct}%`}
+                </b>
+                {r.pctLabel}
+                <div className="relative mt-2.5 h-px overflow-hidden bg-border">
+                  <i
+                    className="absolute left-0 top-0 block h-full bg-foreground"
+                    style={{ width: `${r.pct}%` }}
+                  />
+                </div>
+              </div>
+              <span className="pt-4 text-right font-mono text-[13px] text-foreground/60">
+                ↗
+              </span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : listing.tsx
+FILE PATH   : sections\listing\listing.tsx
+####################################################################################################
+FILE CONTENT START
+"use client";
+
+import { useState } from "react";
+import { ListingMasthead } from "./masthead";
+import { FeaturedProject } from "./featured";
+import { ProjectCatalog } from "./catalog";
+
+export function ProjectListingShell() {
+  const [view, setView] = useState<"grid" | "list">("grid");
+  const [active, setActive] = useState<string>("All");
+
+  return (
+    <>
+      <ListingMasthead
+        view={view}
+        setView={setView}
+        active={active}
+        setActive={setActive}
+      />
+      <FeaturedProject />
+      <ProjectCatalog view={view} />
+    </>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : masthead.tsx
+FILE PATH   : sections\listing\masthead.tsx
+####################################################################################################
+FILE CONTENT START
+"use client";
+
+import Link from "next/link";
+
+type Discipline = { label: string; count: string };
+
+const disciplines: Discipline[] = [
+  { label: "All", count: "41" },
+  { label: "Residential", count: "12" },
+  { label: "Commercial", count: "08" },
+  { label: "Interior", count: "15" },
+  { label: "Landscape", count: "06" },
+];
+
+type Props = {
+  view: "grid" | "list";
+  setView: (v: "grid" | "list") => void;
+  active: string;
+  setActive: (label: string) => void;
+};
+
+export function ListingMasthead({ view, setView, active, setActive }: Props) {
+  return (
+    <section className="relative px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1440px] pb-20 pt-[160px]">
+        {/* Breadcrumbs */}
+        <div className="mb-12 flex items-center gap-3.5 font-mono text-[10.5px] uppercase tracking-[0.28em] text-muted-foreground">
+          <Link href="/" className="hover:text-foreground">
+            Practice
+          </Link>
+          <span className="opacity-50">/</span>
+          <span className="text-foreground">Projects</span>
+          <span className="opacity-50">/</span>
+          <span style={{ color: "#737373" }}>Index · 2014—2026</span>
+        </div>
+
+        {/* Title row */}
+        <div className="grid grid-cols-1 items-end gap-10 border-b border-border pb-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+          <h1
+            className="m-0 font-serif font-light leading-[0.9] tracking-[-0.04em]"
+            style={{ fontSize: "clamp(64px, 11vw, 176px)" }}
+          >
+            <span className="mb-9 block font-mono text-[11px] font-normal not-italic uppercase tracking-[0.32em] text-muted-foreground">
+              — Index · 41 Works · 12 Countries
+            </span>
+            Projects{" "}
+            <em className="font-light italic text-muted-foreground">
+              &amp;
+              <br />
+              Places.
+            </em>
+          </h1>
+
+          <div className="flex max-w-[380px] flex-col gap-4 pb-3.5 lg:justify-self-end">
+            <span className="h-px w-12 bg-foreground/60" />
+            <p className="m-0 font-sans text-[14px] font-light leading-[1.75] tracking-[0.005em] text-neutral-300">
+              A working catalogue of completed and ongoing work — residential,
+              civic, interior and landscape. Indexed by year, geography and
+              discipline.
+            </p>
+            <div className="mt-2 flex gap-8 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+              <span>
+                <b className="mb-0.5 block font-serif text-[36px] font-light italic leading-none tracking-[-0.02em] text-foreground">
+                  41
+                </b>
+                Built
+              </span>
+              <span>
+                <b className="mb-0.5 block font-serif text-[36px] font-light italic leading-none tracking-[-0.02em] text-foreground">
+                  06
+                </b>
+                Ongoing
+              </span>
+              <span>
+                <b className="mb-0.5 block font-serif text-[36px] font-light italic leading-none tracking-[-0.02em] text-foreground">
+                  12
+                </b>
+                Countries
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Filter bar */}
+        <div className="mt-0 flex flex-wrap items-center justify-between gap-8 border-b border-border py-5 font-mono text-[10.5px] uppercase tracking-[0.22em] text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-3 text-[#737373]">— Discipline /</span>
+            {disciplines.map((d) => {
+              const on = active === d.label;
+              return (
+                <button
+                  key={d.label}
+                  type="button"
+                  onClick={() => setActive(d.label)}
+                  className={`border px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-[0.22em] transition-[color,border-color,background] duration-200 ${
+                    on
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border text-muted-foreground hover:border-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {d.label}
+                  <span className="ml-2 text-[9px] opacity-70">{d.count}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-6">
+            <div className="flex border border-border" role="tablist" aria-label="View mode">
+              <button
+                type="button"
+                onClick={() => setView("grid")}
+                className={`border-none px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.22em] ${
+                  view === "grid" ? "bg-foreground text-background" : "text-muted-foreground"
+                }`}
+              >
+                ▦ Grid
+              </button>
+              <button
+                type="button"
+                onClick={() => setView("list")}
+                className={`border-l border-border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.22em] ${
+                  view === "list" ? "bg-foreground text-background" : "text-muted-foreground"
+                }`}
+              >
+                ≡ List
+              </button>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span>Sort · Recent</span>
+              <span className="inline-flex flex-col text-[8px] leading-[0.5] text-muted-foreground">
+                <b>▲</b>
+                <b>▼</b>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : projects.tsx
+FILE PATH   : sections\projects.tsx
+####################################################################################################
+FILE CONTENT START
+import { SectionRibbon } from "@/components/shared/section-ribbon";
+import Image from "next/image";
+
+type Category = {
+  ttl: string;
+  italic?: boolean;
+  sub: string;
+  corner: string;
+  imgLabel: string;
+  imgSrc?: string;
+};
+
+const categories: Category[] = [
+  { ttl: "Residential", sub: "012 · WORKS", corner: "— CAT / 01", imgLabel: "IMG · RESIDENTIAL", imgSrc: "/Residential.png" },
+  { ttl: "Commercial", sub: "008 · WORKS", corner: "— CAT / 02", imgLabel: "IMG · COMMERCIAL", imgSrc: "/Commercial.png" },
+  { ttl: "Interior", italic: true, sub: "015 · WORKS", corner: "— CAT / 03", imgLabel: "IMG · INTERIOR", imgSrc: "/INTERIOR.png" },
+  { ttl: "Landscape", sub: "006 · WORKS", corner: "— CAT / 04", imgLabel: "IMG · LANDSCAPE", imgSrc: "/Landscape.png" },
+];
+
+export function ProjectsSection() {
+  return (
+    <section className="relative border-t border-border px-6 lg:px-10">
+      <div className="mx-auto max-w-[1440px] py-28 lg:py-32">
+        <div className="mb-12 grid grid-cols-1 items-end gap-10 lg:mb-20 lg:grid-cols-[1fr_1.3fr_1fr]">
+          {/* <SectionRibbon num="02" label="PROJECTS / INDEX" className="self-start" /> */}
+          <h2 className="m-0 font-serif text-[40px] font-light leading-[1.02] tracking-[-0.03em] sm:text-[clamp(40px,5vw,68px)]">
+            Spaces designed
+            <br />
+            with <em className="font-normal italic text-muted-foreground">precision.</em>
+          </h2>
+          <p className="max-w-[300px] font-sans text-sm font-light leading-[1.7] text-neutral-400">
+            A human-centred practice across four disciplines — each project a careful
+            negotiation between material, light and inhabitation.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {categories.map((cat) => (
+            <a
+              key={cat.ttl}
+              href="#"
+              className="cat-card flex flex-col border border-border"
+            >
+              <div
+                className="ph relative w-full"
+                style={{ aspectRatio: "3 / 4" }}
+              >
+                <span className="ph-corner">{cat.corner}</span>
+                <span className="ph-corner br">3:4</span>
+                <span className="ph-x" />
+                <Image src={cat.imgSrc || "/placeholder.png"} alt={cat.imgLabel} fill className="object-cover" />
+                {cat.imgLabel}
+              </div>
+              <div className="flex items-center justify-between gap-2 border-t border-border px-4 py-4 pt-4">
+                <span className="font-serif text-[22px] font-normal leading-none tracking-[-0.01em]">
+                  {cat.italic ? <em className="italic font-normal">{cat.ttl}</em> : cat.ttl}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                  {cat.sub}
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+--------------------------------------------------------------------------------
+SUBFOLDER: shared
+--------------------------------------------------------------------------------
+
+====================================================================================================
+FOLDER: shared
+====================================================================================================
+
+####################################################################################################
+FILE NAME   : logo.tsx
+FILE PATH   : shared\logo.tsx
+####################################################################################################
+FILE CONTENT START
+import Image from "next/image";
+import Link from "next/link";
+
+type LogoProps = {
+  className?: string;
+  markSize?: "sm" | "md";
+};
+
+export function Logo({ className = "", markSize = "sm" }: LogoProps) {
+  const dims = markSize === "md" ? "h-5 w-[34px]" : "h-[18px] w-[30px]";
+
+  return (
+    <Link
+      href="/"
+      aria-label="Practice Architecture"
+      className={`flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-foreground ${className}`}
+    >
+      <Image
+        src="/logo.webp"
+        alt="Logo"
+        width={120}
+        height={80}
+        priority
+        className="h-auto w-auto object-contain"
+      />
+
+      {/* <span
+        aria-hidden="true"
+        className={`relative inline-flex items-center justify-center border border-foreground ${dims}`}
+      >
+        <span className="pointer-events-none absolute inset-[3px] border border-foreground/50" />
+        <span className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-px bg-foreground/40" />
+      </span>
+
+      <span className="flex flex-col leading-[1.1]">
+        <b className="font-medium tracking-[0.32em]">PRACTICE</b>
+        <small className="text-[8.5px] font-light tracking-[0.32em] text-muted-foreground">
+          ARCHITECTURE / STUDIO
+        </small>
+      </span> */}
+    </Link>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : section-ribbon.tsx
+FILE PATH   : shared\section-ribbon.tsx
+####################################################################################################
+FILE CONTENT START
+type RibbonProps = {
+  num: string;
+  label: string;
+  className?: string;
+};
+
+export function SectionRibbon({ num, label, className = "" }: RibbonProps) {
+  return (
+    <div
+      className={`flex items-center gap-3.5 font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground ${className}`}
+    >
+      <span className="h-px w-7 flex-none bg-muted-foreground/60" />
+      <span className="font-medium text-foreground">{num}</span>
+      <span>·&nbsp;{label}</span>
+    </div>
+  );
+}
+
+FILE CONTENT END
+####################################################################################################
+
+####################################################################################################
+FILE NAME   : something.ts
+FILE PATH   : shared\something.ts
+####################################################################################################
+FILE CONTENT START
+import * as fs from "fs";
+import * as path from "path";
+
+interface FolderExportOptions {
+  rootDir: string;
+  outputFile?: string;
+}
+
+interface WalkOptions {
+  ignoredFolders: Set<string>;
+}
+
+export default function exportFolderStructureToText(
+  rootDir: string,
+  outputFile: string = "folder_export.txt",
+): void {
+  const lines: string[] = [];
+  const ignoredFolders: Set<string> = new Set([
+    "node_modules",
+    ".git",
+    "dist",
+    "build",
+    ".next",
+    "coverage",
+  ]);
+
+  function walk(currentDir: string): void {
+    const items: fs.Dirent[] = fs.readdirSync(currentDir, {
+      withFileTypes: true,
+    });
+
+    const relativeDir: string = path.relative(rootDir, currentDir) || ".";
+    lines.push("\n" + "=".repeat(100));
+    lines.push(`FOLDER: ${relativeDir}`);
+    lines.push("=".repeat(100));
+
+    for (const item of items) {
+      const fullPath: string = path.join(currentDir, item.name);
+      const relativePath: string = path.relative(rootDir, fullPath);
+
+      if (item.isDirectory()) {
+        if (ignoredFolders.has(item.name)) continue;
+
+        lines.push("\n" + "-".repeat(80));
+        lines.push(`SUBFOLDER: ${relativePath}`);
+        lines.push("-".repeat(80));
+        walk(fullPath);
+      } else if (item.isFile()) {
+        let content: string = "";
+
+        try {
+          content = fs.readFileSync(fullPath, "utf8");
+        } catch (error: unknown) {
+          content = `[Could not read file content: ${(error as Error).message}]`;
+        }
+
+        lines.push("\n" + "#".repeat(100));
+        lines.push(`FILE NAME   : ${item.name}`);
+        lines.push(`FILE PATH   : ${relativePath}`);
+        lines.push("#".repeat(100));
+        lines.push("FILE CONTENT START");
+        lines.push(content);
+        lines.push("FILE CONTENT END");
+        lines.push("#".repeat(100));
+      }
+    }
+  }
+
+  walk(rootDir);
+  fs.writeFileSync(outputFile, lines.join("\n"), "utf8");
+  console.log(`Export completed: ${outputFile}`);
+}
+FILE CONTENT END
+####################################################################################################

@@ -1,11 +1,12 @@
 import { Logo } from "@/components/shared/logo";
+import Link from "next/link";
 
 const footNav = [
-  { label: "Home", num: "01" },
-  { label: "Architecture", num: "02" },
-  { label: "Interior", num: "03", italic: true },
-  { label: "Planning", num: "04" },
-  { label: "Landscape", num: "05" },
+  { label: "Home", num: "01", href: "/" },
+  { label: "Architecture", num: "02", href: "/projects/architecture" },
+  { label: "Interior", num: "03", italic: true, href: "/projects/interior" },
+  { label: "Planning", num: "04", href: "/projects/planning" },
+  { label: "Landscape", num: "05", href: "/projects/landscape" },
 ];
 
 export function Footer() {
@@ -113,11 +114,12 @@ export function Footer() {
                 <div className="mb-3.5 flex items-center gap-2.5 border-b border-foreground/20 pb-3.5 font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground before:h-px before:w-4 before:bg-muted-foreground before:content-['']">
                   Studio · Pages
                 </div>
+
                 {footNav.map((item, i) => (
-                  <a
+                  <Link
                     key={item.label}
-                    href="#"
-                    className={`foot-nav-link flex items-baseline justify-between border-b border-foreground/10 py-3.5 font-serif text-[28px] font-light leading-none tracking-[-0.02em] text-foreground sm:text-[34px] ${
+                    href={item.href || "/"}
+                    className={`foot-nav-link flex items-baseline justify-between border-b border-foreground/10 py-3.5 font-serif text-[28px] font-light leading-none tracking-[-0.02em] text-foreground transition-opacity hover:opacity-70 sm:text-[34px] ${
                       i === footNav.length - 1 ? "border-b-0" : ""
                     }`}
                   >
@@ -128,10 +130,11 @@ export function Footer() {
                     ) : (
                       item.label
                     )}
+
                     <span className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground">
                       ↗ {item.num}
                     </span>
-                  </a>
+                  </Link>
                 ))}
               </nav>
             </div>

@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home Page Wireframe — Practice Architecture</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ────────────────────────────────────────────────
+     Practice Architecture — Home Page Wireframe
+     Monochrome low-fi. Real type / placeholder media.
+     ──────────────────────────────────────────────── */
+  :root{
+    --bg:#000;
+    --fg:#fff;
+    --muted:#a3a3a3;
+    --line:#262626;
+    --line-2:#404040;
+    --hatch:#0d0d0d;
+    --serif:'Cormorant Garamond', 'Playfair Display', serif;
+    --sans:'Inter','Manrope',sans-serif;
+    --mono:'JetBrains Mono', monospace;
+    --note:#ffb347;  /* annotation color, toggleable */
+    --tracking:-0.02em;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);letter-spacing:var(--tracking);
+    -webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  /* generic image placeholder — diagonal hatch + dimension label */
+  .ph{
+    position:relative;
+    background:
+      repeating-linear-gradient(135deg,
+        rgba(255,255,255,.04) 0 1px,
+        transparent 1px 12px),
+      #0a0a0a;
+    border:1px solid var(--line);
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,.35);
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;
+  }
+  .ph::before, .ph::after{
+    content:"";position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.08);
+  }
+  .ph::before{top:50%}
+  .ph::after{display:none}
+  .ph .corner{
+    position:absolute;top:10px;left:12px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    color:rgba(255,255,255,.4);
+  }
+  .ph .corner.br{top:auto;left:auto;bottom:10px;right:12px}
+  .ph .x{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(to top right, transparent calc(50% - .5px), rgba(255,255,255,.08) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+      linear-gradient(to top left,  transparent calc(50% - .5px), rgba(255,255,255,.08) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+    pointer-events:none;
+  }
+
+  /* mono caption ribbon used on every section */
+  .ribbon{
+    display:flex;align-items:center;gap:14px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.24em;
+    color:var(--muted);text-transform:uppercase;
+  }
+  .ribbon .bar{flex:0 0 28px;height:1px;background:var(--muted);opacity:.6}
+  .ribbon .num{color:var(--fg);font-weight:500}
+
+  /* wireframe annotation labels (toggleable) */
+  body[data-notes="off"] .note{display:none !important}
+  .note{
+    position:absolute;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--note);
+    line-height:1.3;
+    pointer-events:none;
+    z-index:50;
+  }
+  .note::before{
+    content:"";display:inline-block;width:8px;height:8px;border:1px solid var(--note);
+    border-radius:50%;margin-right:6px;vertical-align:middle;
+  }
+  .note.tr{text-align:right}
+  .note.tr::before{margin-right:0;margin-left:6px}
+  .note .dash{display:inline-block;width:18px;height:1px;background:var(--note);margin:0 6px;vertical-align:middle}
+
+  /* ─────────────────────────────
+     01 — STICKY HEADER
+     ───────────────────────────── */
+  header.site{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 40px;
+    transition:background .3s ease, backdrop-filter .3s ease, border-color .3s ease, padding .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.site.scrolled{
+    background:rgba(0,0,0,.55);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--line);
+    padding:16px 40px;
+  }
+  .logo{
+    display:flex;align-items:center;gap:12px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;
+  }
+  .logo .mk{
+    width:30px;height:18px;border:1px solid #fff;display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .logo .mk::before{
+    content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.5);
+  }
+  .logo .mk::after{
+    content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.4);transform:translateX(-.5px);
+  }
+  .logo .word{display:flex;flex-direction:column;line-height:1.1}
+  .logo .word b{font-weight:500;letter-spacing:.32em}
+  .logo .word small{font-size:8.5px;letter-spacing:.32em;color:var(--muted);font-weight:300}
+  nav.primary{display:flex;align-items:center;gap:36px}
+  nav.primary a{
+    font-family:var(--sans);
+    font-size:11px;font-weight:400;
+    letter-spacing:.24em;text-transform:uppercase;
+    color:#fff;position:relative;padding:6px 0;
+  }
+  nav.primary a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff;
+    transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+  }
+  nav.primary a:hover::after{transform:scaleX(1)}
+  nav.primary a.active{color:#fff}
+  nav.primary a.active::after{transform:scaleX(1);opacity:.5}
+  nav.primary .cta{
+    margin-left:8px;
+    border:1px solid #fff;padding:10px 14px;font-size:10px;letter-spacing:.24em;
+  }
+
+  /* wireframe overlay toggle button (top-right above header) */
+  .toggle-notes{
+    position:fixed;top:18px;right:18px;z-index:100;
+    appearance:none;border:1px solid var(--note);background:transparent;
+    color:var(--note);font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    padding:8px 12px;text-transform:uppercase;cursor:default;
+  }
+  .toggle-notes:hover{background:rgba(255,179,71,.08)}
+  body[data-notes="off"] .toggle-notes{color:#666;border-color:#444}
+
+  /* page section wrapper */
+  section.block{position:relative;padding:0 40px}
+  .container{max-width:1440px;margin:0 auto;position:relative}
+
+  /* ─────────────────────────────
+     02 — HERO
+     ───────────────────────────── */
+  .hero{
+    min-height:100vh;
+    padding-top:90px;
+    display:grid;
+    grid-template-columns:1.05fr 1fr;
+    gap:40px;
+    align-items:stretch;
+  }
+  .hero .left{
+    display:flex;flex-direction:column;justify-content:center;
+    padding:60px 0 80px;
+    gap:48px;
+    position:relative;
+  }
+  .hero .left .brandlogo{
+    border:1px solid var(--line);
+    aspect-ratio:16/5;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 1px, transparent 1px 12px),
+      #050505;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .hero .left .brandlogo .word{
+    font-family:var(--serif);
+    font-weight:300;font-size:min(7vw,84px);
+    line-height:.95;letter-spacing:-.04em;
+    color:#fff;text-align:center;
+  }
+  .hero .left .brandlogo .word em{font-style:italic;color:var(--muted);font-weight:400}
+  .hero .left .brandlogo .corner{
+    position:absolute;top:10px;left:12px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--muted);
+  }
+  .hero .left .brandlogo .corner.br{top:auto;bottom:10px;left:auto;right:12px}
+
+  .hero .intro{display:flex;flex-direction:column;gap:24px;max-width:540px}
+  .hero .intro .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:12px;
+  }
+  .hero .intro .eyebrow::before{content:"";width:32px;height:1px;background:var(--muted)}
+  .hero .intro h1{
+    font-family:var(--serif);
+    font-weight:300;font-size:54px;line-height:1.05;
+    letter-spacing:-.025em;margin:0;
+  }
+  .hero .intro h1 em{font-style:italic;color:var(--muted);font-weight:400}
+  .hero .intro p{
+    font-family:var(--sans);font-weight:300;
+    font-size:15px;line-height:1.7;color:#d4d4d4;
+    max-width:440px;margin:0;letter-spacing:.005em;
+  }
+  .hero .intro .meta{
+    display:flex;align-items:center;gap:24px;
+    margin-top:8px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .hero .intro .meta .num{color:#fff}
+
+  .hero .right{
+    position:relative;
+    padding:60px 0 80px;
+  }
+  .hero .right .portrait{
+    width:100%;height:100%;
+    min-height:520px;
+  }
+  .hero .right .portrait .ph{
+    width:100%;height:100%;min-height:520px;
+    aspect-ratio:3/4;
+  }
+  .hero .right .stamp{
+    position:absolute;
+    bottom:96px;left:-30px;
+    background:#000;border:1px solid var(--line);
+    padding:10px 14px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+    display:flex;flex-direction:column;gap:4px;line-height:1.2;
+  }
+  .hero .right .stamp b{color:#fff;font-weight:500}
+
+  /* scroll cue */
+  .scroll-cue{
+    position:absolute;bottom:30px;left:40px;
+    display:flex;align-items:center;gap:14px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .scroll-cue .line{width:48px;height:1px;background:var(--muted);position:relative;overflow:hidden}
+  .scroll-cue .line::after{
+    content:"";position:absolute;left:-30%;top:0;width:30%;height:1px;background:#fff;
+    animation:slide 2.4s ease-in-out infinite;
+  }
+  @keyframes slide{0%{left:-30%}100%{left:100%}}
+
+  /* ─────────────────────────────
+     03 — PROJECT CATEGORIES
+     ───────────────────────────── */
+  .projects{padding:140px 0 120px;border-top:1px solid var(--line)}
+  .projects .head{
+    display:grid;grid-template-columns:1fr 1.3fr 1fr;
+    gap:40px;align-items:end;margin-bottom:80px;
+  }
+  .projects .head .ribbon{align-self:start}
+  .projects .head h2{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(40px,5vw,68px);line-height:1.02;
+    letter-spacing:-.03em;margin:0;
+  }
+  .projects .head h2 em{font-style:italic;color:var(--muted);font-weight:400}
+  .projects .head .sub{
+    font-family:var(--sans);font-weight:300;font-size:14px;line-height:1.7;
+    color:#bdbdbd;max-width:300px;
+  }
+  .grid-4{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .card{
+    border:1px solid var(--line);
+    display:flex;flex-direction:column;
+    transition:border-color .3s ease;
+  }
+  .card:hover{border-color:#fff}
+  .card .img{
+    aspect-ratio:3/4;
+    position:relative;
+  }
+  .card .meta{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 18px 16px;border-top:1px solid var(--line);
+    gap:8px;
+  }
+  .card .meta .ttl{
+    font-family:var(--serif);font-weight:400;font-size:22px;line-height:1;
+    letter-spacing:-.01em;
+  }
+  .card .meta .ttl em{font-style:italic;font-weight:400}
+  .card .meta .sub{
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);
+  }
+
+  /* ─────────────────────────────
+     04 — ACHIEVEMENTS (MARQUEE)
+     ───────────────────────────── */
+  .achievements{padding:140px 0 120px;border-top:1px solid var(--line)}
+  .achievements .head{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:40px;margin-bottom:60px;
+  }
+  .achievements .head .left{display:flex;flex-direction:column;gap:20px;max-width:760px}
+  .achievements .head h2{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(48px,7vw,108px);line-height:.95;
+    letter-spacing:-.04em;margin:0;
+  }
+  .achievements .head h2 em{font-style:italic;color:var(--muted);font-weight:400}
+  .achievements .head .sub{
+    font-family:var(--sans);font-size:13px;color:#bdbdbd;font-weight:300;
+    max-width:340px;line-height:1.65;text-align:right;
+  }
+
+  .marquee{
+    position:relative;
+    overflow:hidden;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:36px 0;
+    mask-image:linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee .track{
+    display:flex;gap:24px;width:max-content;
+    animation:march 36s linear infinite;
+  }
+  .marquee:hover .track{animation-play-state:paused}
+  @keyframes march{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .ach-card{
+    width:280px;flex:0 0 auto;
+    border:1px solid var(--line);
+    display:flex;flex-direction:column;
+    transition:transform .35s ease, border-color .35s ease;
+  }
+  .ach-card:hover{transform:translateY(-4px);border-color:#fff}
+  .ach-card .img{aspect-ratio:4/3}
+  .ach-card .body{
+    display:flex;flex-direction:column;gap:6px;
+    padding:18px 18px 20px;border-top:1px solid var(--line);
+  }
+  .ach-card .ttl{
+    font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15;
+    letter-spacing:-.01em;
+  }
+  .ach-card .yr{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:10px;margin-top:6px;
+  }
+  .ach-card .yr::before{content:"";width:18px;height:1px;background:var(--muted)}
+
+  /* ─────────────────────────────
+     05 — COMPETITIONS (typography-led, no images)
+     ───────────────────────────── */
+  .comp{
+    padding:180px 0 140px;border-top:1px solid var(--line);
+    position:relative;overflow:hidden;
+  }
+  .comp::before{
+    /* faint drafting grid */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+    background-size:96px 96px;
+    background-position:center top;
+    mask-image:radial-gradient(ellipse 80% 60% at center, #000 30%, transparent 85%);
+  }
+  /* corner drafting ticks */
+  .comp .tick{
+    position:absolute;width:18px;height:18px;
+    border:1px solid rgba(255,255,255,.5);
+    pointer-events:none;z-index:2;
+  }
+  .comp .tick.tl{top:120px;left:40px;border-right:none;border-bottom:none}
+  .comp .tick.tr{top:120px;right:40px;border-left:none;border-bottom:none}
+  .comp .tick.bl{bottom:100px;left:40px;border-right:none;border-top:none}
+  .comp .tick.br{bottom:100px;right:40px;border-left:none;border-top:none}
+
+  /* ── head ── */
+  .comp .head{
+    display:grid;grid-template-columns:1.4fr 1fr;
+    gap:80px;align-items:flex-end;margin-bottom:48px;position:relative;
+  }
+  .comp .head h2{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:clamp(72px,12vw,196px);
+    line-height:.85;letter-spacing:-.05em;margin:0;
+  }
+  .comp .head h2 .lead{
+    display:block;font-style:normal;font-weight:400;
+    font-family:var(--mono);font-size:11px;letter-spacing:.3em;
+    color:var(--muted);text-transform:uppercase;
+    margin-bottom:28px;
+  }
+  .comp .head h2 .amp{color:var(--muted);font-weight:300;font-size:.7em;font-style:italic}
+  .comp .head .desc{
+    display:flex;flex-direction:column;gap:14px;
+    padding-bottom:14px;max-width:380px;justify-self:end;
+  }
+  .comp .head .desc p{
+    font-family:var(--sans);font-weight:300;
+    font-size:14px;line-height:1.75;color:#bdbdbd;margin:0;letter-spacing:.005em;
+  }
+  .comp .head .desc .vline{width:48px;height:1px;background:#fff;opacity:.6}
+
+  /* ── technical strip ── */
+  .comp .strip{
+    display:flex;align-items:center;justify-content:space-between;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:14px 0;margin-bottom:96px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted);
+    gap:24px;flex-wrap:wrap;
+  }
+  .comp .strip span{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+  .comp .strip span::before{
+    content:"";width:6px;height:6px;border:1px solid var(--muted);display:inline-block;
+  }
+  .comp .strip span:nth-child(odd)::before{transform:rotate(45deg)}
+
+  /* ── wall (rows, not grid) ── */
+  .comp .wall{
+    position:relative;
+    display:flex;flex-direction:column;
+  }
+  /* vertical INDEX stamp on left rail */
+  .comp .index-stamp{
+    position:absolute;left:-28px;top:46%;
+    writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);
+    font-family:var(--mono);font-size:10px;letter-spacing:.5em;
+    text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:18px;
+    pointer-events:none;
+  }
+  .comp .index-stamp::after{
+    content:"";width:1px;height:60px;background:var(--muted);
+  }
+
+  /* each entry row */
+  .comp .row{
+    position:relative;
+    display:grid;
+    grid-template-columns: 160px 1fr 280px;
+    gap:48px;
+    align-items:flex-start;
+    padding:42px 0;
+    border-top:1px solid var(--line);
+    transition:padding-left .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .comp .row:last-of-type{border-bottom:1px solid var(--line)}
+  .comp .row:hover{padding-left:18px}
+
+  /* staggered indents — every row offset for asymmetric rhythm */
+  .comp .row.i1{margin-left:0}
+  .comp .row.i2{margin-left:96px}
+  .comp .row.i3{margin-left:48px}
+  .comp .row.i4{margin-left:172px}
+  .comp .row.i5{margin-left:24px}
+  .comp .row.i6{margin-left:128px}
+
+  .comp .row .yr{
+    font-family:var(--mono);font-size:11px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted);
+    display:flex;flex-direction:column;gap:6px;padding-top:18px;
+    position:relative;z-index:2;
+  }
+  .comp .row .yr::before{
+    content:"";width:18px;height:1px;background:var(--muted);margin-bottom:6px;
+  }
+  .comp .row .yr b{color:#fff;font-weight:500;font-size:14px;letter-spacing:.18em}
+  .comp .row .yr i{font-style:normal;color:rgba(255,255,255,.55)}
+
+  .comp .row .ttl{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(40px,5.6vw,84px);
+    line-height:.95;letter-spacing:-.025em;
+    color:#fff;margin:0;
+    transition:transform .55s cubic-bezier(.2,.7,.2,1);
+    position:relative;z-index:2;
+  }
+  .comp .row .ttl em{font-style:italic;color:#fff;font-weight:300}
+  .comp .row .ttl small{
+    display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted);font-weight:400;
+    margin-top:18px;
+  }
+  .comp .row:hover .ttl{transform:translateX(14px)}
+
+  .comp .row .desc{
+    font-family:var(--sans);font-weight:300;
+    font-size:13px;line-height:1.75;color:#9c9c9c;
+    padding-top:18px;letter-spacing:.005em;
+    position:relative;z-index:2;
+  }
+  .comp .row .desc::before{
+    content:"";display:block;width:24px;height:1px;background:var(--muted);
+    margin-bottom:12px;
+  }
+
+  /* outlined year watermark — floating, decorative */
+  .comp .row .watermark{
+    position:absolute;
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    -webkit-text-stroke:1px rgba(255,255,255,.16);
+    color:transparent;
+    font-size:clamp(180px,22vw,340px);
+    line-height:.8;letter-spacing:-.05em;
+    top:-40px;right:-30px;
+    pointer-events:none;
+    z-index:1;
+    animation:floatY 9s ease-in-out infinite;
+  }
+  .comp .row.feature.left .watermark{right:auto;left:-60px;top:-60px}
+  @keyframes floatY{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-14px)}
+  }
+
+  /* section foot */
+  .comp .foot{
+    display:grid;grid-template-columns:auto 1fr auto;
+    gap:40px;align-items:center;
+    margin-top:80px;padding-top:28px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .comp .foot .total b{
+    color:#fff;font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:64px;letter-spacing:-.02em;line-height:1;
+    margin-right:18px;vertical-align:-14px;
+  }
+  .comp .foot .center{text-align:center}
+  .comp .foot .link{
+    color:#fff;display:inline-flex;align-items:center;gap:14px;
+    border-bottom:1px solid #fff;padding-bottom:8px;
+  }
+  .comp .foot .link:hover{gap:22px}
+
+  /* ─────────────────────────────
+     06 — FOOTER (Map-forward)
+     ───────────────────────────── */
+  .footer-wrap{padding:80px 40px 40px}
+  .footer{
+    background:#000;
+    border:1px solid #fff;
+    border-radius:32px;  /* footer-specific override */
+    padding:48px;
+    position:relative;
+    overflow:hidden;
+  }
+  .footer::before{
+    content:"";position:absolute;inset:14px;
+    border:1px dashed rgba(255,255,255,.15);
+    border-radius:22px;
+    pointer-events:none;
+  }
+  .footer .grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:40px;
+    align-items:stretch;
+    position:relative;
+  }
+  .map{
+    position:relative;
+    border:1px solid rgba(255,255,255,.5);
+    border-radius:18px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+    overflow:hidden;
+    min-height:360px;
+  }
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .map .pin{
+    position:absolute;left:48%;top:42%;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    box-shadow:0 0 0 6px rgba(255,255,255,.15),0 0 0 14px rgba(255,255,255,.06);
+    transform:translate(-50%,-50%);
+  }
+  .map .pin::after{
+    content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;
+    border-radius:50%;border:1px solid rgba(255,255,255,.4);
+    transform:translate(-50%,-50%);
+    animation:ping 2.6s ease-out infinite;
+  }
+  @keyframes ping{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}80%,100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+  .map .coord{
+    position:absolute;left:14px;bottom:14px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,.6);
+    border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:999px;
+    background:rgba(0,0,0,.35);
+  }
+  .map .corner{
+    position:absolute;top:14px;left:14px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    color:rgba(255,255,255,.55);text-transform:uppercase;
+  }
+  .map .corner.tr{left:auto;right:14px;text-align:right}
+
+  .foot-right{display:flex;flex-direction:column;gap:32px;padding-left:8px;justify-content:space-between}
+  .foot-right .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+  .foot-right .top .logo .mk{width:34px;height:20px}
+  .foot-right .contact{
+    display:flex;flex-direction:column;gap:6px;text-align:right;
+    font-family:var(--sans);font-size:13px;color:#bdbdbd;font-weight:300;
+    line-height:1.5;
+  }
+  .foot-right .contact b{
+    display:block;
+    font-family:var(--mono);font-size:10px;letter-spacing:.24em;
+    color:var(--muted);text-transform:uppercase;font-weight:400;
+    margin-bottom:6px;
+  }
+  .foot-right .contact .ph-num{
+    font-family:var(--serif);color:#fff;font-size:22px;font-weight:300;
+    letter-spacing:-.01em;margin-top:4px;
+  }
+  .foot-nav{display:flex;flex-direction:column}
+  .foot-nav .col-tag{
+    font-family:var(--mono);font-size:10px;letter-spacing:.24em;
+    color:var(--muted);text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;
+    padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:14px;
+  }
+  .foot-nav .col-tag::before{content:"";width:18px;height:1px;background:var(--muted)}
+  .foot-nav a{
+    font-family:var(--serif);font-weight:300;
+    font-size:34px;line-height:1;letter-spacing:-.02em;
+    color:#fff;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    display:flex;align-items:baseline;justify-content:space-between;
+    transition:padding .3s ease, color .3s ease;
+  }
+  .foot-nav a:last-child{border-bottom:none}
+  .foot-nav a .arr{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted)}
+  .foot-nav a:hover{padding-left:8px}
+  .foot-nav a em{font-style:italic;color:var(--muted)}
+
+  .copy{
+    margin-top:36px;
+    padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.18);
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    color:var(--muted);
+    font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+    position:relative;
+  }
+  .copy .center{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+
+  /* responsive */
+  @media (max-width:1100px){
+    .hero{grid-template-columns:1fr;gap:60px}
+    .hero .right{padding-top:0}
+    .hero .right .portrait .ph{min-height:420px}
+    .grid-4{grid-template-columns:repeat(2,1fr)}
+    .projects .head{grid-template-columns:1fr;gap:24px}
+    .projects .head .sub{max-width:none}
+    .comp .head{grid-template-columns:1fr;gap:24px}
+    .comp .head .desc{justify-self:start;max-width:none}
+    .comp .row{grid-template-columns:96px 1fr;gap:24px}
+    .comp .row .desc{grid-column:1 / -1;padding-top:6px}
+    .comp .row.i1,.comp .row.i2,.comp .row.i3,
+    .comp .row.i4,.comp .row.i5,.comp .row.i6{margin-left:0}
+    .comp .row .watermark{font-size:160px;top:-20px;right:-10px;left:auto !important}
+    .comp .index-stamp{display:none}
+    .comp .tick{display:none}
+    .comp .foot{grid-template-columns:1fr;gap:18px;text-align:left}
+    .comp .foot .center{text-align:left}
+    .footer .grid{grid-template-columns:1fr;gap:32px}
+    .achievements .head{flex-direction:column;align-items:flex-start}
+    .achievements .head .sub{text-align:left}
+    header.site{padding:18px 24px}
+    section.block{padding:0 24px}
+    nav.primary{display:none}
+  }
+  @media (max-width:680px){
+    .grid-4{grid-template-columns:1fr;gap:18px}
+    .footer{padding:28px;border-radius:22px}
+    .hero .intro h1{font-size:40px}
+  }
+</style>
+</head>
+<body data-notes="on" style="background-color: rgb(0, 0, 0); font-family: Garamond; font-size: 16px">
+
+<button class="toggle-notes" id="notesToggle" type="button">◐ Wireframe notes · ON</button>
+
+<!-- ══════════════════════════ 01 HEADER ══════════════════════════ -->
+<header class="site" id="siteHeader">
+  <a href="#" class="logo" aria-label="Practice Architecture">
+    <span class="mk" aria-hidden="true"></span>
+    <span class="word">
+      <b>PRACTICE</b>
+      <small>ARCHITECTURE / STUDIO</small>
+    </span>
+  </a>
+  <nav class="primary" aria-label="Primary">
+    <a href="#" class="active">Home</a>
+    <a href="#">Architect</a>
+    <a href="#">Interior</a>
+    <a href="#">Planning</a>
+    <a href="#">Landscape</a>
+    <a href="#" class="cta">Enquire ↗</a>
+  </nav>
+  <span class="note tr" style="top:64px;right:40px">[01] sticky · transparent → blur on scroll <span class="dash"></span></span>
+</header>
+
+<!-- ══════════════════════════ 02 HERO ══════════════════════════ -->
+<section class="block hero-block">
+  <div class="container hero">
+    <div class="left">
+      <div class="ribbon"><span class="bar"></span><span class="num">01</span> · HERO / SPLIT</div>
+
+      <div class="brandlogo" aria-hidden="true">
+        <span class="corner">— LOGO / LANDSCAPE</span>
+        <span class="corner br">16 : 5</span>
+        <span class="word">Practice<br><em>Architecture</em></span>
+      </div>
+
+      <div class="intro">
+        <div class="eyebrow">EST. 2014 · LONDON / SE1</div>
+        <h1>Shaping the quiet<br>between <em>structure</em><br>and the everyday.</h1>
+        <p>An independent studio for architecture, interior and landscape. We work patiently — through drawing, model and conversation — to make places that feel inevitable.</p>
+        <div class="meta">
+          <span><span class="num">68+</span> · projects</span>
+          <span><span class="num">12</span> · countries</span>
+          <span><span class="num">04</span> · disciplines</span>
+        </div>
+      </div>
+
+      <span class="note" style="bottom:24px;left:0">[02L] vertical-center · brand logo + intro + philosophy</span>
+    </div>
+
+    <div class="right">
+      <div class="portrait">
+        <div class="ph">
+          <span class="corner">— FOUNDER / PORTRAIT</span>
+          <span class="corner br">3 : 4 · B&amp;W</span>
+          <span class="x"></span>
+          IMG · 1200×1600
+        </div>
+      </div>
+      <div class="stamp">
+        <b>Maren Holt</b>
+        <span>Founding Principal</span>
+        <span>RIBA · ARB</span>
+      </div>
+      <span class="note tr" style="top:90px;right:0">[02R] full-height portrait · slow scale-in</span>
+    </div>
+
+    <div class="scroll-cue">
+      <span>SCROLL</span><span class="line"></span><span>01 / 05</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 03 PROJECT CATEGORIES ══════════════════════════ -->
+<section class="block projects">
+  <div class="container">
+    <div class="head">
+      <div class="ribbon"><span class="bar"></span><span class="num">02</span> · PROJECTS / INDEX</div>
+      <h2>Spaces designed<br>with <em>precision.</em></h2>
+      <div class="sub">A human-centred practice across four disciplines — each project a careful negotiation between material, light and inhabitation.</div>
+    </div>
+
+    <div class="grid-4">
+      <a class="card" href="#">
+        <div class="img ph">
+          <span class="corner">— CAT / 01</span>
+          <span class="corner br">3:4</span>
+          <span class="x"></span>
+          IMG · RESIDENTIAL
+        </div>
+        <div class="meta">
+          <span class="ttl">Residential</span>
+          <span class="sub">012 · WORKS</span>
+        </div>
+      </a>
+      <a class="card" href="#">
+        <div class="img ph">
+          <span class="corner">— CAT / 02</span>
+          <span class="corner br">3:4</span>
+          <span class="x"></span>
+          IMG · COMMERCIAL
+        </div>
+        <div class="meta">
+          <span class="ttl">Commercial</span>
+          <span class="sub">008 · WORKS</span>
+        </div>
+      </a>
+      <a class="card" href="#">
+        <div class="img ph">
+          <span class="corner">— CAT / 03</span>
+          <span class="corner br">3:4</span>
+          <span class="x"></span>
+          IMG · INTERIOR
+        </div>
+        <div class="meta">
+          <span class="ttl"><em>Interior</em></span>
+          <span class="sub">015 · WORKS</span>
+        </div>
+      </a>
+      <a class="card" href="#">
+        <div class="img ph">
+          <span class="corner">— CAT / 04</span>
+          <span class="corner br">3:4</span>
+          <span class="x"></span>
+          IMG · LANDSCAPE
+        </div>
+        <div class="meta">
+          <span class="ttl">Landscape</span>
+          <span class="sub">006 · WORKS</span>
+        </div>
+      </a>
+    </div>
+
+    <span class="note" style="top:0;right:0">[03] 4-col grid · hover: image zoom + border → white</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 04 ACHIEVEMENTS ══════════════════════════ -->
+<section class="block achievements">
+  <div class="container">
+    <div class="head">
+      <div class="left">
+        <div class="ribbon"><span class="bar"></span><span class="num">03</span> · ACHIEVEMENTS / RECOGNITION</div>
+        <h2><em>Achievements.</em></h2>
+      </div>
+      <div class="sub">A selection of awards and recognitions across two decades of quiet, deliberate practice — pause the marquee to read.</div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Achievements carousel">
+    <div class="track" id="achTrack">
+      <!-- duplicated set for seamless loop -->
+    </div>
+  </div>
+
+  <div class="container" style="position:relative">
+    <span class="note" style="top:-220px;right:0">[04] infinite marquee · pause on hover · 36s linear</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 05 COMPETITIONS ══════════════════════════ -->
+<section class="block comp">
+  <span class="tick tl" aria-hidden="true"></span>
+  <span class="tick tr" aria-hidden="true"></span>
+  <span class="tick bl" aria-hidden="true"></span>
+  <span class="tick br" aria-hidden="true"></span>
+
+  <div class="container">
+    <div class="head">
+      <h2>
+        <span class="lead">— 04 / Competitions · 2014 — 2026</span>
+        Competi-<br>tions<span class="amp">.</span>
+      </h2>
+      <div class="desc">
+        <span class="vline"></span>
+        <p>A continuing record of speculative work. Each entry an essay in matter and light — investigations made not to be built, but to learn what could be.</p>
+        <p>Exhibited as drawings, not photographs.</p>
+      </div>
+    </div>
+
+    <div class="strip" aria-hidden="true">
+      <span>N 51°30′24″</span>
+      <span>W 0°05′09″</span>
+      <span>SHEET 01 / 06</span>
+      <span>SCALE 1 : 1</span>
+      <span>FOLIO · MMXXVI</span>
+    </div>
+
+    <div class="wall">
+      <div class="index-stamp" aria-hidden="true">INDEX / 2014 — 2026</div>
+
+      <article class="row i1 feature">
+        <span class="watermark" aria-hidden="true">25</span>
+        <div class="yr"><b>2025</b><i>WINNER · OPEN</i></div>
+        <h3 class="ttl"><em>Hafnarhús</em><br>Pavilion<small>Reykjavík · Iceland · Open Invitation</small></h3>
+        <p class="desc">A timber lantern at the harbour's edge — a single room held by twelve oak posts, lit by the long arctic dusk.</p>
+      </article>
+
+      <article class="row i2">
+        <div class="yr"><b>2024</b><i>SHORTLIST</i></div>
+        <h3 class="ttl">North Bank<br>Riverwalk Bridge<small>London · UK · Open Competition</small></h3>
+        <p class="desc">A pedestrian crossing read as a horizon line — concrete, weathered steel, and the surface of the Thames as floor.</p>
+      </article>
+
+      <article class="row i3 feature left">
+        <span class="watermark" aria-hidden="true">24</span>
+        <div class="yr"><b>2024</b><i>FINALIST</i></div>
+        <h3 class="ttl">Kasai<br><em>Cultural Hall</em><small>Tokyo · Japan · Invited</small></h3>
+        <p class="desc">A civic room composed entirely of thresholds. Twelve doors, no walls, one continuous floor of polished stone.</p>
+      </article>
+
+      <article class="row i4">
+        <div class="yr"><b>2023</b><i>FINALIST</i></div>
+        <h3 class="ttl">Sound Quarry<br>Concert House<small>Carrara · Italy · International Open</small></h3>
+        <p class="desc">A performance hall cut into the marble cliff — the geology becomes the acoustic instrument.</p>
+      </article>
+
+      <article class="row i5">
+        <div class="yr"><b>2023</b><i>HONOURABLE MENTION</i></div>
+        <h3 class="ttl"><em>House on the</em><br>Headland<small>Connemara · Ireland · Open Ideas</small></h3>
+        <p class="desc">A small dwelling that disappears against the cliff. Read from the sea it is rock; from the land, only sky.</p>
+      </article>
+
+      <article class="row i6 feature">
+        <span class="watermark" aria-hidden="true">22</span>
+        <div class="yr"><b>2022</b><i>COMMENDED</i></div>
+        <h3 class="ttl">Five Yard<br>Studios<small>Margate · UK · Open Competition</small></h3>
+        <p class="desc">Five identical artist studios, each rotated nine degrees — together they describe an open palm to the sea.</p>
+      </article>
+    </div>
+
+    <div class="foot">
+      <div class="total"><b>27</b>Entries since 2014</div>
+      <div class="center">— 14 Prizes · 9 Exhibitions —</div>
+      <a class="link" href="#">View Complete Archive ↗</a>
+    </div>
+
+    <span class="note" style="top:0;left:0">[05] typography-led · no images · staggered rows · outlined year watermarks · drafting marks</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 06 FOOTER (MAP-FORWARD) ══════════════════════════ -->
+<div class="footer-wrap">
+  <div class="container" style="position:relative">
+    <span class="note" style="top:36px;left:0">[06] map-forward footer · map ~55% · brand + nav stack right</span>
+    <footer class="footer">
+      <div class="grid">
+
+        <!-- MAP HERO -->
+        <div class="map" aria-label="Studio location map">
+          <span class="corner">— LOCATED</span>
+          <span class="corner tr">SE1 / LDN</span>
+          <svg viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
+            <!-- streets -->
+            <path d="M0 90 L600 130" stroke="rgba(255,255,255,.18)"/>
+            <path d="M0 200 L600 240" stroke="rgba(255,255,255,.18)"/>
+            <path d="M0 320 L600 350" stroke="rgba(255,255,255,.18)"/>
+            <path d="M0 50 L600 30" stroke="rgba(255,255,255,.1)"/>
+            <path d="M120 0 L150 440" stroke="rgba(255,255,255,.18)"/>
+            <path d="M300 0 L325 440" stroke="rgba(255,255,255,.18)"/>
+            <path d="M460 0 L490 440" stroke="rgba(255,255,255,.18)"/>
+            <!-- blocks -->
+            <path d="M60 40 L540 40 L540 400 L60 400 Z" stroke="rgba(255,255,255,.22)" fill="none" stroke-dasharray="4 5"/>
+            <rect x="180" y="80" width="100" height="100" stroke="rgba(255,255,255,.32)" fill="rgba(255,255,255,.05)"/>
+            <rect x="340" y="240" width="120" height="120" stroke="rgba(255,255,255,.32)" fill="rgba(255,255,255,.05)"/>
+            <rect x="80" y="260" width="80" height="80" stroke="rgba(255,255,255,.22)" fill="none"/>
+            <!-- river curve -->
+            <path d="M0 380 C 150 360, 280 420, 600 400" stroke="rgba(255,255,255,.18)" fill="none" stroke-width="1.5"/>
+          </svg>
+          <span class="pin"></span>
+          <span class="coord">51.504° N · 0.086° W</span>
+        </div>
+
+        <!-- RIGHT STACK -->
+        <div class="foot-right">
+          <div class="top">
+            <a href="#" class="logo">
+              <span class="mk" aria-hidden="true"></span>
+              <span class="word">
+                <b>PRACTICE</b>
+                <small>ARCHITECTURE / STUDIO</small>
+              </span>
+            </a>
+            <div class="contact">
+              <b>visit · post</b>
+              <span>Practice Architecture</span>
+              <span>Unit 4 / Bermondsey Yard</span>
+              <span>London SE1 3UW</span>
+              <span class="ph-num">+44 20 7946 0102</span>
+            </div>
+          </div>
+
+          <nav class="foot-nav" aria-label="Footer">
+            <div class="col-tag">Studio · Pages</div>
+            <a href="#">Home <span class="arr">↗ 01</span></a>
+            <a href="#">Architecture <span class="arr">↗ 02</span></a>
+            <a href="#"><em>Interior</em> <span class="arr">↗ 03</span></a>
+            <a href="#">Planning <span class="arr">↗ 04</span></a>
+            <a href="#">Landscape <span class="arr">↗ 05</span></a>
+          </nav>
+        </div>
+
+      </div>
+
+      <div class="copy">
+        <span>© 2026 PRACTICE ARCHITECTURE</span>
+        <span class="center">ALL RIGHTS RESERVED</span>
+        <span>↑ BACK TO TOP</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ══════════════════════════ scripts ══════════════════════════ -->
+<script>
+  // Sticky header scroll state
+  const hdr = document.getElementById('siteHeader');
+  const onScroll = () => {
+    if (window.scrollY > 20) hdr.classList.add('scrolled');
+    else hdr.classList.remove('scrolled');
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Wireframe notes toggle
+  const btn = document.getElementById('notesToggle');
+  btn.addEventListener('click', () => {
+    const on = document.body.dataset.notes === 'on';
+    document.body.dataset.notes = on ? 'off' : 'on';
+    btn.textContent = on ? '◑ Wireframe notes · OFF' : '◐ Wireframe notes · ON';
+  });
+
+  // Build achievements marquee
+  const items = [
+    {ttl:'National Design Award',           yr:'2024'},
+    {ttl:'AR House of the Year',            yr:'2023'},
+    {ttl:'Wallpaper* Studio of the Year',   yr:'2023'},
+    {ttl:'RIBA Stirling Shortlist',         yr:'2022'},
+    {ttl:'Dezeen Architecture Awards',      yr:'2022'},
+    {ttl:'AIA International Honor',         yr:'2021'},
+    {ttl:'Mies van der Rohe Nominee',       yr:'2020'},
+    {ttl:'World Architecture Festival',     yr:'2019'},
+  ];
+  const track = document.getElementById('achTrack');
+  const buildCard = (it, i) => `
+    <article class="ach-card">
+      <div class="img ph">
+        <span class="corner">— A / ${String(i+1).padStart(2,'0')}</span>
+        <span class="corner br">4:3</span>
+        <span class="x"></span>
+        IMG · AWARD
+      </div>
+      <div class="body">
+        <span class="ttl">${it.ttl}</span>
+        <span class="yr">${it.yr}</span>
+      </div>
+    </article>
+  `;
+  // double for seamless loop
+  track.innerHTML = items.map(buildCard).join('') + items.map(buildCard).join('');
+</script>
+
+</body>
+</html>

@@ -108,14 +108,14 @@ const rows: Row[] = [
   },
 ];
 
-const indentMap: Record<Row["indent"], string> = {
-  1: "lg:ml-0",
-  2: "lg:ml-[96px]",
-  3: "lg:ml-[48px]",
-  4: "lg:ml-[172px]",
-  5: "lg:ml-[24px]",
-  6: "lg:ml-[128px]",
-};
+// const indentMap: Record<Row["indent"], string> = {
+//   1: "lg:ml-0",
+//   2: "lg:ml-[96px]",
+//   3: "lg:ml-[48px]",
+//   4: "lg:ml-[172px]",
+//   5: "lg:ml-[24px]",
+//   6: "lg:ml-[128px]",
+// };
 
 export function CompetitionsSection() {
   return (
@@ -141,12 +141,12 @@ export function CompetitionsSection() {
       <div className="relative mx-auto max-w-[1440px] pb-32 pt-36 lg:pb-36 lg:pt-44">
         {/* Head */}
         <div className="relative mb-12 grid grid-cols-1 items-end gap-6 lg:mb-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
-          <h2 className="m-0 font-serif italic font-light leading-[0.85] tracking-[-0.05em] text-[clamp(72px,12vw,196px)]">
-            <span className="mb-7 block font-mono not-italic text-[11px] font-normal uppercase tracking-[0.3em] text-muted-foreground">
+          <h2 className="m-0 font-serif italic font-light leading-[0.85] tracking-[-0.05em] text-[clamp(72px,12vw,156px)]">
+            {/* <span className="mb-7 block font-mono not-italic text-[11px] font-normal uppercase tracking-[0.3em] text-muted-foreground">
               — 04 / Competitions · 2014 — 2026
-            </span>
+            </span> */}
             Competi-
-            <br />
+            {/* <br /> */}
             tions
             <span className="font-light italic text-muted-foreground text-[0.7em]">.</span>
           </h2>
@@ -164,7 +164,7 @@ export function CompetitionsSection() {
         </div>
 
         {/* Technical strip */}
-        <div
+        {/* <div
           aria-hidden="true"
           className="mb-20 flex flex-wrap items-center justify-between gap-6 border-y border-border py-3.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-muted-foreground lg:mb-24"
         >
@@ -187,38 +187,17 @@ export function CompetitionsSection() {
               {s.label}
             </span>
           ))}
-        </div>
+        </div> */}
 
         {/* Wall */}
         <div className="relative flex flex-col">
-          {/* Vertical INDEX rail (desktop only) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-[-28px] top-[46%] hidden -translate-y-1/2 rotate-180 items-center gap-4 font-mono text-[10px] uppercase tracking-[0.5em] text-muted-foreground lg:flex"
-            style={{ writingMode: "vertical-rl" }}
-          >
-            INDEX / 2014 — 2026
-            <span className="block h-[60px] w-px bg-muted-foreground" />
-          </div>
 
           {rows.map((row, idx) => (
             <article
               key={`${row.year}-${idx}`}
-              className={`comp-row relative grid items-start gap-6 border-t border-border py-10 last:border-b lg:grid-cols-[160px_1fr_280px] lg:gap-12 ${indentMap[row.indent]}`}
+              // ${indentMap[row.indent]}
+              className={`comp-row relative grid items-start gap-6 border-t border-border py-10 last:border-b lg:grid-cols-[160px_1fr_280px] lg:gap-12  lg:ml-0`}
             >
-              {row.watermark && (
-                <span
-                  aria-hidden="true"
-                  className={`watermark-stroke float-y pointer-events-none absolute z-[1] m-0 font-serif italic font-light leading-[0.8] tracking-[-0.05em] text-[clamp(180px,22vw,340px)] ${
-                    row.watermarkSide === "left"
-                      ? "left-[-60px] top-[-60px]"
-                      : "right-[-30px] top-[-40px]"
-                  }`}
-                >
-                  {row.watermark}
-                </span>
-              )}
-
               <div className="relative z-[2] flex flex-col gap-1.5 pt-5 font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground before:mb-1.5 before:block before:h-px before:w-4 before:bg-muted-foreground before:content-['']">
                 <b className="text-sm font-medium tracking-[0.18em] text-foreground">
                   {row.year}
@@ -238,23 +217,6 @@ export function CompetitionsSection() {
               </p>
             </article>
           ))}
-        </div>
-
-        {/* Foot */}
-        <div className="mt-20 grid grid-cols-1 items-center gap-5 border-t border-border pt-7 font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground lg:grid-cols-[auto_1fr_auto] lg:gap-10">
-          <div>
-            <b className="mr-4 align-[-14px] font-serif italic text-[64px] font-light leading-none tracking-[-0.02em] text-foreground">
-              27
-            </b>
-            Entries since 2014
-          </div>
-          <div className="text-left lg:text-center">— 14 Prizes · 9 Exhibitions —</div>
-          <a
-            href="#"
-            className="archive-link inline-flex items-center gap-3.5 border-b border-foreground pb-2 text-foreground"
-          >
-            View Complete Archive ↗
-          </a>
         </div>
       </div>
     </section>

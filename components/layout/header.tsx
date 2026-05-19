@@ -5,10 +5,10 @@ import { Logo } from "@/components/shared/logo";
 
 const navItems = [
   { label: "Home", href: "#", active: true },
-  { label: "Architect", href: "#" },
-  { label: "Interior", href: "#" },
-  { label: "Planning", href: "#" },
-  { label: "Landscape", href: "#" },
+  { label: "Architect", href: "/projects/architect" },
+  { label: "Interior", href: "/projects/interior" },
+  { label: "Planning", href: "/projects/planning" },
+  { label: "Landscape", href: "/projects/landscape" },
 ];
 
 export function Header() {

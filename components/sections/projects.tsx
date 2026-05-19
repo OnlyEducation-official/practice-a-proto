@@ -1,4 +1,5 @@
 import { SectionRibbon } from "@/components/shared/section-ribbon";
+import Image from "next/image";
 
 type Category = {
   ttl: string;
@@ -6,13 +7,14 @@ type Category = {
   sub: string;
   corner: string;
   imgLabel: string;
+  imgSrc?: string;
 };
 
 const categories: Category[] = [
-  { ttl: "Residential", sub: "012 · WORKS", corner: "— CAT / 01", imgLabel: "IMG · RESIDENTIAL" },
-  { ttl: "Commercial", sub: "008 · WORKS", corner: "— CAT / 02", imgLabel: "IMG · COMMERCIAL" },
-  { ttl: "Interior", italic: true, sub: "015 · WORKS", corner: "— CAT / 03", imgLabel: "IMG · INTERIOR" },
-  { ttl: "Landscape", sub: "006 · WORKS", corner: "— CAT / 04", imgLabel: "IMG · LANDSCAPE" },
+  { ttl: "Residential", sub: "012 · WORKS", corner: "— CAT / 01", imgLabel: "IMG · RESIDENTIAL", imgSrc: "/Residential.png" },
+  { ttl: "Commercial", sub: "008 · WORKS", corner: "— CAT / 02", imgLabel: "IMG · COMMERCIAL", imgSrc: "/Commercial.png" },
+  { ttl: "Interior", italic: true, sub: "015 · WORKS", corner: "— CAT / 03", imgLabel: "IMG · INTERIOR", imgSrc: "/INTERIOR.png" },
+  { ttl: "Landscape", sub: "006 · WORKS", corner: "— CAT / 04", imgLabel: "IMG · LANDSCAPE", imgSrc: "/Landscape.png" },
 ];
 
 export function ProjectsSection() {
@@ -20,7 +22,7 @@ export function ProjectsSection() {
     <section className="relative border-t border-border px-6 lg:px-10">
       <div className="mx-auto max-w-[1440px] py-28 lg:py-32">
         <div className="mb-12 grid grid-cols-1 items-end gap-10 lg:mb-20 lg:grid-cols-[1fr_1.3fr_1fr]">
-          <SectionRibbon num="02" label="PROJECTS / INDEX" className="self-start" />
+          {/* <SectionRibbon num="02" label="PROJECTS / INDEX" className="self-start" /> */}
           <h2 className="m-0 font-serif text-[40px] font-light leading-[1.02] tracking-[-0.03em] sm:text-[clamp(40px,5vw,68px)]">
             Spaces designed
             <br />
@@ -46,6 +48,7 @@ export function ProjectsSection() {
                 <span className="ph-corner">{cat.corner}</span>
                 <span className="ph-corner br">3:4</span>
                 <span className="ph-x" />
+                <Image src={cat.imgSrc || "/placeholder.png"} alt={cat.imgLabel} fill className="object-cover" />
                 {cat.imgLabel}
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-border px-4 py-4 pt-4">
